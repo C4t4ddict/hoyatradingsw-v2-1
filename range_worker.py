@@ -68,7 +68,10 @@ def run(args):
     folder.mkdir(parents=True, exist_ok=True)
     lock = sqlite3.connect(folder / "worker.lock", timeout=0)
     lock.execute("BEGIN EXCLUSIVE")
-    db = sqlite3.connect(folder / "paper.db")
+    if args.live:
+        from range_live import connect, live
+        ex = connect()
+    db = sqlite3.connect(folder / ("live.db" if args.live else "paper.db"))
     db.execute("CREATE TABLE IF NOT EXISTS events (ts INTEGER, action TEXT, payload TEXT)")
     row = db.execute("SELECT payload FROM events ORDER BY rowid DESC LIMIT 1").fetchone()
     state = json.loads(row[0]) if row else dict(cash=args.cash)
@@ -80,7 +83,10 @@ def run(args):
     while True:
         now, s, price = market()
         state.update(regime=s["regime"], mark=price)
-        action = paper(state, now, s, price, args.leverage)
+        if args.live:
+            action = live(ex, state, now, s, price, args.leverage, save, exit_reason)
+        else:
+            action = paper(state, now, s, price, args.leverage)
         save(action)
         print(now, s["regime"], price, action, state.get("cash"), flush=True)
         if args.once:
@@ -89,8 +95,17 @@ def run(args):
 
 
 if __name__ == "__main__":
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).resolve().with_name(".env"))
     parser = argparse.ArgumentParser()
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--leverage", type=int, choices=(3, 4, 5), default=3)
     parser.add_argument("--cash", type=float, default=1000)
-    run(parser.parse_args())
+    parser.add_argument("--live", action="store_true")
+    args = parser.parse_args()
+    if args.live and args.once:
+        parser.error("live mode requires continuous supervision")
+    try:
+        run(args)
+    except Exception as exc:
+        raise SystemExit(f"Worker stopped ({type(exc).__name__}). Check position and orders before restart.") from None
