@@ -1,6 +1,6 @@
 # HoyaTradingSW v2.1
 
-[현물 리스크 복구와 선물 자동매매 운영 가이드](docs/TRADING_GUIDE.md) · [Word 문서](docs/TRADING_GUIDE.docx)
+[현물 리스크 복구와 선물 자동매매 분석 보고서](docs/TRADING_GUIDE.md) · [Word 문서](docs/TRADING_GUIDE.docx)
 
 ## 지속 수집·페이퍼 평가 (2026-11-19)
 

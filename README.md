@@ -1,6 +1,6 @@
 # HoyaTradingSW v2
 
-[현물 리스크 복구와 선물 자동매매 운영 가이드](docs/TRADING_GUIDE.md) · [Word 문서](docs/TRADING_GUIDE.docx)
+[현물 리스크 복구와 선물 자동매매 분석 보고서](docs/TRADING_GUIDE.md) · [Word 문서](docs/TRADING_GUIDE.docx)
 
 Binance API + TradingView Webhook + Python 기반 자동매매/백테스트 플랫폼.
 
