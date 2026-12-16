@@ -1,0 +1,35 @@
+{
+  "sha256": "f2c611fb18a20db98ea81dec3deb154c13278270362ec9a83739df08bffa1e4c",
+  "results": [
+    {
+      "leverage": 3,
+      "cash": 950.0343240722009,
+      "return_pct": -4.99656759277991,
+      "drawdown_pct": 5.195278802406755,
+      "count": 76,
+      "peak_margin": 166.66666666666666,
+      "wins": 24,
+      "funding_paid": -0.005187463705649641
+    },
+    {
+      "leverage": 4,
+      "cash": 950.0343240722009,
+      "return_pct": -4.99656759277991,
+      "drawdown_pct": 5.195278802406755,
+      "count": 76,
+      "peak_margin": 125.0,
+      "wins": 24,
+      "funding_paid": -0.005187463705649641
+    },
+    {
+      "leverage": 5,
+      "cash": 950.0343240722009,
+      "return_pct": -4.99656759277991,
+      "drawdown_pct": 5.195278802406755,
+      "count": 76,
+      "peak_margin": 100.0,
+      "wins": 24,
+      "funding_paid": -0.005187463705649641
+    }
+  ]
+}
