@@ -38,4 +38,3 @@ class Recovery:
     @property
     def scale(self):
         return {"normal": 1., "waiting": 0., "probe": .25, "partial": .5}[self.phase]
-

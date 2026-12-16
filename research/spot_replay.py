@@ -65,14 +65,26 @@ def dynamic_weights(histories, signals, multiplier):
     return dict(zip(SYMBOLS, weights * multiplier * min(1, .2 / max(risk, 1e-9))))
 
 
+def ewma_targets(history, signals, factor):
+    """Exponentially weighted variance over 30 days, seven-day half-life."""
+    prices = np.array([[r[4] for r in history[k][-181:]] for k in SYMBOLS])
+    returns = np.diff(np.log(prices))
+    weights = np.exp2(-np.arange(179, -1, -1) / 42)
+    centered = returns - np.average(returns, axis=1, weights=weights)[:, None]
+    vol = np.sqrt(np.average(centered**2, axis=1, weights=weights) * YEAR)
+    return {k: DEFAULT_BASE_WEIGHTS[k] * factor * min(1., .2/max(float(v), 1e-9))
+            if signals[k]["active"] else 0. for k, v in zip(SYMBOLS, vol)}
+
+
 def replay(data, first=1199, *, recovery_study=False):
     validate(data)
     variants = ("paper", "band", "single_vol", "dynamic")
     if recovery_study:
-        variants = ("paper", "recovery")
+        variants = ("paper", "recovery", "band3", "band5", "ewma", "ewma3", "ewma5")
     engines = {(name, cost): EventDrivenPaperEngine(
         session_id=name, initial_cash=1000, ledger=MemoryLedger(), strategy=CachedDecision(),
-        fee_pct=.0005 * cost, slippage_pct=.0005 * cost, strict_band=name not in ("paper", "recovery"),
+        fee_pct=.0005 * cost, slippage_pct=.0005 * cost, strict_band=name not in ("paper", "recovery", "ewma"),
+        rebalance_threshold=.03 if name in ("band3", "ewma3") else .05,
         risk_policy=RiskPolicy(recovery_enabled=recovery_study and name != "paper"),
     ) for name in variants for cost in (1, 2, 3)}
     strategy = VolTargetMomentumStrategy()
@@ -95,6 +107,9 @@ def replay(data, first=1199, *, recovery_study=False):
         choices = dict(paper=targets, recovery=targets, band=targets,
                        single_vol={k: w * single for k, w in base.target_weights.items()},
                        dynamic=dynamic_weights(history, base.signals, single))
+        if recovery_study:
+            ewma = ewma_targets(history, base.signals, factor)
+            choices.update(band3=targets, band5=targets, ewma=ewma, ewma3=ewma, ewma5=ewma)
         row = {"utc": datetime.fromtimestamp(close/1000, timezone.utc), "funding_missing": rate is None}
         if i == first:
             start = prices

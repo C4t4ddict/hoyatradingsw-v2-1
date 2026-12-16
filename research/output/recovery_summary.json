@@ -1,0 +1,1534 @@
+{
+  "sha256": "236e548882222b271138a33dde9f21badf12770f101c299c65a1f54c30c0b1de",
+  "revision": "ea93079cf414c578a950cb0bfab5f1e9557681b3",
+  "start": "2021-07-20 00:00:00+00:00",
+  "end": "2026-12-16 12:00:00+00:00",
+  "scenarios": {
+    "paper_1": {
+      "periods": {
+        "full": {
+          "total_return_pct": -10.659729016184682,
+          "annualized_return_pct": -2.060903851564355,
+          "sharpe": -0.3812199665116183,
+          "max_drawdown_pct": 15.923690917591893,
+          "positive_period_pct": 47.798211574152184
+        },
+        "train": {
+          "total_return_pct": -10.689428323926098,
+          "annualized_return_pct": -4.505766351625762,
+          "sharpe": -0.568213704294611,
+          "max_drawdown_pct": 15.923690917591893,
+          "positive_period_pct": 44.30167597765363
+        },
+        "validation": {
+          "total_return_pct": 0.0355356282180086,
+          "annualized_return_pct": 0.013411654473594048,
+          "sharpe": 0.31799691261915053,
+          "max_drawdown_pct": 0.06375011524015761,
+          "positive_period_pct": 50.586004825922096
+        },
+        "holdout": {
+          "total_return_pct": -0.0022808510303007345,
+          "annualized_return_pct": -0.007323955718119279,
+          "sharpe": -2.8799155174971918,
+          "max_drawdown_pct": 0.0030978700383044178,
+          "positive_period_pct": 51.61290322580645
+        }
+      },
+      "fills": 1069,
+      "cost_usdt": 47.35624492830707,
+      "waiting_bars": 7218,
+      "longest_wait_bars": 7218,
+      "longest_no_fill_bars": 5499,
+      "probe_entries": 0,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2024-06-13 00:00:00+00:00",
+      "delta_usdt": 0.0,
+      "episodes": [
+        {
+          "start": "2023-08-31 16:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 7218,
+          "net_gap_pct_points": 0.0
+        }
+      ]
+    },
+    "paper_2": {
+      "periods": {
+        "full": {
+          "total_return_pct": -13.143865402516964,
+          "annualized_return_pct": -2.569814640969448,
+          "sharpe": -0.4852731318665666,
+          "max_drawdown_pct": 16.767511228546983,
+          "positive_period_pct": 47.78133963219167
+        },
+        "train": {
+          "total_return_pct": -13.197813831552308,
+          "annualized_return_pct": -5.608801689820608,
+          "sharpe": -0.7244335635967849,
+          "max_drawdown_pct": 16.767511228546983,
+          "positive_period_pct": 44.171322160148975
+        },
+        "validation": {
+          "total_return_pct": 0.068606585275921,
+          "annualized_return_pct": 0.025890442544374004,
+          "sharpe": 0.33233729531953643,
+          "max_drawdown_pct": 0.11825538160892268,
+          "positive_period_pct": 51.068597035505
+        },
+        "holdout": {
+          "total_return_pct": -0.006451156696551941,
+          "annualized_return_pct": -0.02071411370920817,
+          "sharpe": -3.288963968961141,
+          "max_drawdown_pct": 0.00846921272676937,
+          "positive_period_pct": 48.240469208211145
+        }
+      },
+      "fills": 1080,
+      "cost_usdt": 87.2026199940506,
+      "waiting_bars": 7300,
+      "longest_wait_bars": 7300,
+      "longest_no_fill_bars": 5502,
+      "probe_entries": 0,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2024-06-12 12:00:00+00:00",
+      "delta_usdt": 0.0,
+      "episodes": [
+        {
+          "start": "2023-08-18 00:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 7300,
+          "net_gap_pct_points": 0.0
+        }
+      ]
+    },
+    "paper_3": {
+      "periods": {
+        "full": {
+          "total_return_pct": -16.166947560181587,
+          "annualized_return_pct": -3.205396737767696,
+          "sharpe": -0.6217442313498869,
+          "max_drawdown_pct": 19.097204661339795,
+          "positive_period_pct": 47.1233338957314
+        },
+        "train": {
+          "total_return_pct": -16.218433869807768,
+          "annualized_return_pct": -6.962439081327043,
+          "sharpe": -0.9272596379236566,
+          "max_drawdown_pct": 19.097204661339795,
+          "positive_period_pct": 43.64990689013035
+        },
+        "validation": {
+          "total_return_pct": 0.06213852581309354,
+          "annualized_return_pct": 0.023450027430582665,
+          "sharpe": 0.3104186860477869,
+          "max_drawdown_pct": 0.11585069306728757,
+          "positive_period_pct": 50.06894174422612
+        },
+        "holdout": {
+          "total_return_pct": -0.0006850717212625312,
+          "annualized_return_pct": -0.0021998470767337075,
+          "sharpe": -2.262567061700281,
+          "max_drawdown_pct": 0.0011634024539186605,
+          "positive_period_pct": 49.41348973607038
+        }
+      },
+      "fills": 1092,
+      "cost_usdt": 122.31766771571345,
+      "waiting_bars": 7313,
+      "longest_wait_bars": 7313,
+      "longest_no_fill_bars": 5502,
+      "probe_entries": 0,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2024-06-12 12:00:00+00:00",
+      "delta_usdt": 0.0,
+      "episodes": [
+        {
+          "start": "2023-08-15 20:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 7313,
+          "net_gap_pct_points": 0.0
+        }
+      ]
+    },
+    "recovery_1": {
+      "periods": {
+        "full": {
+          "total_return_pct": 1.1399173537535168,
+          "annualized_return_pct": 0.20962531763406567,
+          "sharpe": 0.06837232521359192,
+          "max_drawdown_pct": 15.514166247732387,
+          "positive_period_pct": 46.27973679770542
+        },
+        "train": {
+          "total_return_pct": -5.519126669660224,
+          "annualized_return_pct": -2.2887163800472954,
+          "sharpe": -0.25533236505177953,
+          "max_drawdown_pct": 15.514166247732387,
+          "positive_period_pct": 44.22718808193669
+        },
+        "validation": {
+          "total_return_pct": 13.92826545494703,
+          "annualized_return_pct": 5.045123680432528,
+          "sharpe": 0.5584646549507531,
+          "max_drawdown_pct": 11.637635929777923,
+          "positive_period_pct": 47.88004136504654
+        },
+        "holdout": {
+          "total_return_pct": -6.039090898942701,
+          "annualized_return_pct": -18.129092539813808,
+          "sharpe": -1.6317205282562923,
+          "max_drawdown_pct": 9.623059438541448,
+          "positive_period_pct": 48.82697947214076
+        }
+      },
+      "fills": 3271,
+      "cost_usdt": 149.42439771304075,
+      "waiting_bars": 316,
+      "longest_wait_bars": 316,
+      "longest_no_fill_bars": 1098,
+      "probe_entries": 1,
+      "final_phase": "normal",
+      "last_fill_bar_end": "2026-11-10 04:00:00+00:00",
+      "delta_usdt": 117.99646369939785,
+      "episodes": [
+        {
+          "start": "2023-08-31 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 316,
+          "net_gap_pct_points": 0.4822779129131871
+        }
+      ]
+    },
+    "recovery_2": {
+      "periods": {
+        "full": {
+          "total_return_pct": -15.778261505487311,
+          "annualized_return_pct": -3.1226416406658686,
+          "sharpe": -0.4241298516743583,
+          "max_drawdown_pct": 19.155913675879077,
+          "positive_period_pct": 38.9741859288004
+        },
+        "train": {
+          "total_return_pct": -9.196793312033847,
+          "annualized_return_pct": -3.858083732775275,
+          "sharpe": -0.46284682066098365,
+          "max_drawdown_pct": 16.767511228546983,
+          "positive_period_pct": 44.022346368715084
+        },
+        "validation": {
+          "total_return_pct": -5.0071481776545195,
+          "annualized_return_pct": -1.9202601896629479,
+          "sharpe": -0.27755536348524584,
+          "max_drawdown_pct": 15.340821919749015,
+          "positive_period_pct": 33.7986901068597
+        },
+        "holdout": {
+          "total_return_pct": -2.359028911907779,
+          "annualized_return_pct": -7.37949356814811,
+          "sharpe": -2.1383760835907304,
+          "max_drawdown_pct": 3.385992183519737,
+          "positive_period_pct": 43.25513196480939
+        }
+      },
+      "fills": 2743,
+      "cost_usdt": 171.41507973280582,
+      "waiting_bars": 3266,
+      "longest_wait_bars": 1893,
+      "longest_no_fill_bars": 1891,
+      "probe_entries": 9,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2026-11-08 20:00:00+00:00",
+      "delta_usdt": -26.343961029707543,
+      "episodes": [
+        {
+          "start": "2023-08-18 00:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 75,
+          "net_gap_pct_points": 0.0
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": 0.0
+        },
+        {
+          "start": "2024-10-02 00:00:00+00:00",
+          "end": "2024-10-16 04:00:00+00:00",
+          "bars": 85,
+          "net_gap_pct_points": -0.03815401771015692
+        },
+        {
+          "start": "2024-10-17 20:00:00+00:00",
+          "end": "2024-10-28 16:00:00+00:00",
+          "bars": 65,
+          "net_gap_pct_points": 0.050964892155835884
+        },
+        {
+          "start": "2025-02-19 04:00:00+00:00",
+          "end": "2025-05-08 16:00:00+00:00",
+          "bars": 471,
+          "net_gap_pct_points": -0.021552195190999157
+        },
+        {
+          "start": "2025-08-29 16:00:00+00:00",
+          "end": "2025-09-05 16:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.031006309218062356
+        },
+        {
+          "start": "2025-10-10 16:00:00+00:00",
+          "end": "2026-08-22 04:00:00+00:00",
+          "bars": 1893,
+          "net_gap_pct_points": -1.4253442348703182
+        },
+        {
+          "start": "2026-08-22 12:00:00+00:00",
+          "end": "2026-08-29 12:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.03879810636741032
+        },
+        {
+          "start": "2026-10-08 00:00:00+00:00",
+          "end": "2026-10-15 00:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.17724189276320246
+        },
+        {
+          "start": "2026-11-08 12:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 229,
+          "net_gap_pct_points": 0.0044769996742966
+        }
+      ]
+    },
+    "recovery_3": {
+      "periods": {
+        "full": {
+          "total_return_pct": -16.576948589622397,
+          "annualized_return_pct": -3.2930297024630795,
+          "sharpe": -0.4550319105572345,
+          "max_drawdown_pct": 19.351720974812892,
+          "positive_period_pct": 36.99173274843935
+        },
+        "train": {
+          "total_return_pct": -8.87219939350029,
+          "annualized_return_pct": -3.718072540590922,
+          "sharpe": -0.4618046205300305,
+          "max_drawdown_pct": 15.370382324412146,
+          "positive_period_pct": 39.81378026070764
+        },
+        "validation": {
+          "total_return_pct": -6.536068120436134,
+          "annualized_return_pct": -2.5191251805137593,
+          "sharpe": -0.3635989787533007,
+          "max_drawdown_pct": 17.583915561811004,
+          "positive_period_pct": 33.281627025163736
+        },
+        "holdout": {
+          "total_return_pct": -2.0530007052542376,
+          "annualized_return_pct": -6.44408696537635,
+          "sharpe": -2.337384631716273,
+          "max_drawdown_pct": 3.013341738797548,
+          "positive_period_pct": 46.33431085043988
+        }
+      },
+      "fills": 2696,
+      "cost_usdt": 248.04276811338286,
+      "waiting_bars": 3218,
+      "longest_wait_bars": 1893,
+      "longest_no_fill_bars": 1891,
+      "probe_entries": 8,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2026-11-06 00:00:00+00:00",
+      "delta_usdt": -4.100010294415597,
+      "episodes": [
+        {
+          "start": "2023-08-15 20:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 88,
+          "net_gap_pct_points": 4.390676782183178
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": -0.012290783087842705
+        },
+        {
+          "start": "2024-10-08 00:00:00+00:00",
+          "end": "2024-10-16 04:00:00+00:00",
+          "bars": 49,
+          "net_gap_pct_points": 0.035858786762688055
+        },
+        {
+          "start": "2024-10-17 20:00:00+00:00",
+          "end": "2024-10-28 16:00:00+00:00",
+          "bars": 65,
+          "net_gap_pct_points": 0.043510450081152285
+        },
+        {
+          "start": "2025-02-19 04:00:00+00:00",
+          "end": "2025-05-08 16:00:00+00:00",
+          "bars": 471,
+          "net_gap_pct_points": -0.029947127046492383
+        },
+        {
+          "start": "2025-08-25 20:00:00+00:00",
+          "end": "2025-09-01 20:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.22731262984251321
+        },
+        {
+          "start": "2025-10-10 16:00:00+00:00",
+          "end": "2026-08-22 04:00:00+00:00",
+          "bars": 1893,
+          "net_gap_pct_points": -1.4601558754413158
+        },
+        {
+          "start": "2026-08-22 12:00:00+00:00",
+          "end": "2026-08-29 12:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.04673557416187135
+        },
+        {
+          "start": "2026-11-05 16:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 246,
+          "net_gap_pct_points": -0.0006761330756832606
+        }
+      ]
+    },
+    "band3_1": {
+      "periods": {
+        "full": {
+          "total_return_pct": 8.005916494832132,
+          "annualized_return_pct": 1.4330207868312517,
+          "sharpe": 0.19946456400088441,
+          "max_drawdown_pct": 14.98552113469781,
+          "positive_period_pct": 47.50295258984309
+        },
+        "train": {
+          "total_return_pct": -0.6709441214006628,
+          "annualized_return_pct": -0.27417078268182626,
+          "sharpe": 0.011863023028232106,
+          "max_drawdown_pct": 14.98552113469781,
+          "positive_period_pct": 43.64990689013035
+        },
+        "validation": {
+          "total_return_pct": 15.220989905071391,
+          "annualized_return_pct": 5.493445132544683,
+          "sharpe": 0.6064451658091738,
+          "max_drawdown_pct": 11.156504746742712,
+          "positive_period_pct": 50.86177180282662
+        },
+        "holdout": {
+          "total_return_pct": -5.628765354950104,
+          "annualized_return_pct": -16.97546370837717,
+          "sharpe": -1.5790228087681988,
+          "max_drawdown_pct": 9.150037353364059,
+          "positive_period_pct": 49.266862170087975
+        }
+      },
+      "fills": 1699,
+      "cost_usdt": 157.8789474360742,
+      "waiting_bars": 0,
+      "longest_wait_bars": 0,
+      "longest_no_fill_bars": 1100,
+      "probe_entries": 0,
+      "final_phase": "normal",
+      "last_fill_bar_end": "2026-11-09 12:00:00+00:00",
+      "delta_usdt": 186.65645511017476,
+      "episodes": []
+    },
+    "band3_2": {
+      "periods": {
+        "full": {
+          "total_return_pct": -13.900073713711702,
+          "annualized_return_pct": -2.727089890078749,
+          "sharpe": -0.2967158071383942,
+          "max_drawdown_pct": 16.566109488452064,
+          "positive_period_pct": 46.85338282436308
+        },
+        "train": {
+          "total_return_pct": -11.970326445404067,
+          "annualized_return_pct": -5.066702137222412,
+          "sharpe": -0.6457744146806897,
+          "max_drawdown_pct": 16.566109488452064,
+          "positive_period_pct": 43.37057728119181
+        },
+        "validation": {
+          "total_return_pct": 1.1318419171450822,
+          "annualized_return_pct": 0.42572458116618694,
+          "sharpe": 0.09241263428331314,
+          "max_drawdown_pct": 12.805591503174274,
+          "positive_period_pct": 49.77593933126508
+        },
+        "holdout": {
+          "total_return_pct": -3.2867960115519734,
+          "annualized_return_pct": -10.175930788305742,
+          "sharpe": -1.1727398909173197,
+          "max_drawdown_pct": 6.8279044517428495,
+          "positive_period_pct": 49.41348973607038
+        }
+      },
+      "fills": 1683,
+      "cost_usdt": 216.80490552191952,
+      "waiting_bars": 668,
+      "longest_wait_bars": 322,
+      "longest_no_fill_bars": 1100,
+      "probe_entries": 3,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2026-11-08 20:00:00+00:00",
+      "delta_usdt": -7.562083111942798,
+      "episodes": [
+        {
+          "start": "2023-08-18 00:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 75,
+          "net_gap_pct_points": -0.015523412299156547
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": -0.005750713140972863
+        },
+        {
+          "start": "2026-10-15 04:00:00+00:00",
+          "end": "2026-10-22 04:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": 0.2219803519839525
+        },
+        {
+          "start": "2026-11-08 12:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 229,
+          "net_gap_pct_points": -0.0255937553574892
+        }
+      ]
+    },
+    "band3_3": {
+      "periods": {
+        "full": {
+          "total_return_pct": -15.820650580239482,
+          "annualized_return_pct": -3.1316515481772944,
+          "sharpe": -0.49372858219500493,
+          "max_drawdown_pct": 17.339692428344865,
+          "positive_period_pct": 46.60873966593555
+        },
+        "train": {
+          "total_return_pct": -12.350956911911604,
+          "annualized_return_pct": -5.234319801290299,
+          "sharpe": -0.7183618785138831,
+          "max_drawdown_pct": 16.313964799288495,
+          "positive_period_pct": 42.90502793296089
+        },
+        "validation": {
+          "total_return_pct": -2.6476720335710358,
+          "annualized_return_pct": -1.0077362074630614,
+          "sharpe": -0.16659745297554004,
+          "max_drawdown_pct": 12.921641521837124,
+          "positive_period_pct": 49.72423302309548
+        },
+        "holdout": {
+          "total_return_pct": -1.346602870528879,
+          "annualized_return_pct": -4.260108779214278,
+          "sharpe": -1.8166595943141912,
+          "max_drawdown_pct": 2.0939288772922393,
+          "positive_period_pct": 49.266862170087975
+        }
+      },
+      "fills": 1210,
+      "cost_usdt": 202.50511713942524,
+      "waiting_bars": 3234,
+      "longest_wait_bars": 1892,
+      "longest_no_fill_bars": 1891,
+      "probe_entries": 8,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2026-11-08 20:00:00+00:00",
+      "delta_usdt": 3.4629697994124626,
+      "episodes": [
+        {
+          "start": "2023-07-31 20:00:00+00:00",
+          "end": "2023-08-07 20:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": 0.36670722083739227
+        },
+        {
+          "start": "2023-08-18 00:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 75,
+          "net_gap_pct_points": 0.1942276057087855
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": -0.006752439879487149
+        },
+        {
+          "start": "2024-09-30 04:00:00+00:00",
+          "end": "2024-10-16 04:00:00+00:00",
+          "bars": 96,
+          "net_gap_pct_points": -0.0565602793411113
+        },
+        {
+          "start": "2024-10-17 20:00:00+00:00",
+          "end": "2024-10-28 16:00:00+00:00",
+          "bars": 65,
+          "net_gap_pct_points": 0.04566157176313368
+        },
+        {
+          "start": "2025-02-19 04:00:00+00:00",
+          "end": "2025-05-08 16:00:00+00:00",
+          "bars": 471,
+          "net_gap_pct_points": -0.028705239168835828
+        },
+        {
+          "start": "2025-10-10 20:00:00+00:00",
+          "end": "2026-08-22 04:00:00+00:00",
+          "bars": 1892,
+          "net_gap_pct_points": -0.5223631999477618
+        },
+        {
+          "start": "2026-08-22 12:00:00+00:00",
+          "end": "2026-08-29 12:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.027036602115571018
+        },
+        {
+          "start": "2026-11-08 12:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 229,
+          "net_gap_pct_points": -0.005971795782888645
+        }
+      ]
+    },
+    "band5_1": {
+      "periods": {
+        "full": {
+          "total_return_pct": -1.7070841235422685,
+          "annualized_return_pct": -0.3175974980777374,
+          "sharpe": 0.0030068711290969384,
+          "max_drawdown_pct": 15.000791056890206,
+          "positive_period_pct": 43.40307069343681
+        },
+        "train": {
+          "total_return_pct": -9.156329904002835,
+          "annualized_return_pct": -3.840613987048891,
+          "sharpe": -0.4884068630154985,
+          "max_drawdown_pct": 15.000791056890206,
+          "positive_period_pct": 43.184357541899445
+        },
+        "validation": {
+          "total_return_pct": 13.926662261445589,
+          "annualized_return_pct": 5.044565726108208,
+          "sharpe": 0.6089617588677584,
+          "max_drawdown_pct": 8.913825831745969,
+          "positive_period_pct": 42.795587728369526
+        },
+        "holdout": {
+          "total_return_pct": -5.026558999068453,
+          "annualized_return_pct": -15.262165751567213,
+          "sharpe": -1.5276584661931616,
+          "max_drawdown_pct": 8.302725973626824,
+          "positive_period_pct": 50.29325513196481
+        }
+      },
+      "fills": 1114,
+      "cost_usdt": 119.71062533197005,
+      "waiting_bars": 313,
+      "longest_wait_bars": 313,
+      "longest_no_fill_bars": 1100,
+      "probe_entries": 1,
+      "final_phase": "normal",
+      "last_fill_bar_end": "2026-11-09 12:00:00+00:00",
+      "delta_usdt": 89.52644892642172,
+      "episodes": [
+        {
+          "start": "2023-09-01 04:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 313,
+          "net_gap_pct_points": -0.007222260153882942
+        }
+      ]
+    },
+    "band5_2": {
+      "periods": {
+        "full": {
+          "total_return_pct": -13.308309741951819,
+          "annualized_return_pct": -2.6039203102270148,
+          "sharpe": -0.2986610514481492,
+          "max_drawdown_pct": 16.78927893024117,
+          "positive_period_pct": 44.93841741184411
+        },
+        "train": {
+          "total_return_pct": -11.52716483977314,
+          "annualized_return_pct": -4.8720875788603735,
+          "sharpe": -0.6565818009658368,
+          "max_drawdown_pct": 16.78927893024117,
+          "positive_period_pct": 43.35195530726257
+        },
+        "validation": {
+          "total_return_pct": 3.563972172102625,
+          "annualized_return_pct": 1.3306003188336524,
+          "sharpe": 0.2032262569342256,
+          "max_drawdown_pct": 10.172994831680137,
+          "positive_period_pct": 45.9324370906584
+        },
+        "holdout": {
+          "total_return_pct": -5.385254268178096,
+          "annualized_return_pct": -16.285567489894536,
+          "sharpe": -1.846018296842138,
+          "max_drawdown_pct": 8.317571012299318,
+          "positive_period_pct": 48.97360703812317
+        }
+      },
+      "fills": 1122,
+      "cost_usdt": 183.81516031439696,
+      "waiting_bars": 644,
+      "longest_wait_bars": 322,
+      "longest_no_fill_bars": 1100,
+      "probe_entries": 2,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2026-11-06 00:00:00+00:00",
+      "delta_usdt": -1.6444433943497643,
+      "episodes": [
+        {
+          "start": "2023-08-17 20:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 76,
+          "net_gap_pct_points": 0.42485398309576317
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": -0.012739962589969345
+        },
+        {
+          "start": "2026-11-05 16:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 246,
+          "net_gap_pct_points": 0.0316855230717783
+        }
+      ]
+    },
+    "band5_3": {
+      "periods": {
+        "full": {
+          "total_return_pct": -12.619996040905034,
+          "annualized_return_pct": -2.461514243756757,
+          "sharpe": -0.39200780112850425,
+          "max_drawdown_pct": 16.218274512509268,
+          "positive_period_pct": 33.1786738653619
+        },
+        "train": {
+          "total_return_pct": -11.379484802847173,
+          "annualized_return_pct": -4.807362120317049,
+          "sharpe": -0.688865600342037,
+          "max_drawdown_pct": 16.218274512509268,
+          "positive_period_pct": 38.08193668528864
+        },
+        "validation": {
+          "total_return_pct": -0.9988474339031495,
+          "annualized_return_pct": -0.37819958904996565,
+          "sharpe": -0.04509409761593533,
+          "max_drawdown_pct": 11.26710795287147,
+          "positive_period_pct": 28.886590830748016
+        },
+        "holdout": {
+          "total_return_pct": -0.40499932034893105,
+          "annualized_return_pct": -1.2946974189146365,
+          "sharpe": -0.6872513203354432,
+          "max_drawdown_pct": 1.0478107540038861,
+          "positive_period_pct": 31.085043988269796
+        }
+      },
+      "fills": 683,
+      "cost_usdt": 153.60325529301474,
+      "waiting_bars": 3268,
+      "longest_wait_bars": 1892,
+      "longest_no_fill_bars": 1891,
+      "probe_entries": 10,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2026-11-08 20:00:00+00:00",
+      "delta_usdt": 35.46951519275342,
+      "episodes": [
+        {
+          "start": "2023-07-26 00:00:00+00:00",
+          "end": "2023-08-02 00:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.008356622658678425
+        },
+        {
+          "start": "2023-08-03 04:00:00+00:00",
+          "end": "2023-08-10 04:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.18995194734040544
+        },
+        {
+          "start": "2023-08-18 00:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 75,
+          "net_gap_pct_points": 0.16923233594449139
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": -0.012290783087842705
+        },
+        {
+          "start": "2024-10-08 12:00:00+00:00",
+          "end": "2024-10-16 04:00:00+00:00",
+          "bars": 46,
+          "net_gap_pct_points": -0.000161994303216062
+        },
+        {
+          "start": "2024-10-17 20:00:00+00:00",
+          "end": "2024-10-28 16:00:00+00:00",
+          "bars": 65,
+          "net_gap_pct_points": 0.04475155672463149
+        },
+        {
+          "start": "2025-02-19 04:00:00+00:00",
+          "end": "2025-05-08 16:00:00+00:00",
+          "bars": 471,
+          "net_gap_pct_points": -0.04171902199714417
+        },
+        {
+          "start": "2025-08-19 20:00:00+00:00",
+          "end": "2025-08-26 20:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.14621644565816494
+        },
+        {
+          "start": "2025-10-10 20:00:00+00:00",
+          "end": "2026-08-22 04:00:00+00:00",
+          "bars": 1892,
+          "net_gap_pct_points": -0.27262649558066343
+        },
+        {
+          "start": "2026-08-22 12:00:00+00:00",
+          "end": "2026-08-29 12:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.02731477101914903
+        },
+        {
+          "start": "2026-11-08 12:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 229,
+          "net_gap_pct_points": -0.002273082871095955
+        }
+      ]
+    },
+    "ewma_1": {
+      "periods": {
+        "full": {
+          "total_return_pct": -2.441327422041062,
+          "annualized_return_pct": -0.4555856652956547,
+          "sharpe": -0.003399162442231568,
+          "max_drawdown_pct": 15.173311703143987,
+          "positive_period_pct": 47.7307238063101
+        },
+        "train": {
+          "total_return_pct": -4.8567461951742,
+          "annualized_return_pct": -2.009925174853766,
+          "sharpe": -0.2049488463981298,
+          "max_drawdown_pct": 15.173311703143987,
+          "positive_period_pct": 44.3389199255121
+        },
+        "validation": {
+          "total_return_pct": 8.366124229468452,
+          "annualized_return_pct": 3.0791379986793155,
+          "sharpe": 0.3587996584133277,
+          "max_drawdown_pct": 13.740753562925367,
+          "positive_period_pct": 50.758359186487425
+        },
+        "holdout": {
+          "total_return_pct": -5.377516650053849,
+          "annualized_return_pct": -16.26358140963203,
+          "sharpe": -1.5191689068739838,
+          "max_drawdown_pct": 9.403245090120437,
+          "positive_period_pct": 48.68035190615836
+        }
+      },
+      "fills": 3482,
+      "cost_usdt": 148.236632462856,
+      "waiting_bars": 397,
+      "longest_wait_bars": 322,
+      "longest_no_fill_bars": 1098,
+      "probe_entries": 2,
+      "final_phase": "normal",
+      "last_fill_bar_end": "2026-11-10 04:00:00+00:00",
+      "delta_usdt": 82.18401594143813,
+      "episodes": [
+        {
+          "start": "2023-08-18 00:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 75,
+          "net_gap_pct_points": 0.3447564846109308
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": 1.2477374794089169
+        }
+      ]
+    },
+    "ewma_2": {
+      "periods": {
+        "full": {
+          "total_return_pct": -11.718442541272578,
+          "annualized_return_pct": -2.2763676886909168,
+          "sharpe": -0.2880456321375494,
+          "max_drawdown_pct": 16.3555993771365,
+          "positive_period_pct": 39.075417580563524
+        },
+        "train": {
+          "total_return_pct": -8.053254376841734,
+          "annualized_return_pct": -3.36613401860143,
+          "sharpe": -0.39772192373519105,
+          "max_drawdown_pct": 16.3555993771365,
+          "positive_period_pct": 43.81750465549349
+        },
+        "validation": {
+          "total_return_pct": -2.066230558456106,
+          "annualized_return_pct": -0.7849841250684664,
+          "sharpe": -0.08374152127363775,
+          "max_drawdown_pct": 15.259680095333493,
+          "positive_period_pct": 33.7469837986901
+        },
+        "holdout": {
+          "total_return_pct": -1.9604851882598306,
+          "annualized_return_pct": -6.160028405685236,
+          "sharpe": -1.7762345712841683,
+          "max_drawdown_pct": 3.4671508110166727,
+          "positive_period_pct": 47.06744868035191
+        }
+      },
+      "fills": 2918,
+      "cost_usdt": 186.49676743431516,
+      "waiting_bars": 3189,
+      "longest_wait_bars": 1892,
+      "longest_no_fill_bars": 1891,
+      "probe_entries": 8,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2026-11-08 20:00:00+00:00",
+      "delta_usdt": 14.254228612447832,
+      "episodes": [
+        {
+          "start": "2023-08-17 16:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 77,
+          "net_gap_pct_points": 1.7746052341926832
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": -0.0020612724890511913
+        },
+        {
+          "start": "2024-10-08 00:00:00+00:00",
+          "end": "2024-10-16 04:00:00+00:00",
+          "bars": 49,
+          "net_gap_pct_points": 0.04879327911628817
+        },
+        {
+          "start": "2024-10-17 20:00:00+00:00",
+          "end": "2024-10-28 16:00:00+00:00",
+          "bars": 65,
+          "net_gap_pct_points": 0.053097270770963156
+        },
+        {
+          "start": "2025-02-19 04:00:00+00:00",
+          "end": "2025-05-08 16:00:00+00:00",
+          "bars": 471,
+          "net_gap_pct_points": -0.030464475480262987
+        },
+        {
+          "start": "2025-10-10 20:00:00+00:00",
+          "end": "2026-08-22 04:00:00+00:00",
+          "bars": 1892,
+          "net_gap_pct_points": -0.8369785034839428
+        },
+        {
+          "start": "2026-08-22 12:00:00+00:00",
+          "end": "2026-08-29 12:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.030261521733720986
+        },
+        {
+          "start": "2026-10-08 16:00:00+00:00",
+          "end": "2026-10-15 16:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": 0.17551011415757323
+        },
+        {
+          "start": "2026-11-08 12:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 229,
+          "net_gap_pct_points": 0.0029310192627085563
+        }
+      ]
+    },
+    "ewma_3": {
+      "periods": {
+        "full": {
+          "total_return_pct": -14.116080183338998,
+          "annualized_return_pct": -2.7722213786441907,
+          "sharpe": -0.3757502980883184,
+          "max_drawdown_pct": 17.573672484267956,
+          "positive_period_pct": 38.66205500253079
+        },
+        "train": {
+          "total_return_pct": -9.360510508516228,
+          "annualized_return_pct": -3.9288143948062793,
+          "sharpe": -0.4839711558478918,
+          "max_drawdown_pct": 16.398850730780502,
+          "positive_period_pct": 43.40782122905028
+        },
+        "validation": {
+          "total_return_pct": -2.7760313379492474,
+          "annualized_return_pct": -1.0570225953552281,
+          "sharpe": -0.13616020384609653,
+          "max_drawdown_pct": 13.956814970652943,
+          "positive_period_pct": 33.67804205446398
+        },
+        "holdout": {
+          "total_return_pct": -2.5411994522062664,
+          "annualized_return_pct": -7.933247580217106,
+          "sharpe": -2.327675929936993,
+          "max_drawdown_pct": 3.977254276690101,
+          "positive_period_pct": 43.6950146627566
+        }
+      },
+      "fills": 2847,
+      "cost_usdt": 248.05341937676886,
+      "waiting_bars": 3669,
+      "longest_wait_bars": 1892,
+      "longest_no_fill_bars": 1891,
+      "probe_entries": 11,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2026-11-08 20:00:00+00:00",
+      "delta_usdt": 20.50867376840938,
+      "episodes": [
+        {
+          "start": "2023-08-06 16:00:00+00:00",
+          "end": "2023-08-13 16:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.1307308239303806
+        },
+        {
+          "start": "2023-08-18 00:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 75,
+          "net_gap_pct_points": 0.20019788794889415
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": -0.008936680275373199
+        },
+        {
+          "start": "2024-08-01 16:00:00+00:00",
+          "end": "2024-09-23 16:00:00+00:00",
+          "bars": 318,
+          "net_gap_pct_points": 0.09407752644213785
+        },
+        {
+          "start": "2024-09-24 16:00:00+00:00",
+          "end": "2024-10-16 04:00:00+00:00",
+          "bars": 129,
+          "net_gap_pct_points": 0.1044764181136193
+        },
+        {
+          "start": "2024-10-17 20:00:00+00:00",
+          "end": "2024-10-28 16:00:00+00:00",
+          "bars": 65,
+          "net_gap_pct_points": 0.045378790762495846
+        },
+        {
+          "start": "2025-02-19 04:00:00+00:00",
+          "end": "2025-05-08 16:00:00+00:00",
+          "bars": 471,
+          "net_gap_pct_points": -0.04188708052890178
+        },
+        {
+          "start": "2025-09-24 04:00:00+00:00",
+          "end": "2025-10-01 04:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": 0.08124826257719375
+        },
+        {
+          "start": "2025-10-10 20:00:00+00:00",
+          "end": "2026-08-22 04:00:00+00:00",
+          "bars": 1892,
+          "net_gap_pct_points": -0.4280824510647041
+        },
+        {
+          "start": "2026-08-22 12:00:00+00:00",
+          "end": "2026-08-29 12:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.03643219196439729
+        },
+        {
+          "start": "2026-10-08 12:00:00+00:00",
+          "end": "2026-10-15 12:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.6636681920572096
+        },
+        {
+          "start": "2026-11-08 12:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 229,
+          "net_gap_pct_points": -0.004615396839280361
+        }
+      ]
+    },
+    "ewma3_1": {
+      "periods": {
+        "full": {
+          "total_return_pct": -2.256469083110113,
+          "annualized_return_pct": -0.420765240685006,
+          "sharpe": -0.004076823419076891,
+          "max_drawdown_pct": 15.084128707984156,
+          "positive_period_pct": 47.022102243968284
+        },
+        "train": {
+          "total_return_pct": -9.351850105002823,
+          "annualized_return_pct": -3.925070950552212,
+          "sharpe": -0.4824701687076273,
+          "max_drawdown_pct": 15.084128707984156,
+          "positive_period_pct": 43.35195530726257
+        },
+        "validation": {
+          "total_return_pct": 13.408863998796082,
+          "annualized_return_pct": 4.864101681935873,
+          "sharpe": 0.552076685728664,
+          "max_drawdown_pct": 12.135794552971468,
+          "positive_period_pct": 50.08617718028267
+        },
+        "holdout": {
+          "total_return_pct": -4.921553157407965,
+          "annualized_return_pct": -14.96094897072684,
+          "sharpe": -1.4077611144876327,
+          "max_drawdown_pct": 8.658495911384023,
+          "positive_period_pct": 49.853372434017594
+        }
+      },
+      "fills": 1690,
+      "cost_usdt": 140.59997211680297,
+      "waiting_bars": 322,
+      "longest_wait_bars": 322,
+      "longest_no_fill_bars": 1100,
+      "probe_entries": 1,
+      "final_phase": "normal",
+      "last_fill_bar_end": "2026-11-09 12:00:00+00:00",
+      "delta_usdt": 84.03259933074173,
+      "episodes": [
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": 1.1962839535643033
+        }
+      ]
+    },
+    "ewma3_2": {
+      "periods": {
+        "full": {
+          "total_return_pct": -13.331849544454988,
+          "annualized_return_pct": -2.6088067672951465,
+          "sharpe": -0.2685045541132923,
+          "max_drawdown_pct": 16.33767782134671,
+          "positive_period_pct": 45.03964906360722
+        },
+        "train": {
+          "total_return_pct": -11.379001236341468,
+          "annualized_return_pct": -4.807150286920159,
+          "sharpe": -0.6237623213113291,
+          "max_drawdown_pct": 16.33767782134671,
+          "positive_period_pct": 39.45996275605214
+        },
+        "validation": {
+          "total_return_pct": 2.9993198342532112,
+          "annualized_return_pct": 1.121710131347542,
+          "sharpe": 0.16806471396674155,
+          "max_drawdown_pct": 13.094250301972089,
+          "positive_period_pct": 49.77593933126508
+        },
+        "holdout": {
+          "total_return_pct": -5.051407432330423,
+          "annualized_return_pct": -15.333337610646547,
+          "sharpe": -1.5142827890842816,
+          "max_drawdown_pct": 9.030369373589075,
+          "positive_period_pct": 48.68035190615836
+        }
+      },
+      "fills": 1723,
+      "cost_usdt": 239.0506008940629,
+      "waiting_bars": 646,
+      "longest_wait_bars": 322,
+      "longest_no_fill_bars": 1100,
+      "probe_entries": 2,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2026-11-06 00:00:00+00:00",
+      "delta_usdt": -1.879841419380682,
+      "episodes": [
+        {
+          "start": "2023-08-17 12:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 78,
+          "net_gap_pct_points": 2.0176403082481587
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": -0.012906700963966067
+        },
+        {
+          "start": "2026-11-05 16:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 246,
+          "net_gap_pct_points": 0.030181173670018602
+        }
+      ]
+    },
+    "ewma3_3": {
+      "periods": {
+        "full": {
+          "total_return_pct": -15.958783873756266,
+          "annualized_return_pct": -3.1610378257105665,
+          "sharpe": -0.4798649541657625,
+          "max_drawdown_pct": 17.514520293759674,
+          "positive_period_pct": 35.32984646532816
+        },
+        "train": {
+          "total_return_pct": -12.418900475463646,
+          "annualized_return_pct": -5.264285317614381,
+          "sharpe": -0.7371153201189774,
+          "max_drawdown_pct": 16.699703267431897,
+          "positive_period_pct": 42.811918063314714
+        },
+        "validation": {
+          "total_return_pct": -2.826252885815528,
+          "annualized_return_pct": -1.0763172921445463,
+          "sharpe": -0.15481356474680266,
+          "max_drawdown_pct": 14.2964135343992,
+          "positive_period_pct": 28.765942778352294
+        },
+        "holdout": {
+          "total_return_pct": -1.2509365907668268,
+          "annualized_return_pct": -3.961663269603477,
+          "sharpe": -1.6201741348916818,
+          "max_drawdown_pct": 2.111871083362149,
+          "positive_period_pct": 32.25806451612903
+        }
+      },
+      "fills": 1221,
+      "cost_usdt": 196.04295415452094,
+      "waiting_bars": 3316,
+      "longest_wait_bars": 1892,
+      "longest_no_fill_bars": 1891,
+      "probe_entries": 10,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2026-11-08 20:00:00+00:00",
+      "delta_usdt": 2.081636864242796,
+      "episodes": [
+        {
+          "start": "2023-07-14 20:00:00+00:00",
+          "end": "2023-07-21 20:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": 0.23297719886949952
+        },
+        {
+          "start": "2023-07-25 16:00:00+00:00",
+          "end": "2023-08-01 16:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": 0.9400721081726071
+        },
+        {
+          "start": "2023-08-03 04:00:00+00:00",
+          "end": "2023-08-10 04:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.2038896784234745
+        },
+        {
+          "start": "2023-08-18 00:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 75,
+          "net_gap_pct_points": 0.19606710964795715
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": -0.009305308451135197
+        },
+        {
+          "start": "2024-09-30 12:00:00+00:00",
+          "end": "2024-10-16 04:00:00+00:00",
+          "bars": 94,
+          "net_gap_pct_points": -0.21898588705593358
+        },
+        {
+          "start": "2024-10-17 20:00:00+00:00",
+          "end": "2024-10-28 16:00:00+00:00",
+          "bars": 65,
+          "net_gap_pct_points": 0.04721277175363525
+        },
+        {
+          "start": "2025-02-19 04:00:00+00:00",
+          "end": "2025-05-08 16:00:00+00:00",
+          "bars": 471,
+          "net_gap_pct_points": -0.036377919377439394
+        },
+        {
+          "start": "2025-10-10 20:00:00+00:00",
+          "end": "2026-08-22 04:00:00+00:00",
+          "bars": 1892,
+          "net_gap_pct_points": -0.4642932449756998
+        },
+        {
+          "start": "2026-08-22 12:00:00+00:00",
+          "end": "2026-08-29 12:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.0212561947712242
+        },
+        {
+          "start": "2026-11-08 12:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 229,
+          "net_gap_pct_points": -0.00405551255215908
+        }
+      ]
+    },
+    "ewma5_1": {
+      "periods": {
+        "full": {
+          "total_return_pct": -1.1455396964208497,
+          "annualized_return_pct": -0.21263104153179668,
+          "sharpe": 0.016636983352731696,
+          "max_drawdown_pct": 15.138691036324515,
+          "positive_period_pct": 43.35245486755526
+        },
+        "train": {
+          "total_return_pct": -8.538465689953123,
+          "annualized_return_pct": -3.5744265485402993,
+          "sharpe": -0.44318399278690646,
+          "max_drawdown_pct": 15.138691036324515,
+          "positive_period_pct": 43.14711359404097
+        },
+        "validation": {
+          "total_return_pct": 13.266514052848732,
+          "annualized_return_pct": 4.814399746457831,
+          "sharpe": 0.5770662025124897,
+          "max_drawdown_pct": 10.300927654014313,
+          "positive_period_pct": 42.709410548086865
+        },
+        "holdout": {
+          "total_return_pct": -4.57629997935316,
+          "annualized_return_pct": -13.965368595566241,
+          "sharpe": -1.3729408313731228,
+          "max_drawdown_pct": 8.239483783407575,
+          "positive_period_pct": 50.43988269794721
+        }
+      },
+      "fills": 1152,
+      "cost_usdt": 124.76798567481768,
+      "waiting_bars": 314,
+      "longest_wait_bars": 314,
+      "longest_no_fill_bars": 1100,
+      "probe_entries": 1,
+      "final_phase": "normal",
+      "last_fill_bar_end": "2026-11-09 12:00:00+00:00",
+      "delta_usdt": 95.14189319764102,
+      "episodes": [
+        {
+          "start": "2023-09-01 00:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 314,
+          "net_gap_pct_points": -0.0027732289274218225
+        }
+      ]
+    },
+    "ewma5_2": {
+      "periods": {
+        "full": {
+          "total_return_pct": -10.630668173947521,
+          "annualized_return_pct": -2.0550189576565736,
+          "sharpe": -0.2117994375600813,
+          "max_drawdown_pct": 15.58810656569003,
+          "positive_period_pct": 41.488105280917836
+        },
+        "train": {
+          "total_return_pct": -9.547120431092571,
+          "annualized_return_pct": -4.009527715092864,
+          "sharpe": -0.5161175288540593,
+          "max_drawdown_pct": 15.58810656569003,
+          "positive_period_pct": 39.42271880819367
+        },
+        "validation": {
+          "total_return_pct": 3.9213606651286703,
+          "annualized_return_pct": 1.4624481486756213,
+          "sharpe": 0.21054501871906037,
+          "max_drawdown_pct": 11.919114327793501,
+          "positive_period_pct": 42.48534987935194
+        },
+        "holdout": {
+          "total_return_pct": -4.926104384279961,
+          "annualized_return_pct": -14.974019752622302,
+          "sharpe": -1.586531545066625,
+          "max_drawdown_pct": 7.99923997817854,
+          "positive_period_pct": 49.266862170087975
+        }
+      },
+      "fills": 1186,
+      "cost_usdt": 223.09660252149857,
+      "waiting_bars": 399,
+      "longest_wait_bars": 322,
+      "longest_no_fill_bars": 1100,
+      "probe_entries": 2,
+      "final_phase": "normal",
+      "last_fill_bar_end": "2026-11-09 12:00:00+00:00",
+      "delta_usdt": 25.13197228568947,
+      "episodes": [
+        {
+          "start": "2023-08-17 16:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 77,
+          "net_gap_pct_points": 1.947297112366253
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": -0.012906700963966067
+        }
+      ]
+    },
+    "ewma5_3": {
+      "periods": {
+        "full": {
+          "total_return_pct": -15.305589377275231,
+          "annualized_return_pct": -3.022423585638223,
+          "sharpe": -0.48803028220386047,
+          "max_drawdown_pct": 17.577924754462217,
+          "positive_period_pct": 31.26370845284292
+        },
+        "train": {
+          "total_return_pct": -11.143533149850104,
+          "annualized_return_pct": -4.704081241965808,
+          "sharpe": -0.6636604417374943,
+          "max_drawdown_pct": 16.373908761131705,
+          "positive_period_pct": 37.93296089385475
+        },
+        "validation": {
+          "total_return_pct": -4.44369881326293,
+          "annualized_return_pct": -1.7010757862637949,
+          "sharpe": -0.3017474334302427,
+          "max_drawdown_pct": 14.255889391195975,
+          "positive_period_pct": 25.077559462254396
+        },
+        "holdout": {
+          "total_return_pct": -0.2514987780687039,
+          "annualized_return_pct": -0.8053554671887064,
+          "sharpe": -0.46067108312555477,
+          "max_drawdown_pct": 0.8537371610193523,
+          "positive_period_pct": 31.378299120234605
+        }
+      },
+      "fills": 747,
+      "cost_usdt": 167.2949582731406,
+      "waiting_bars": 3351,
+      "longest_wait_bars": 1892,
+      "longest_no_fill_bars": 1942,
+      "probe_entries": 11,
+      "final_phase": "waiting",
+      "last_fill_bar_end": "2026-11-08 20:00:00+00:00",
+      "delta_usdt": 8.613581829063264,
+      "episodes": [
+        {
+          "start": "2023-07-26 04:00:00+00:00",
+          "end": "2023-08-02 04:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": 0.07885741246709266
+        },
+        {
+          "start": "2023-08-03 04:00:00+00:00",
+          "end": "2023-08-10 04:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.1972766239078605
+        },
+        {
+          "start": "2023-08-18 00:00:00+00:00",
+          "end": "2023-08-30 12:00:00+00:00",
+          "bars": 75,
+          "net_gap_pct_points": 0.15643275452572603
+        },
+        {
+          "start": "2023-08-30 16:00:00+00:00",
+          "end": "2023-10-23 08:00:00+00:00",
+          "bars": 322,
+          "net_gap_pct_points": -0.012290783087842705
+        },
+        {
+          "start": "2024-10-01 16:00:00+00:00",
+          "end": "2024-10-16 04:00:00+00:00",
+          "bars": 87,
+          "net_gap_pct_points": -0.2728977091921214
+        },
+        {
+          "start": "2024-10-17 20:00:00+00:00",
+          "end": "2024-10-28 16:00:00+00:00",
+          "bars": 65,
+          "net_gap_pct_points": 0.0458140771137705
+        },
+        {
+          "start": "2024-12-20 04:00:00+00:00",
+          "end": "2024-12-27 04:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": 0.009777361841523113
+        },
+        {
+          "start": "2025-02-19 04:00:00+00:00",
+          "end": "2025-05-08 16:00:00+00:00",
+          "bars": 471,
+          "net_gap_pct_points": -0.004284876846671892
+        },
+        {
+          "start": "2025-09-26 00:00:00+00:00",
+          "end": "2025-10-03 00:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": 0.14213414457979745
+        },
+        {
+          "start": "2025-10-10 20:00:00+00:00",
+          "end": "2026-08-22 04:00:00+00:00",
+          "bars": 1892,
+          "net_gap_pct_points": -0.3438781378906075
+        },
+        {
+          "start": "2026-08-22 12:00:00+00:00",
+          "end": "2026-08-29 12:00:00+00:00",
+          "bars": 42,
+          "net_gap_pct_points": -0.00016964640254801822
+        },
+        {
+          "start": "2026-11-08 12:00:00+00:00",
+          "end": "2026-12-16 12:00:00+00:00",
+          "bars": 229,
+          "net_gap_pct_points": -0.009939351154353293
+        }
+      ]
+    }
+  }
+}
