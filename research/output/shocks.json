@@ -1,0 +1,866 @@
+[
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.003,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.24985,
+    "margin_buffer": 161.67566666666664,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.003,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.24885,
+    "margin_buffer": 151.73566666666667,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.01,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.5995,
+    "margin_buffer": 158.19666666666666,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.01,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.5985,
+    "margin_buffer": 148.25666666666666,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.05,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 2.5975,
+    "margin_buffer": 138.31666666666666,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.05,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 3.5965000000000003,
+    "margin_buffer": 128.37666666666667,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.1,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 5.095,
+    "margin_buffer": 113.46666666666665,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.1,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 6.094000000000001,
+    "margin_buffer": 103.52666666666666,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.15,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 7.5925,
+    "margin_buffer": 88.61666666666666,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.15,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 8.5915,
+    "margin_buffer": 78.67666666666666,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.2,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 10.09,
+    "margin_buffer": 63.76666666666665,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.2,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 11.089,
+    "margin_buffer": 53.826666666666654,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.25,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 12.5875,
+    "margin_buffer": 38.91666666666666,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.25,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 13.5865,
+    "margin_buffer": 28.97666666666665,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.35,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 17.5825,
+    "margin_buffer": -10.783333333333331,
+    "breach": true
+  },
+  {
+    "side": 1,
+    "leverage": 3,
+    "gap": 0.35,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 18.5815,
+    "margin_buffer": -20.72333333333334,
+    "breach": true
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.003,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.24985,
+    "margin_buffer": 120.00899999999999,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.003,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.24885,
+    "margin_buffer": 110.069,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.01,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.5995,
+    "margin_buffer": 116.53,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.01,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.5985,
+    "margin_buffer": 106.59,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.05,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 2.5975,
+    "margin_buffer": 96.65,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.05,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 3.5965000000000003,
+    "margin_buffer": 86.71,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.1,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 5.095,
+    "margin_buffer": 71.8,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.1,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 6.094000000000001,
+    "margin_buffer": 61.86,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.15,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 7.5925,
+    "margin_buffer": 46.95,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.15,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 8.5915,
+    "margin_buffer": 37.010000000000005,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.2,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 10.09,
+    "margin_buffer": 22.099999999999994,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.2,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 11.089,
+    "margin_buffer": 12.16,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.25,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 12.5875,
+    "margin_buffer": -2.75,
+    "breach": true
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.25,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 13.5865,
+    "margin_buffer": -12.690000000000008,
+    "breach": true
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.35,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 17.5825,
+    "margin_buffer": -52.44999999999999,
+    "breach": true
+  },
+  {
+    "side": 1,
+    "leverage": 4,
+    "gap": 0.35,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 18.5815,
+    "margin_buffer": -62.39,
+    "breach": true
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.003,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.24985,
+    "margin_buffer": 95.00899999999999,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.003,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.24885,
+    "margin_buffer": 85.069,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.01,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.5995,
+    "margin_buffer": 91.53,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.01,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.5985,
+    "margin_buffer": 81.59,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.05,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 2.5975,
+    "margin_buffer": 71.65,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.05,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 3.5965000000000003,
+    "margin_buffer": 61.709999999999994,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.1,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 5.095,
+    "margin_buffer": 46.8,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.1,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 6.094000000000001,
+    "margin_buffer": 36.85999999999999,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.15,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 7.5925,
+    "margin_buffer": 21.950000000000003,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.15,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 8.5915,
+    "margin_buffer": 12.010000000000009,
+    "breach": false
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.2,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 10.09,
+    "margin_buffer": -2.9000000000000057,
+    "breach": true
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.2,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 11.089,
+    "margin_buffer": -12.84,
+    "breach": true
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.25,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 12.5875,
+    "margin_buffer": -27.75,
+    "breach": true
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.25,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 13.5865,
+    "margin_buffer": -37.69000000000001,
+    "breach": true
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.35,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 17.5825,
+    "margin_buffer": -77.44999999999999,
+    "breach": true
+  },
+  {
+    "side": 1,
+    "leverage": 5,
+    "gap": 0.35,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 18.5815,
+    "margin_buffer": -87.39,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.003,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.25015,
+    "margin_buffer": 161.65766666666667,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.003,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.25115,
+    "margin_buffer": 151.59766666666664,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.01,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.6005,
+    "margin_buffer": 158.13666666666666,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.01,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.6015,
+    "margin_buffer": 148.07666666666665,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.05,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 2.6025,
+    "margin_buffer": 138.01666666666665,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.05,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 3.6034999999999995,
+    "margin_buffer": 127.95666666666666,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.1,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 5.105,
+    "margin_buffer": 112.86666666666666,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.1,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 6.106000000000001,
+    "margin_buffer": 102.80666666666666,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.15,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 7.6075,
+    "margin_buffer": 87.71666666666665,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.15,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 8.608499999999998,
+    "margin_buffer": 77.65666666666668,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.2,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 10.11,
+    "margin_buffer": 62.56666666666666,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.2,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 11.111,
+    "margin_buffer": 52.50666666666666,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.25,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 12.6125,
+    "margin_buffer": 37.41666666666666,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.25,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 13.6135,
+    "margin_buffer": 27.356666666666666,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.35,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 17.6175,
+    "margin_buffer": -12.883333333333354,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 3,
+    "gap": 0.35,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 18.6185,
+    "margin_buffer": -22.943333333333346,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.003,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.25015,
+    "margin_buffer": 119.99100000000001,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.003,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.25115,
+    "margin_buffer": 109.931,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.01,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.6005,
+    "margin_buffer": 116.47,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.01,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.6015,
+    "margin_buffer": 106.41,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.05,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 2.6025,
+    "margin_buffer": 96.35,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.05,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 3.6034999999999995,
+    "margin_buffer": 86.29,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.1,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 5.105,
+    "margin_buffer": 71.2,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.1,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 6.106000000000001,
+    "margin_buffer": 61.13999999999999,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.15,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 7.6075,
+    "margin_buffer": 46.05,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.15,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 8.608499999999998,
+    "margin_buffer": 35.99000000000002,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.2,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 10.11,
+    "margin_buffer": 20.900000000000006,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.2,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 11.111,
+    "margin_buffer": 10.84,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.25,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 12.6125,
+    "margin_buffer": -4.25,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.25,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 13.6135,
+    "margin_buffer": -14.309999999999992,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.35,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 17.6175,
+    "margin_buffer": -54.55000000000001,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 4,
+    "gap": 0.35,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 18.6185,
+    "margin_buffer": -64.61,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.003,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.25015,
+    "margin_buffer": 94.99100000000001,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.003,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.25115,
+    "margin_buffer": 84.931,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.01,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 0.6005,
+    "margin_buffer": 91.47,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.01,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 1.6015,
+    "margin_buffer": 81.41,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.05,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 2.6025,
+    "margin_buffer": 71.35,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.05,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 3.6034999999999995,
+    "margin_buffer": 61.290000000000006,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.1,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 5.105,
+    "margin_buffer": 46.2,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.1,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 6.106000000000001,
+    "margin_buffer": 36.13999999999999,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.15,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 7.6075,
+    "margin_buffer": 21.049999999999997,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.15,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 8.608499999999998,
+    "margin_buffer": 10.99000000000002,
+    "breach": false
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.2,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 10.11,
+    "margin_buffer": -4.099999999999994,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.2,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 11.111,
+    "margin_buffer": -14.16,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.25,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 12.6125,
+    "margin_buffer": -29.25,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.25,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 13.6135,
+    "margin_buffer": -39.30999999999999,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.35,
+    "delay_move": 0,
+    "loss_without_liquidation_pct": 17.6175,
+    "margin_buffer": -79.55000000000001,
+    "breach": true
+  },
+  {
+    "side": -1,
+    "leverage": 5,
+    "gap": 0.35,
+    "delay_move": 0.02,
+    "loss_without_liquidation_pct": 18.6185,
+    "margin_buffer": -89.61,
+    "breach": true
+  }
+]
