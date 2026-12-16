@@ -1,6 +1,6 @@
 # HoyaTradingSW 전략 개발과 검증 보고서
 
-2026년 12월 17일 · codex-mac-dev · 개발 기록 7 / 11
+2026년 12월 17일 · codex-mac-dev · 개발 기록 8 / 11
 
 전략 연구와 모의 실행 결과를 정리했다. 실계좌와 인증 테스트넷 주문은 실행하지 않았다. 과거 수익률은 해당 표본의 모의 결과다.
 
@@ -59,3 +59,11 @@ python -m research.range_source 이후 python -m research.range_replay로 2026�
 python -m research.leverage_study로 같은 입력을 비교한다. 거래당 손실 예산이 먼저 수량을 제한해 세 배율의 명목금액과 수익률이 같았다. 배율에 따른 청산 위험은 이 비교에 포함하지 않았다.
 
 모두 76회 중 24회 수익, 최종 950.03 USDT. 최대 증거금은 순서대로 166.67, 125.00, 100.00 USDT였다. 집계 테스트 통과.
+
+## 8 공포 탐욕과 펀딩 진입 필터
+
+![공포 지수와 펀딩 → 신선도·방향 검사 → 신규 진입만 제한](figures/dev-08.png)
+
+range_worker.py --sentiment 옵션은 Alternative.me 공포·탐욕 지수 15 이하 또는 85 이상, 진입 방향 펀딩 부담 0.05% 이상, 자료 누락 시 진입을 막는다. 과거 재생은 지수에 하루 지연을 적용했다.
+
+관련 12건 통과. 3배 필터 적용 99회, 누적 −4.98%로 손실이 지속됐다. 출처 Alternative.me Crypto Fear & Greed Index.
