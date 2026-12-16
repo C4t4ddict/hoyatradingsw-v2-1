@@ -812,6 +812,20 @@ def _paper_candles(exchange, symbol, start_iso, end_iso):
     return store.candles(symbol)
 
 
+def paper_regime(histories, funding_rate):
+    btc_history = histories.get("BTC/USDT") or []
+    eth_history = histories.get("ETH/USDT") or []
+    eth_returns = [float(eth_history[index][4]) / float(eth_history[index - 1][4]) - 1.0 for index in range(1, len(eth_history))]
+    regime = analyze_market_regime(
+        [float(row[4]) for row in btc_history],
+        volumes=[float(row[5]) for row in btc_history],
+        funding_rate=funding_rate,
+        periods_per_year=365 * 6,
+        alt_returns=eth_returns,
+    )
+    return regime
+
+
 def _update_vol_target_session(state: Dict[str, Any], cfg: Dict[str, Any], path: str) -> Dict[str, Any]:
     """Advance the portfolio only from confirmed 4h closes and next-bar opens."""
     now = datetime.now(timezone.utc)
@@ -829,16 +843,11 @@ def _update_vol_target_session(state: Dict[str, Any], cfg: Dict[str, Any], path:
         histories[symbol] = [row for row in candles if int(row[0]) + FOUR_HOURS_MS <= now_ms]
 
     ledger = TradingLedger(LEDGER_PATH)
-    btc_history = histories.get("BTC/USDT") or []
-    eth_history = histories.get("ETH/USDT") or []
-    eth_returns = [float(eth_history[index][4]) / float(eth_history[index - 1][4]) - 1.0 for index in range(1, len(eth_history))]
-    regime = analyze_market_regime(
-        [float(row[4]) for row in btc_history],
-        volumes=[float(row[5]) for row in btc_history],
-        funding_rate=0.0,
-        periods_per_year=365 * 6,
-        alt_returns=eth_returns,
-    )
+    from runtime_data import RuntimeStore
+    cutoff = now_ms // FOUR_HOURS_MS * FOUR_HOURS_MS
+    funding_ts, rate = RuntimeStore().funding_at(cutoff)
+    regime = paper_regime(histories, rate)
+    regime.update(funding_ts=funding_ts, funding_rate=rate)
     state["market_regime"] = regime
     strategy = VolTargetMomentumStrategy(
         target_volatility=float(cfg.get("target_volatility", 0.20)),

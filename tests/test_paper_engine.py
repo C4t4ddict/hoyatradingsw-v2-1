@@ -133,6 +133,19 @@ class EventDrivenEngineTests(unittest.TestCase):
     def tearDown(self):
         self.temp_dir.cleanup()
 
+    def test_late_signal_waits_for_future_open_without_stacking(self):
+        histories = _histories()
+        boundary = histories["BTC/USDT"][-1][0] + FOUR_HOURS_MS
+        orders = self.engine.on_bar_close(histories, now_ms=boundary + 1)["orders"]
+        self.assertTrue(orders)
+        self.assertEqual(orders[0]["execute_after_ms"], boundary + FOUR_HOURS_MS)
+        prices = {key: rows[-1][4] for key, rows in histories.items()}
+        self.assertFalse(self.engine.on_bar_open(timestamp_ms=boundary, open_prices=prices))
+        for rows in histories.values():
+            rows.append([boundary, *rows[-1][1:]])
+        self.assertFalse(self.engine.on_bar_close(histories, now_ms=boundary + FOUR_HOURS_MS + 1)["orders"])
+        self.assertTrue(self.engine.on_bar_open(timestamp_ms=boundary + FOUR_HOURS_MS, open_prices=prices))
+
     def test_close_creates_idempotent_pending_orders_filled_at_next_open(self):
         histories = _histories()
         signal_bar = histories["BTC/USDT"][-1][0]

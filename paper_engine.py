@@ -262,6 +262,9 @@ class EventDrivenPaperEngine:
 
         orders = []
         for symbol, target_weight in decision.target_weights.items():
+            # A scheduled open is confirmed only when its candle reaches the cache.
+            if any(order["symbol"] == symbol for order in self.pending_orders):
+                continue
             current_value = self.portfolio.units.get(symbol, 0.0) * prices[symbol]
             delta = nav * target_weight - current_value
             if abs(delta) < max(1.0, nav * 0.001):
@@ -286,7 +289,9 @@ class EventDrivenPaperEngine:
                 "side": side,
                 "target_weight": target_weight,
                 "signal_bar_ms": signal_bar_ms,
-                "execute_after_ms": signal_bar_ms + FOUR_HOURS_MS,
+                "observed_ms": now_ms,
+                "execute_after_ms": max(signal_bar_ms + FOUR_HOURS_MS,
+                                        (now_ms + FOUR_HOURS_MS - 1) // FOUR_HOURS_MS * FOUR_HOURS_MS),
                 "risk": risk,
             }
             if not risk["allowed"]:
