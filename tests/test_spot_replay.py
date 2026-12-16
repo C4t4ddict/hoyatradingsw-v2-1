@@ -38,3 +38,22 @@ class Replay(unittest.TestCase):
         weights = dynamic_weights(self.data, {k: {"active": k != SYMBOLS[-1]} for k in SYMBOLS}, 1)
         self.assertEqual(weights[SYMBOLS[-1]], 0)
         self.assertLess(sum(weights.values()), .05)
+
+    def test_recovery_study_matches_baseline_and_uses_only_past_prices(self):
+        frame = replay(self.data, recovery_study=True)
+        self.assertTrue(frame.paper_1.equals(replay(self.data).paper_1))
+        self.assertTrue(frame.paper_1.equals(frame.recovery_1))
+        self.assertEqual(len(frame.filter(regex="_phase$").columns), 21)
+        self.data[SYMBOLS[-1]][-1][3:5] = [1, 2]
+        updated = replay(self.data, recovery_study=True)
+        self.assertTrue(frame.iloc[:-1].equals(updated.iloc[:-1]))
+
+    def test_ewma_recent_shock_reduces_exposure(self):
+        from research.spot_replay import ewma_targets
+        signals = {k: {"active": k != SYMBOLS[1]} for k in SYMBOLS}
+        before = ewma_targets(self.data, signals, 1)
+        self.data[SYMBOLS[0]][-1][4] *= 1.2
+        after = ewma_targets(self.data, signals, 1)
+        self.assertLess(after[SYMBOLS[0]], before[SYMBOLS[0]])
+        self.assertEqual(after[SYMBOLS[1]], 0)
+        self.assertLessEqual(sum(after.values()), 1)
