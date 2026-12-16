@@ -33,4 +33,4 @@ def signal(rows, now):
             side = 1
         elif sd and closes[-2] > mid + 1.8*sd and closes[-2] > price > mid:
             side = -1
-    return dict(bar=end, regime=regime, side=side, close=price, mid=mid, atr=atr)
+    return dict(history=bars, bar=end, regime=regime, side=side, close=price, mid=mid, atr=atr)

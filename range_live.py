@@ -111,7 +111,7 @@ def live(ex, state, now, s, price, leverage, save, exit_reason):
             or str(pos["isAutoAddMargin"]).lower() != "false"
             or ex.request("openOrders", "fapiPrivate", "GET", {"symbol": PAIR})):
         raise RuntimeError("check isolated leverage, auto margin and open orders")
-    order = plan(s, price, cash, float(wallet["availableBalance"]), leverage)
+    order = plan(s, price, cash, float(wallet["availableBalance"]), leverage, metrics=state.setdefault("last_estimate", {}))
     if not order or not 0 <= time.time()*1000-now < 10000:
         return "hold"
     state["last"] = s["bar"]

@@ -1,4 +1,5 @@
 import unittest
+from range_signal import BAR
 from unittest.mock import Mock, patch
 from demo_exchange import connect_demo, DemoExchange
 from range_worker import paper, exit_reason
@@ -25,6 +26,9 @@ class Demo(unittest.TestCase):
         flat = [dict(positionSide="BOTH",positionAmt="0",marginType="isolated",leverage=3,isAutoAddMargin="false")]
         wallet = [dict(asset="USDT",balance="1000",availableBalance="1000")]
         s = dict(side=1,close=100,atr=.2,mid=101,bar=0,regime="range")
+        s.update(bar=0, entry_funding=0., history=[
+            [(j-96)*BAR, 100, max(100, s["mid"]), min(100, s["mid"]), s["mid"], 1]
+            for j in range(96)])
         state, sim = {}, {"cash":1000}
         self.assertEqual(paper(sim,1000,s,100,3),"enter")
         ex.request = Mock(side_effect=[flat,[],wallet,[],dict(status="FILLED",executedQty=sim["position"]["qty"],avgPrice=100),
