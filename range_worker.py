@@ -12,8 +12,11 @@ from compound_sizing import COST, account, plan
 from range_signal import BAR, signal
 
 
-def market():
+def market(*, demo=False):
     base = "https://fapi.binance.com/fapi/v1/"
+    if demo:
+        from demo_exchange import HOST
+        base = HOST + "/fapi/v1/"
     def get(path, **params):
         response = requests.get(base + path, params=dict(symbol="BTCUSDT", **params), timeout=5)
         response.raise_for_status()
@@ -69,10 +72,11 @@ def run(args):
     folder.mkdir(parents=True, exist_ok=True)
     lock = sqlite3.connect(folder / "worker.lock", timeout=0)
     lock.execute("BEGIN EXCLUSIVE")
-    if args.live:
+    if args.live or args.demo:
         from range_live import connect, live
-        ex = connect()
-    db = sqlite3.connect(folder / ("live.db" if args.live else "paper.db"))
+        from demo_exchange import connect_demo
+        ex = connect_demo() if args.demo else connect()
+    db = sqlite3.connect(folder / ("demo.db" if args.demo else "live.db" if args.live else "paper.db"))
     db.execute("CREATE TABLE IF NOT EXISTS events (ts INTEGER, action TEXT, payload TEXT)")
     row = db.execute("SELECT payload FROM events ORDER BY rowid DESC LIMIT 1").fetchone()
     state = json.loads(row[0]) if row else dict(cash=args.cash)
@@ -82,13 +86,13 @@ def run(args):
             db.execute("INSERT INTO events VALUES(?,?,?)", (now, action, json.dumps(state, allow_nan=False)))
 
     while True:
-        now, s, price = market()
+        now, s, price = market(demo=args.demo)
         if args.sentiment and s["side"] and not state.get("position") and state.get("last") != s["bar"] and now-s["bar"] < 90000:
             s = filter_entry(s, now)
             state["sentiment"] = {k: s.get(k) for k in ("fear", "funding", "filter_status", "bar")}
             print("Fear & Greed Index by Alternative.me", state["sentiment"], flush=True)
         state.update(regime=s["regime"], mark=price, sentiment_enabled=args.sentiment)
-        if args.live:
+        if args.live or args.demo:
             action = live(ex, state, now, s, price, args.leverage, save, exit_reason)
         else:
             action = paper(state, now, s, price, args.leverage)
@@ -107,9 +111,11 @@ if __name__ == "__main__":
     parser.add_argument("--leverage", type=int, choices=(3, 4, 5), default=3)
     parser.add_argument("--cash", type=float, default=1000)
     parser.add_argument("--sentiment", action="store_true")
-    parser.add_argument("--live", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--live", action="store_true")
+    mode.add_argument("--demo", action="store_true")
     args = parser.parse_args()
-    if args.live and args.once:
+    if (args.live or args.demo) and args.once:
         parser.error("live mode requires continuous supervision")
     try:
         run(args)

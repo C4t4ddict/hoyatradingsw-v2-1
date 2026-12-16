@@ -2,6 +2,7 @@
 import os
 import time
 
+from demo_exchange import DemoExchange
 from compound_sizing import account, plan
 from exchange import get_exchange
 from live_controls import get_live_control_store
@@ -37,7 +38,10 @@ def enter(ex, order, state, save):
     if (notional < (limits["cost"]["min"] or 0)
             or float(qty) < (limits["amount"]["min"] or 0)):
         return "below_minimum"
-    if not get_live_control_store().authorize_order(notional)["allowed"]:
+    if isinstance(ex, DemoExchange):
+        if not ex.enabled() or notional > 500:
+            return "blocked"
+    elif not get_live_control_store().authorize_order(notional)["allowed"]:
         return "blocked"
     triggers = [ex.price_to_precision(SYMBOL, order[k]) for k in ("stop", "target")]
     if abs(float(triggers[0])-order["entry"])/order["entry"] > .0121:

@@ -1,5 +1,7 @@
 # HoyaTradingSW v2
 
+[전략 개발과 검증 보고서](docs/DEVELOPMENT_REPORT.md) · [Word 보고서](docs/DEVELOPMENT_REPORT.docx)
+
 [현물 리스크 복구와 선물 자동매매 분석 보고서](docs/TRADING_GUIDE.md) · [Word 문서](docs/TRADING_GUIDE.docx)
 
 Binance API + TradingView Webhook + Python 기반 자동매매/백테스트 플랫폼.

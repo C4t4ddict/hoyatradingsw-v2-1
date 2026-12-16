@@ -25,6 +25,6 @@ data/range/paper.db와 live.db의 events에 관측과 상태를 저장한다. --
 
 ## 실거래 연결 상태
 
-실제 거래소 인증 및 체결 검증 전이다. --live를 별도로 지정해야 하며 DRY_RUN=false, BINANCE_TESTNET=false, Binance 키, 기존 운영 화면의 이중 승인 및 주문 한도, BTCUSDT 단방향 격리와 지정한 레버리지, 자동 증거금 추가 해제가 필요하다. 테스트넷 연결은 지원하지 않는다. 이미 존재하는 외부 포지션은 인수하지 않는다.
+실제 거래소 인증 및 체결 검증 전이다. --live를 별도로 지정해야 하며 DRY_RUN=false, BINANCE_TESTNET=false, Binance 키, 기존 운영 화면의 이중 승인 및 주문 한도, BTCUSDT 단방향 격리와 지정한 레버리지, 자동 증거금 추가 해제가 필요하다. 테스트넷은 별도 --demo 경로를 사용하며 실제 인증 작동은 미검증이다. 이미 존재하는 외부 포지션은 인수하지 않는다.
 
 시장가 체결 직후 [Binance 조건부 주문 API](https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/New-Algo-Order)로 표시가격 기준 reduceOnly 손절과 익절을 순차 등록한다. 주문 사이 공백, 급변, 통신 실패로 예산 초과 손실 또는 청산이 가능하다. 보호 등록 실패 시 축소 전용 종료를 시도한다. 미확정 주문 상태는 재시작을 차단한다. 오류나 Ctrl+C로 프로세스 종료 시 거래소 주문과 잔량을 직접 대조해야 한다. 종료 자체는 포지션 청산이나 주문 취소를 수행하지 않는다. 실거래 승인이 만료되면 신규 진입만 차단한다.
