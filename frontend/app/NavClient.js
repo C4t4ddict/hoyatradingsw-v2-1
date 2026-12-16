@@ -7,6 +7,7 @@ const navItems = [
   { href: '/intel', label: '시장 인텔리전스' },
   { href: '/backtest', label: '백테스트' },
   { href: '/paper', label: '모의투자' },
+  { href: '/range', label: '개인 전략' },
   { href: '/risk', label: '위험 관리' },
   { href: '/operations', label: '운영·보안' },
   { href: '/account', label: '계정' },
