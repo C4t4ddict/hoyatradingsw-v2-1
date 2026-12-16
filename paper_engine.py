@@ -274,7 +274,7 @@ class EventDrivenPaperEngine:
                 current_equity=nav,
                 equity_peak=self.portfolio.equity_peak,
                 daily_realized_pnl=self.portfolio.daily_realized_pnl,
-                latest_bar_ms=signal_bar_ms,
+                latest_bar_ms=signal_bar_ms + FOUR_HOURS_MS,
                 now_ms=now_ms,
                 spread_bps=float((spreads_bps or {}).get(symbol, 0.0)),
                 balance_consistent=balance_consistent,

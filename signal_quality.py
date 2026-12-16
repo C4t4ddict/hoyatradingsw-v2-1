@@ -219,6 +219,7 @@ def analyze_market_regime(
     volumes: Optional[Iterable[float]] = None,
     funding_rate: float = 0.0,
     alt_returns: Optional[Iterable[float]] = None,
+    periods_per_year: int = 365,
     as_of_index: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Use only observations at or before as_of_index and return an exposure multiplier."""
@@ -232,7 +233,7 @@ def analyze_market_regime(
     slow = sum(prices[-60:]) / 60
     direction = "bull" if fast > slow * 1.01 else "bear" if fast < slow * 0.99 else "sideways"
     recent = returns[-30:]
-    volatility = pd.Series(recent).std(ddof=0) * math.sqrt(365)
+    volatility = pd.Series(recent).std(ddof=0) * math.sqrt(periods_per_year)
     volatility_regime = "high" if volatility >= 0.60 else "normal"
     multiplier, reasons = 1.0, []
     if direction == "bear":

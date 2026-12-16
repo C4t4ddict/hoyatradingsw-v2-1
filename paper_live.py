@@ -836,6 +836,7 @@ def _update_vol_target_session(state: Dict[str, Any], cfg: Dict[str, Any], path:
         [float(row[4]) for row in btc_history],
         volumes=[float(row[5]) for row in btc_history],
         funding_rate=0.0,
+        periods_per_year=365 * 6,
         alt_returns=eth_returns,
     )
     state["market_regime"] = regime

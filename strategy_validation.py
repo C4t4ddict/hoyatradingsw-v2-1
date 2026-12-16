@@ -59,7 +59,7 @@ def performance_metrics(returns: pd.Series, annualization: int = 365) -> Dict[st
     annualized = float(equity.iloc[-1] ** (1.0 / years) - 1.0) if equity.iloc[-1] > 0 else -1.0
     volatility = float(values.std(ddof=0))
     sharpe = float(values.mean() / volatility * math.sqrt(annualization)) if volatility > 0 else 0.0
-    drawdown = equity / equity.cummax() - 1.0
+    drawdown = equity / equity.cummax().clip(lower=1.0) - 1.0
     return {
         "total_return_pct": total * 100.0,
         "annualized_return_pct": annualized * 100.0,
@@ -198,31 +198,31 @@ def benchmark_comparison(strategy_returns: pd.Series, benchmark_returns: pd.Seri
     }
 
 
-def run_validation_suite(frame: pd.DataFrame, *, strategy_column: str, benchmark_column: str, output_dir: Path, seed: int = 42) -> Dict[str, object]:
+def run_validation_suite(frame: pd.DataFrame, *, strategy_column: str, benchmark_column: str, output_dir: Path, seed: int = 42, annualization: int = 365) -> Dict[str, object]:
     required = {strategy_column, benchmark_column, "turnover"}
     missing = required.difference(frame.columns)
     if missing:
         raise ValueError(f"missing columns: {sorted(missing)}")
     strategy_returns = pd.Series(frame[strategy_column], dtype=float)
     benchmark_returns = pd.Series(frame[benchmark_column], dtype=float)
-    regimes = classify_market_regimes(benchmark_returns)
+    regimes = classify_market_regimes(benchmark_returns, annualization=annualization)
     train_bars = max(20, len(frame) // 2)
     test_bars = max(10, len(frame) // 5)
     folds = purged_walk_forward_splits(len(frame), train_bars=train_bars, test_bars=test_bars, purge_bars=1, embargo_bars=1)
-    walk_forward = purged_walk_forward_report(strategy_returns, folds)
+    walk_forward = purged_walk_forward_report(strategy_returns, folds, annualization)
     report = {
-        "strategy": performance_metrics(strategy_returns),
-        "benchmark": benchmark_comparison(strategy_returns, benchmark_returns),
+        "strategy": performance_metrics(strategy_returns, annualization),
+        "benchmark": benchmark_comparison(strategy_returns, benchmark_returns, annualization),
         "monte_carlo": monte_carlo_trade_paths(strategy_returns.dropna(), seed=seed),
         "methodology": {
-            "causal_regimes": True,
+            "annualization": annualization, "causal_regimes": True,
             "monte_carlo_seed": seed,
             "selection_rule": "training and validation evidence only; final holdout remains evaluation-only",
         },
     }
     output_dir.mkdir(parents=True, exist_ok=True)
-    regime_table = regime_performance(strategy_returns, regimes)
-    cost_table = apply_cost_stress(strategy_returns, frame["turnover"], funding_returns=frame.get("funding_return"))
+    regime_table = regime_performance(strategy_returns, regimes, annualization)
+    cost_table = apply_cost_stress(strategy_returns, frame["turnover"], annualization=annualization, funding_returns=frame.get("funding_return"))
     candidate_columns = [column for column in frame.columns if column.endswith("_return") and column not in {benchmark_column, "funding_return"}]
     correlation = strategy_correlation({column: frame[column] for column in candidate_columns})
     (output_dir / "validation_report.json").write_text(json.dumps(report, indent=2, sort_keys=True), encoding="utf-8")
@@ -240,9 +240,10 @@ def main() -> None:
     parser.add_argument("--benchmark-column", default="benchmark_return")
     parser.add_argument("--output-dir", default="research/output/validation")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--annualization", type=int, default=365)
     args = parser.parse_args()
     frame = pd.read_csv(args.returns_csv)
-    run_validation_suite(frame, strategy_column=args.strategy_column, benchmark_column=args.benchmark_column, output_dir=Path(args.output_dir), seed=args.seed)
+    run_validation_suite(frame, strategy_column=args.strategy_column, benchmark_column=args.benchmark_column, output_dir=Path(args.output_dir), seed=args.seed, annualization=args.annualization)
 
 
 if __name__ == "__main__":
