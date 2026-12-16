@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import sqlite3
 import uuid
@@ -20,6 +21,14 @@ DEFAULT_GATES: Dict[str, Dict[str, float]] = {
     "live": {"min_observation_days": 30, "min_trades": 100, "min_holdout_sharpe": 0.50, "max_drawdown_pct": 12, "max_slippage_deviation_bps": 15},
 }
 REQUIRED_EVIDENCE = ("test_run_id", "code_sha", "dataset_as_of")
+
+
+def _drawdown(value):
+    try:
+        magnitude = abs(float(value))
+    except (ValueError, TypeError):
+        return math.inf
+    return magnitude if math.isfinite(magnitude) else math.inf
 
 
 def _now() -> str:
@@ -166,7 +175,7 @@ class StrategyRegistry:
             return {"decision": "unchanged", "stage": current, "reason": "already at research"}
         gate = DEFAULT_GATES[current]
         reasons = []
-        if float(metrics.get("max_drawdown_pct", 0.0)) > gate["max_drawdown_pct"]:
+        if _drawdown(metrics.get("max_drawdown_pct", 0.0)) > gate["max_drawdown_pct"]:
             reasons.append("drawdown gate breached")
         if float(metrics.get("slippage_deviation_bps", 0.0)) > gate["max_slippage_deviation_bps"]:
             reasons.append("slippage gate breached")
@@ -191,7 +200,7 @@ class StrategyRegistry:
             (float(metrics.get("observation_days", 0)) >= gate["min_observation_days"], "minimum observation days not met"),
             (int(metrics.get("trades", 0)) >= gate["min_trades"], "minimum trades not met"),
             (float(metrics.get("holdout_sharpe", -999)) >= gate["min_holdout_sharpe"], "holdout Sharpe gate not met"),
-            (float(metrics.get("max_drawdown_pct", 999)) <= gate["max_drawdown_pct"], "drawdown gate not met"),
+            (_drawdown(metrics.get("max_drawdown_pct", 999)) <= gate["max_drawdown_pct"], "drawdown gate not met"),
             (float(metrics.get("slippage_deviation_bps", 999)) <= gate["max_slippage_deviation_bps"], "slippage gate not met"),
         )
         failures.extend(message for passed, message in checks if not passed)
