@@ -1,0 +1,624 @@
+{
+  "sha256": "236e548882222b271138a33dde9f21badf12770f101c299c65a1f54c30c0b1de",
+  "revision": "1c833cfd816456c0970e3609ef6b4bbb66501f4c",
+  "start": "2021-07-20 00:00:00+00:00",
+  "end": "2026-12-16 12:00:00+00:00",
+  "funding_missing": 0,
+  "scenarios": {
+    "hold_1": {
+      "full": {
+        "total_return_pct": 30.690595679955933,
+        "annualized_return_pct": 5.069310305490515,
+        "sharpe": 0.3797044008256224,
+        "max_drawdown_pct": 83.06950537422887,
+        "positive_period_pct": 51.290703559979754
+      },
+      "train": {
+        "total_return_pct": 62.94720428561804,
+        "annualized_return_pct": 22.032984554456036,
+        "sharpe": 0.6315942963313462,
+        "max_drawdown_pct": 83.06950537422887,
+        "positive_period_pct": 51.24767225325885
+      },
+      "validation": {
+        "total_return_pct": 43.08292927494746,
+        "annualized_return_pct": 14.479458085418795,
+        "sharpe": 0.5208007706381834,
+        "max_drawdown_pct": 59.76653699236666,
+        "positive_period_pct": 51.46501206480524
+      },
+      "holdout": {
+        "total_return_pct": -43.945613826308495,
+        "annualized_return_pct": -84.41347480836913,
+        "sharpe": -3.2169995916402745,
+        "max_drawdown_pct": 52.27909171248479,
+        "positive_period_pct": 50.146627565982406
+      },
+      "fresh": {
+        "total_return_pct": -44.43869926141614,
+        "annualized_return_pct": -84.84948081881565,
+        "sharpe": -3.26313692313098,
+        "max_drawdown_pct": 52.30245126489669,
+        "positive_period_pct": 49.41348973607038
+      }
+    },
+    "hold_2": {
+      "full": {
+        "total_return_pct": 30.56006825171329,
+        "annualized_return_pct": 5.049915322775678,
+        "sharpe": 0.37939235590457654,
+        "max_drawdown_pct": 83.0695053742289,
+        "positive_period_pct": 51.290703559979754
+      },
+      "train": {
+        "total_return_pct": 62.784460521202035,
+        "annualized_return_pct": 21.98326434100335,
+        "sharpe": 0.6309672973401491,
+        "max_drawdown_pct": 83.0695053742289,
+        "positive_period_pct": 51.24767225325885
+      },
+      "validation": {
+        "total_return_pct": 43.08292927494757,
+        "annualized_return_pct": 14.47945808541884,
+        "sharpe": 0.520800770638184,
+        "max_drawdown_pct": 59.766536992366696,
+        "positive_period_pct": 51.46501206480524
+      },
+      "holdout": {
+        "total_return_pct": -43.94561382630832,
+        "annualized_return_pct": -84.41347480836899,
+        "sharpe": -3.2169995916402647,
+        "max_drawdown_pct": 52.279091712484735,
+        "positive_period_pct": 50.146627565982406
+      },
+      "fresh": {
+        "total_return_pct": -44.494191193773624,
+        "annualized_return_pct": -84.89801694197043,
+        "sharpe": -3.2691106283039546,
+        "max_drawdown_pct": 52.30245126489673,
+        "positive_period_pct": 49.41348973607038
+      }
+    },
+    "hold_3": {
+      "full": {
+        "total_return_pct": 30.429736272561712,
+        "annualized_return_pct": 5.030533602928733,
+        "sharpe": 0.379080579837798,
+        "max_drawdown_pct": 83.06950537422883,
+        "positive_period_pct": 51.290703559979754
+      },
+      "train": {
+        "total_return_pct": 62.621960445956134,
+        "annualized_return_pct": 21.933589199086367,
+        "sharpe": 0.6303406350666527,
+        "max_drawdown_pct": 83.06950537422883,
+        "positive_period_pct": 51.24767225325885
+      },
+      "validation": {
+        "total_return_pct": 43.08292927494792,
+        "annualized_return_pct": 14.479458085418951,
+        "sharpe": 0.5208007706381862,
+        "max_drawdown_pct": 59.76653699236674,
+        "positive_period_pct": 51.46501206480524
+      },
+      "holdout": {
+        "total_return_pct": -43.945613826308495,
+        "annualized_return_pct": -84.41347480836913,
+        "sharpe": -3.2169995916402776,
+        "max_drawdown_pct": 52.279091712484856,
+        "positive_period_pct": 50.146627565982406
+      },
+      "fresh": {
+        "total_return_pct": -44.54960003365147,
+        "annualized_return_pct": -84.94637345366205,
+        "sharpe": -3.275038722389157,
+        "max_drawdown_pct": 52.302451264896796,
+        "positive_period_pct": 49.41348973607038
+      }
+    },
+    "paper_1": {
+      "full": {
+        "total_return_pct": -10.659729016184682,
+        "annualized_return_pct": -2.060903851564355,
+        "sharpe": -0.3812199665116183,
+        "max_drawdown_pct": 15.923690917591893,
+        "positive_period_pct": 47.798211574152184
+      },
+      "train": {
+        "total_return_pct": -10.689428323926098,
+        "annualized_return_pct": -4.505766351625762,
+        "sharpe": -0.568213704294611,
+        "max_drawdown_pct": 15.923690917591893,
+        "positive_period_pct": 44.30167597765363
+      },
+      "validation": {
+        "total_return_pct": 0.0355356282180086,
+        "annualized_return_pct": 0.013411654473594048,
+        "sharpe": 0.31799691261915053,
+        "max_drawdown_pct": 0.06375011524015761,
+        "positive_period_pct": 50.586004825922096
+      },
+      "holdout": {
+        "total_return_pct": -0.0022808510303007345,
+        "annualized_return_pct": -0.007323955718119279,
+        "sharpe": -2.8799155174971918,
+        "max_drawdown_pct": 0.0030978700383044178,
+        "positive_period_pct": 51.61290322580645
+      },
+      "fresh": {
+        "total_return_pct": -6.899189282235607,
+        "annualized_return_pct": -20.511352437008888,
+        "sharpe": -1.8921152086475117,
+        "max_drawdown_pct": 9.418979565293617,
+        "positive_period_pct": 48.82697947214076
+      },
+      "last_fill_bar_end": "2024-06-13 00:00:00+00:00",
+      "cost_through_2023": 47.35527042738646,
+      "fills": 1069,
+      "blocked": 9779,
+      "cost_usdt": 47.35624492830707
+    },
+    "paper_2": {
+      "full": {
+        "total_return_pct": -13.143865402516964,
+        "annualized_return_pct": -2.569814640969448,
+        "sharpe": -0.4852731318665666,
+        "max_drawdown_pct": 16.767511228546983,
+        "positive_period_pct": 47.78133963219167
+      },
+      "train": {
+        "total_return_pct": -13.197813831552308,
+        "annualized_return_pct": -5.608801689820608,
+        "sharpe": -0.7244335635967849,
+        "max_drawdown_pct": 16.767511228546983,
+        "positive_period_pct": 44.171322160148975
+      },
+      "validation": {
+        "total_return_pct": 0.068606585275921,
+        "annualized_return_pct": 0.025890442544374004,
+        "sharpe": 0.33233729531953643,
+        "max_drawdown_pct": 0.11825538160892268,
+        "positive_period_pct": 51.068597035505
+      },
+      "holdout": {
+        "total_return_pct": -0.006451156696551941,
+        "annualized_return_pct": -0.02071411370920817,
+        "sharpe": -3.288963968961141,
+        "max_drawdown_pct": 0.00846921272676937,
+        "positive_period_pct": 48.240469208211145
+      },
+      "fresh": {
+        "total_return_pct": -8.214914145346974,
+        "annualized_return_pct": -24.062565094061895,
+        "sharpe": -2.278680660407575,
+        "max_drawdown_pct": 10.259603188668109,
+        "positive_period_pct": 47.65395894428153
+      },
+      "last_fill_bar_end": "2024-06-12 12:00:00+00:00",
+      "cost_through_2023": 87.19915474554868,
+      "fills": 1080,
+      "blocked": 9794,
+      "cost_usdt": 87.2026199940506
+    },
+    "paper_3": {
+      "full": {
+        "total_return_pct": -16.166947560181587,
+        "annualized_return_pct": -3.205396737767696,
+        "sharpe": -0.6217442313498869,
+        "max_drawdown_pct": 19.097204661339795,
+        "positive_period_pct": 47.1233338957314
+      },
+      "train": {
+        "total_return_pct": -16.218433869807768,
+        "annualized_return_pct": -6.962439081327043,
+        "sharpe": -0.9272596379236566,
+        "max_drawdown_pct": 19.097204661339795,
+        "positive_period_pct": 43.64990689013035
+      },
+      "validation": {
+        "total_return_pct": 0.06213852581309354,
+        "annualized_return_pct": 0.023450027430582665,
+        "sharpe": 0.3104186860477869,
+        "max_drawdown_pct": 0.11585069306728757,
+        "positive_period_pct": 50.06894174422612
+      },
+      "holdout": {
+        "total_return_pct": -0.0006850717212625312,
+        "annualized_return_pct": -0.0021998470767337075,
+        "sharpe": -2.262567061700281,
+        "max_drawdown_pct": 0.0011634024539186605,
+        "positive_period_pct": 49.41348973607038
+      },
+      "fresh": {
+        "total_return_pct": -9.607431602747084,
+        "annualized_return_pct": -27.70040219340132,
+        "sharpe": -2.691891080560311,
+        "max_drawdown_pct": 11.092992098083831,
+        "positive_period_pct": 47.214076246334315
+      },
+      "last_fill_bar_end": "2024-06-12 12:00:00+00:00",
+      "cost_through_2023": 122.3126769942977,
+      "fills": 1092,
+      "blocked": 9811,
+      "cost_usdt": 122.31766771571345
+    },
+    "band_1": {
+      "full": {
+        "total_return_pct": 3.5193726129290503,
+        "annualized_return_pct": 0.6410624262801035,
+        "sharpe": 0.11705757804256171,
+        "max_drawdown_pct": 15.181043892906976,
+        "positive_period_pct": 43.42837860637759
+      },
+      "train": {
+        "total_return_pct": -7.447484610710231,
+        "annualized_return_pct": -3.1069994463031936,
+        "sharpe": -0.3540100648018235,
+        "max_drawdown_pct": 15.181043892906976,
+        "positive_period_pct": 43.14711359404097
+      },
+      "validation": {
+        "total_return_pct": 17.769066188621995,
+        "annualized_return_pct": 6.368042763318016,
+        "sharpe": 0.7294744883352947,
+        "max_drawdown_pct": 8.913825831745982,
+        "positive_period_pct": 42.88176490865219
+      },
+      "holdout": {
+        "total_return_pct": -5.026558999068365,
+        "annualized_return_pct": -15.262165751566958,
+        "sharpe": -1.5276584661930963,
+        "max_drawdown_pct": 8.302725973626778,
+        "positive_period_pct": 50.29325513196481
+      },
+      "fresh": {
+        "total_return_pct": -5.961496950963763,
+        "annualized_return_pct": -17.911789179207315,
+        "sharpe": -1.8505008341909608,
+        "max_drawdown_pct": 8.14057909088074,
+        "positive_period_pct": 50.146627565982406
+      },
+      "last_fill_bar_end": "2026-11-09 12:00:00+00:00",
+      "cost_through_2023": 46.18358492484899,
+      "fills": 1180,
+      "blocked": 14,
+      "cost_usdt": 129.04959227888088
+    },
+    "band_2": {
+      "full": {
+        "total_return_pct": -14.612215699913511,
+        "annualized_return_pct": -2.8762332864268436,
+        "sharpe": -0.5963377633005518,
+        "max_drawdown_pct": 16.87736479562304,
+        "positive_period_pct": 47.45233676396153
+      },
+      "train": {
+        "total_return_pct": -14.612407084552704,
+        "annualized_return_pct": -6.239194188826813,
+        "sharpe": -0.8861083631782869,
+        "max_drawdown_pct": 16.87736479562304,
+        "positive_period_pct": 43.38919925512104
+      },
+      "validation": {
+        "total_return_pct": 0.005997996825146679,
+        "annualized_return_pct": 0.002263937920043979,
+        "sharpe": 0.3653973281030307,
+        "max_drawdown_pct": 0.011123270097124216,
+        "positive_period_pct": 51.05136159944846
+      },
+      "holdout": {
+        "total_return_pct": -0.005773514174611805,
+        "annualized_return_pct": -0.01853840027939979,
+        "sharpe": -3.39303943257029,
+        "max_drawdown_pct": 0.007374888529820822,
+        "positive_period_pct": 48.82697947214076
+      },
+      "fresh": {
+        "total_return_pct": -7.148117867816528,
+        "annualized_return_pct": -21.19181127514924,
+        "sharpe": -2.242209351677224,
+        "max_drawdown_pct": 8.84437979847773,
+        "positive_period_pct": 49.41348973607038
+      },
+      "last_fill_bar_end": "2023-08-18 12:00:00+00:00",
+      "cost_through_2023": 64.31534810515309,
+      "fills": 380,
+      "blocked": 5896,
+      "cost_usdt": 64.31534810515309
+    },
+    "band_3": {
+      "full": {
+        "total_return_pct": -12.843500816429387,
+        "annualized_return_pct": -2.5076548427954815,
+        "sharpe": -0.5517186564139301,
+        "max_drawdown_pct": 15.040745753847773,
+        "positive_period_pct": 15.370339126033405
+      },
+      "train": {
+        "total_return_pct": -12.843500816429387,
+        "annualized_return_pct": -5.451861669379754,
+        "sharpe": -0.819783993943565,
+        "max_drawdown_pct": 15.040745753847773,
+        "positive_period_pct": 33.9292364990689
+      },
+      "validation": {
+        "total_return_pct": 0.0,
+        "annualized_return_pct": 0.0,
+        "sharpe": 0.0,
+        "max_drawdown_pct": 0.0,
+        "positive_period_pct": 0.0
+      },
+      "holdout": {
+        "total_return_pct": 0.0,
+        "annualized_return_pct": 0.0,
+        "sharpe": 0.0,
+        "max_drawdown_pct": 0.0,
+        "positive_period_pct": 0.0
+      },
+      "fresh": {
+        "total_return_pct": -8.320111247648876,
+        "annualized_return_pct": -24.34168892910452,
+        "sharpe": -2.632022105972244,
+        "max_drawdown_pct": 9.56832556058057,
+        "positive_period_pct": 48.240469208211145
+      },
+      "last_fill_bar_end": "2023-07-26 12:00:00+00:00",
+      "cost_through_2023": 77.8496360059168,
+      "fills": 339,
+      "blocked": 6073,
+      "cost_usdt": 77.84963600591679
+    },
+    "single_vol_1": {
+      "full": {
+        "total_return_pct": -10.91090598025466,
+        "annualized_return_pct": -2.111832963156701,
+        "sharpe": -0.37828527861477296,
+        "max_drawdown_pct": 15.311850566669793,
+        "positive_period_pct": 47.35954108317868
+      },
+      "train": {
+        "total_return_pct": -10.907500471387754,
+        "annualized_return_pct": -4.600927260996357,
+        "sharpe": -0.5618603961315737,
+        "max_drawdown_pct": 15.310993058703703,
+        "positive_period_pct": 43.38919925512104
+      },
+      "validation": {
+        "total_return_pct": 0.0007343523235725513,
+        "annualized_return_pct": 0.0002771850935001652,
+        "sharpe": 0.03489921739761581,
+        "max_drawdown_pct": 0.013672723471269688,
+        "positive_period_pct": 50.5342985177525
+      },
+      "holdout": {
+        "total_return_pct": -0.004556760575791241,
+        "annualized_return_pct": -0.014631675850662607,
+        "sharpe": -2.879917295715924,
+        "max_drawdown_pct": 0.0061889893302247145,
+        "positive_period_pct": 51.61290322580645
+      },
+      "fresh": {
+        "total_return_pct": -5.961496950963763,
+        "annualized_return_pct": -17.911789179207315,
+        "sharpe": -1.8505008341909608,
+        "max_drawdown_pct": 8.14057909088074,
+        "positive_period_pct": 50.146627565982406
+      },
+      "last_fill_bar_end": "2023-09-01 04:00:00+00:00",
+      "cost_through_2023": 40.81860422256865,
+      "fills": 384,
+      "blocked": 5978,
+      "cost_usdt": 40.81860422256865
+    },
+    "single_vol_2": {
+      "full": {
+        "total_return_pct": -12.276789368797292,
+        "annualized_return_pct": -2.3908492006707194,
+        "sharpe": -0.43613320576368114,
+        "max_drawdown_pct": 15.896895869998461,
+        "positive_period_pct": 47.46077273494179
+      },
+      "train": {
+        "total_return_pct": -12.276985987964284,
+        "annualized_return_pct": -5.2017116415464475,
+        "sharpe": -0.6480302923141488,
+        "max_drawdown_pct": 15.896895869998461,
+        "positive_period_pct": 43.40782122905028
+      },
+      "validation": {
+        "total_return_pct": 0.005997996825191088,
+        "annualized_return_pct": 0.002263937920043979,
+        "sharpe": 0.3653973281194935,
+        "max_drawdown_pct": 0.011123270097079807,
+        "positive_period_pct": 51.05136159944846
+      },
+      "holdout": {
+        "total_return_pct": -0.0057735141746562135,
+        "annualized_return_pct": -0.01853840027954412,
+        "sharpe": -3.3930394325760593,
+        "max_drawdown_pct": 0.007374888529865231,
+        "positive_period_pct": 48.82697947214076
+      },
+      "fresh": {
+        "total_return_pct": -7.148117867816528,
+        "annualized_return_pct": -21.19181127514924,
+        "sharpe": -2.242209351677224,
+        "max_drawdown_pct": 8.84437979847773,
+        "positive_period_pct": 49.41348973607038
+      },
+      "last_fill_bar_end": "2023-08-18 12:00:00+00:00",
+      "cost_through_2023": 72.06837574904635,
+      "fills": 381,
+      "blocked": 5989,
+      "cost_usdt": 72.06837574904634
+    },
+    "single_vol_3": {
+      "full": {
+        "total_return_pct": -15.065171237148146,
+        "annualized_return_pct": -2.971623897464637,
+        "sharpe": -0.5613590276248328,
+        "max_drawdown_pct": 18.167909715373266,
+        "positive_period_pct": 15.825881558967437
+      },
+      "train": {
+        "total_return_pct": -15.065171237148146,
+        "annualized_return_pct": -6.442266940955898,
+        "sharpe": -0.8341108314675013,
+        "max_drawdown_pct": 18.167909715373266,
+        "positive_period_pct": 34.93482309124767
+      },
+      "validation": {
+        "total_return_pct": 0.0,
+        "annualized_return_pct": 0.0,
+        "sharpe": 0.0,
+        "max_drawdown_pct": 0.0,
+        "positive_period_pct": 0.0
+      },
+      "holdout": {
+        "total_return_pct": 0.0,
+        "annualized_return_pct": 0.0,
+        "sharpe": 0.0,
+        "max_drawdown_pct": 0.0,
+        "positive_period_pct": 0.0
+      },
+      "fresh": {
+        "total_return_pct": -8.320111247648876,
+        "annualized_return_pct": -24.34168892910452,
+        "sharpe": -2.632022105972244,
+        "max_drawdown_pct": 9.56832556058057,
+        "positive_period_pct": 48.240469208211145
+      },
+      "last_fill_bar_end": "2023-08-18 12:00:00+00:00",
+      "cost_through_2023": 97.35135155495989,
+      "fills": 379,
+      "blocked": 5989,
+      "cost_usdt": 97.35135155495989
+    },
+    "dynamic_1": {
+      "full": {
+        "total_return_pct": -4.245436127172642,
+        "annualized_return_pct": -0.7982675905498726,
+        "sharpe": -0.09534461569921832,
+        "max_drawdown_pct": 15.088025573612596,
+        "positive_period_pct": 50.050615825881565
+      },
+      "train": {
+        "total_return_pct": -4.243805789048372,
+        "annualized_return_pct": -1.75296501639991,
+        "sharpe": -0.1415850944530755,
+        "max_drawdown_pct": 15.088025573612596,
+        "positive_period_pct": 48.324022346368714
+      },
+      "validation": {
+        "total_return_pct": 0.015714188119653194,
+        "annualized_return_pct": 0.005931125267122361,
+        "sharpe": 0.30043514816508166,
+        "max_drawdown_pct": 0.036131424194207895,
+        "positive_period_pct": 51.74077904170975
+      },
+      "holdout": {
+        "total_return_pct": -0.01741404450252837,
+        "annualized_return_pct": -0.05590823417319646,
+        "sharpe": -3.363480521416642,
+        "max_drawdown_pct": 0.022457128204189658,
+        "positive_period_pct": 49.266862170087975
+      },
+      "fresh": {
+        "total_return_pct": -6.313958447374035,
+        "annualized_return_pct": -18.895677699482682,
+        "sharpe": -1.7201956456343266,
+        "max_drawdown_pct": 9.204312016352512,
+        "positive_period_pct": 50.0
+      },
+      "last_fill_bar_end": "2023-08-18 12:00:00+00:00",
+      "cost_through_2023": 51.58544159960346,
+      "fills": 517,
+      "blocked": 8575,
+      "cost_usdt": 51.58544159960346
+    },
+    "dynamic_2": {
+      "full": {
+        "total_return_pct": -8.005215751759954,
+        "annualized_return_pct": -1.5296836463244423,
+        "sharpe": -0.21702910323080207,
+        "max_drawdown_pct": 17.175705775935178,
+        "positive_period_pct": 49.434789944322596
+      },
+      "train": {
+        "total_return_pct": -8.005371554095596,
+        "annualized_return_pct": -3.345614100937977,
+        "sharpe": -0.32246240960223954,
+        "max_drawdown_pct": 17.175705775935178,
+        "positive_period_pct": 47.76536312849162
+      },
+      "validation": {
+        "total_return_pct": 0.004532161928527678,
+        "annualized_return_pct": 0.001710667805121524,
+        "sharpe": 0.36538596390175765,
+        "max_drawdown_pct": 0.008405165164915296,
+        "positive_period_pct": 51.05136159944846
+      },
+      "holdout": {
+        "total_return_pct": -0.004362603954377597,
+        "annualized_return_pct": -0.01400827251816228,
+        "sharpe": -3.3930363128430705,
+        "max_drawdown_pct": 0.005572658276720155,
+        "positive_period_pct": 48.82697947214076
+      },
+      "fresh": {
+        "total_return_pct": -7.369931637356131,
+        "annualized_return_pct": -21.794761489525737,
+        "sharpe": -2.0292963834172157,
+        "max_drawdown_pct": 9.835339502030237,
+        "positive_period_pct": 49.70674486803519
+      },
+      "last_fill_bar_end": "2023-08-18 12:00:00+00:00",
+      "cost_through_2023": 95.16746978850742,
+      "fills": 534,
+      "blocked": 8576,
+      "cost_usdt": 95.16746978850743
+    },
+    "dynamic_3": {
+      "full": {
+        "total_return_pct": -7.016091984579809,
+        "annualized_return_pct": -1.3349339890114775,
+        "sharpe": -0.20147067009967448,
+        "max_drawdown_pct": 16.119947060401795,
+        "positive_period_pct": 49.79753669647376
+      },
+      "train": {
+        "total_return_pct": -7.140355322894387,
+        "annualized_return_pct": -2.9760001193860575,
+        "sharpe": -0.3056601258685008,
+        "max_drawdown_pct": 16.119947060401795,
+        "positive_period_pct": 47.97020484171322
+      },
+      "validation": {
+        "total_return_pct": 0.14168692465104105,
+        "annualized_return_pct": 0.053457018288516345,
+        "sharpe": 0.5913647960298647,
+        "max_drawdown_pct": 0.09820600222745224,
+        "positive_period_pct": 51.344364012409514
+      },
+      "holdout": {
+        "total_return_pct": -0.007857340606831631,
+        "annualized_return_pct": -0.025228858034131996,
+        "sharpe": -2.9400788846590205,
+        "max_drawdown_pct": 0.010704518648219086,
+        "positive_period_pct": 51.02639296187683
+      },
+      "fresh": {
+        "total_return_pct": -8.275455311697865,
+        "annualized_return_pct": -24.223287933278947,
+        "sharpe": -2.2977193228426716,
+        "max_drawdown_pct": 10.345842535991157,
+        "positive_period_pct": 49.266862170087975
+      },
+      "last_fill_bar_end": "2025-02-06 08:00:00+00:00",
+      "cost_through_2023": 112.8549118707346,
+      "fills": 451,
+      "blocked": 8872,
+      "cost_usdt": 112.86444013931755
+    }
+  }
+}
