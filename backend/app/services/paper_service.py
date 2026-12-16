@@ -24,6 +24,7 @@ DEFAULT_PAPER_CONFIG = {
 def _safe_paper_config(overrides: dict = None):
     config = dict(DEFAULT_PAPER_CONFIG)
     requested = overrides or {}
+    config['recovery_enabled'] = requested.get('recovery_enabled') is True
     config['initial_usdt'] = min(1_000_000.0, max(100.0, float(requested.get('initial_usdt', config['initial_usdt']))))
     config['target_volatility'] = min(0.25, max(0.01, float(requested.get('target_volatility', config['target_volatility']))))
     config['live_refresh_sec'] = min(3600, max(15, int(requested.get('live_refresh_sec', config['live_refresh_sec']))))

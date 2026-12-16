@@ -854,6 +854,7 @@ def _update_vol_target_session(state: Dict[str, Any], cfg: Dict[str, Any], path:
         exposure_multiplier=float(regime.get("exposure_multiplier", 0.0)),
     )
     policy = RiskPolicy(
+        recovery_enabled=cfg.get("recovery_enabled") is True,
         daily_loss_limit_pct=float(cfg.get("daily_loss_limit_pct", 0.02)),
         reduce_risk_drawdown_pct=float(cfg.get("reduce_risk_drawdown_pct", 0.10)),
         block_new_buy_drawdown_pct=float(cfg.get("block_new_buy_drawdown_pct", 0.15)),
@@ -916,6 +917,7 @@ def _update_vol_target_session(state: Dict[str, Any], cfg: Dict[str, Any], path:
         "data_quality": (outcome.get("decision") or {}).get("data_quality"),
         "rejected": outcome.get("rejected") or [],
         "pending_count": len(engine.pending_orders),
+        "recovery": engine.snapshot()["recovery"],
         "drawdown_pct": 1.0 - nav / max(engine.portfolio.equity_peak, 1e-9),
     }
     filled_events = ledger.filled_orders(state['session_id'])
