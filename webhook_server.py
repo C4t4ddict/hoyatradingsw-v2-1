@@ -12,7 +12,8 @@ from pydantic import BaseModel, field_validator
 from dotenv import load_dotenv
 
 from risk import RiskConfig, calc_position_size_usdt, calc_tp_price
-from exchange import get_exchange, place_market_order, fetch_account_status, fetch_pnl_snapshot
+from exchange import get_exchange, fetch_account_status, fetch_pnl_snapshot
+from protected_execution import execute_spot
 from profiles import resolve_profile
 from performance import log_trade, read_events, summarize
 from risk_guard import GuardConfig, can_trade, apply_trade_result
@@ -748,8 +749,16 @@ def webhook(signal: Signal, x_webhook_token: Optional[str] = Header(default=None
             if ml_short_confirm < ML_MIN_SHORT_CONFIRM:
                 return {"ignored": True, "reason": f"ml short confirm too low: {ml_short_confirm:.2f} < {ML_MIN_SHORT_CONFIRM:.2f}"}
 
+    preview = DRY_RUN or (WEBHOOK_TEST_TAG_FORCE_DRY_RUN and signal.strategy_tag in ("test", "paper"))
+    capital = risk_cfg.account_usdt
+    if not preview:
+        if mt != "spot" or not signal.signal_id:
+            return {"ignored": True, "reason": "protected spot requires signal id; use dedicated futures worker"}
+        capital = float(_get_exchange(mt, read_only=False).fetch_balance()["USDT"]["free"])
+        if not 0 < capital < float("inf"):
+            return {"ignored": True, "reason": "invalid available USDT"}
     effective_cfg = RiskConfig(
-        account_usdt=risk_cfg.account_usdt,
+        account_usdt=capital,
         risk_per_trade=profile["risk_per_trade"],
         max_position_usdt=risk_cfg.max_position_usdt * profile["max_position_multiplier"],
         min_order_usdt=risk_cfg.min_order_usdt,
@@ -838,7 +847,8 @@ def webhook(signal: Signal, x_webhook_token: Optional[str] = Header(default=None
 
     ex = _get_exchange(mt, read_only=False)
     try:
-        order = place_market_order(ex, signal.symbol, signal.side, qty, dry_run=effective_dry_run)
+        order = execute_spot(ex, signal.symbol, signal.side, qty, signal.price, sl, tp,
+                             signal.signal_id, dry_run=effective_dry_run)
     except Exception as e:
         safe_error = mask_text(str(e))
         maybe_alert("주문 실패", f"{mt} {signal.symbol} {signal.side} / {safe_error}")
