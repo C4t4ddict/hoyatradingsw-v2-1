@@ -217,7 +217,7 @@ def analyze_market_regime(
     closes: Iterable[float],
     *,
     volumes: Optional[Iterable[float]] = None,
-    funding_rate: float = 0.0,
+    funding_rate: Optional[float] = None,
     alt_returns: Optional[Iterable[float]] = None,
     periods_per_year: int = 365,
     as_of_index: Optional[int] = None,
@@ -252,7 +252,9 @@ def analyze_market_regime(
             liquidity = "thin" if ratio < 0.50 else "normal"
             if liquidity == "thin":
                 multiplier *= 0.50; reasons.append("thin_liquidity")
-    funding = "overheated" if abs(float(funding_rate)) >= 0.0005 else "normal"
+    funding = "unknown" if funding_rate is None else "normal"
+    if funding_rate is not None and abs(funding_rate) >= 0.0005:
+        funding = "overheated"
     if funding == "overheated":
         multiplier *= 0.70; reasons.append("funding_overheated")
     alt_correlation = None

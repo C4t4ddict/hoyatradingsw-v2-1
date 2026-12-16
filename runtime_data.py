@@ -138,6 +138,14 @@ class RuntimeStore:
             raise ValueError(f'{symbol}: {quality["missing"]} candles still missing')
         return quality
 
+    def funding_at(self, cutoff_ms):
+        with self.connection() as db:
+            row = db.execute(
+                "SELECT ts, rate FROM funding WHERE symbol=? AND ts BETWEEN ? AND ? ORDER BY ts DESC LIMIT 1",
+                ("BTC/USDT:USDT", cutoff_ms - 12 * 3600000, cutoff_ms),
+            ).fetchone()
+        return tuple(row) if row and math.isfinite(row[1]) else (None, None)
+
     def collect_funding(self, exchange, now_ms=None):
         now_ms = int(time.time() * 1000) if now_ms is None else now_ms
         symbol = 'BTC/USDT:USDT'
