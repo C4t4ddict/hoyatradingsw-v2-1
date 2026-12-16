@@ -2,21 +2,13 @@
 import json
 from bisect import bisect_right
 
-from compound_sizing import COST, account, plan
+from compound_sizing import COST, MIN_NET_BPS, account, hit, plan
 from range_signal import BAR, signal
 from range_worker import exit_reason
 from research.range_source import FILE
 
 
-def hit(p, o, high, low):
-    long = p["side"] == 1
-    if (low <= p["stop"] if long else high >= p["stop"]):
-        return min(o,p["stop"]) if long else max(o,p["stop"])
-    if (high >= p["target"] if long else low <= p["target"]):
-        return p["target"]
-
-
-def replay(data, leverage=3, gate=None):
+def replay(data, leverage=3, gate=None, *, min_net_bps=MIN_NET_BPS, estimates=None):
     rows, funding = data["klines"], data["fundingRate"]
     ts = [x[0] for x in funding]
     if len(rows)<97 or not ts or ts[0]>rows[96][0] or ts[-1]<rows[-1][0]-43200000 or any(
@@ -39,7 +31,11 @@ def replay(data, leverage=3, gate=None):
             if exit_reason(p, o, s, now):
                 price = o
         elif allowed and (gate is None or gate(s, now, funding[j-1])):
-            p = plan(s, o, cash, cash, leverage)
+            s.update(entry_funding=funding[j-1][1], min_net_bps=min_net_bps)
+            metrics = {}
+            p = plan(s, o, cash, cash, leverage, metrics=metrics)
+            if metrics and estimates is not None:
+                estimates.append(metrics)
             if p:
                 p.update(opened=now, funding=0.)
         if not p:

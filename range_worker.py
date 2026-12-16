@@ -1,5 +1,6 @@
 """Local BTC perpetual range worker. Default mode is simulation."""
 import argparse
+import math
 import json
 import sqlite3
 import time
@@ -8,7 +9,7 @@ from pathlib import Path
 import requests
 
 from sentiment_filter import filter_entry
-from compound_sizing import COST, account, plan
+from compound_sizing import COST, MIN_NET_BPS, account, plan
 from range_signal import BAR, signal
 
 
@@ -32,6 +33,12 @@ def market(*, demo=False):
     s = signal(rows, now)
     if abs(price/s["close"]-1) >= .01:
         s.update(regime="shock", side=0)
+    try:
+        rate = float(quote.get("lastFundingRate"))
+        if math.isfinite(rate):
+            s["entry_funding"] = rate
+    except (ValueError, TypeError):
+        pass  # Missing funding blocks entries only.
     return now, s, price
 
 
@@ -60,7 +67,7 @@ def paper(state, now, s, price, leverage):
             return "exit"
     elif allowed and state.get("last") != s["bar"] and now-s["bar"] < 90000:
         state["last"] = s["bar"]
-        order = plan(s, price, cash, cash, leverage)
+        order = plan(s, price, cash, cash, leverage, metrics=state.setdefault("last_estimate", {}))
         if order:
             state["position"] = dict(**order, opened=now)
             return "enter"
@@ -87,6 +94,7 @@ def run(args):
 
     while True:
         now, s, price = market(demo=args.demo)
+        s["min_net_bps"] = args.min_net_bps
         if args.sentiment and s["side"] and not state.get("position") and state.get("last") != s["bar"] and now-s["bar"] < 90000:
             s = filter_entry(s, now)
             state["sentiment"] = {k: s.get(k) for k in ("fear", "funding", "filter_status", "bar")}
@@ -111,10 +119,14 @@ if __name__ == "__main__":
     parser.add_argument("--leverage", type=int, choices=(3, 4, 5), default=3)
     parser.add_argument("--cash", type=float, default=1000)
     parser.add_argument("--sentiment", action="store_true")
+    parser.add_argument("--min-net-bps", type=float, default=MIN_NET_BPS,
+                        help="minimum estimated net return on notional in basis points")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--demo", action="store_true")
     args = parser.parse_args()
+    if not math.isfinite(args.min_net_bps) or args.min_net_bps <= 0:
+        parser.error("--min-net-bps must be positive and finite")
     if (args.live or args.demo) and args.once:
         parser.error("live mode requires continuous supervision")
     try:
