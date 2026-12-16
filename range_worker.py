@@ -7,6 +7,7 @@ from pathlib import Path
 
 import requests
 
+from sentiment_filter import filter_entry
 from compound_sizing import COST, account, plan
 from range_signal import BAR, signal
 
@@ -82,7 +83,11 @@ def run(args):
 
     while True:
         now, s, price = market()
-        state.update(regime=s["regime"], mark=price)
+        if args.sentiment and s["side"] and not state.get("position") and state.get("last") != s["bar"] and now-s["bar"] < 90000:
+            s = filter_entry(s, now)
+            state["sentiment"] = {k: s.get(k) for k in ("fear", "funding", "filter_status", "bar")}
+            print("Fear & Greed Index by Alternative.me", state["sentiment"], flush=True)
+        state.update(regime=s["regime"], mark=price, sentiment_enabled=args.sentiment)
         if args.live:
             action = live(ex, state, now, s, price, args.leverage, save, exit_reason)
         else:
@@ -101,6 +106,7 @@ if __name__ == "__main__":
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--leverage", type=int, choices=(3, 4, 5), default=3)
     parser.add_argument("--cash", type=float, default=1000)
+    parser.add_argument("--sentiment", action="store_true")
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
     if args.live and args.once:
