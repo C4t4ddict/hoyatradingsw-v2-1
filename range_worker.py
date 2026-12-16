@@ -1,0 +1,96 @@
+"""Local BTC perpetual range worker. Default mode is simulation."""
+import argparse
+import json
+import sqlite3
+import time
+from pathlib import Path
+
+import requests
+
+from compound_sizing import COST, account, plan
+from range_signal import BAR, signal
+
+
+def market():
+    base = "https://fapi.binance.com/fapi/v1/"
+    def get(path, **params):
+        response = requests.get(base + path, params=dict(symbol="BTCUSDT", **params), timeout=5)
+        response.raise_for_status()
+        return response.json()
+
+    bars = get("klines", interval="15m", limit=97)
+    quote = get("premiumIndex")
+    now = int(time.time()*1000)
+    price = float(quote["markPrice"])
+    if abs(now-int(quote["time"])) > 15000 or not 0 < price < float("inf"):
+        raise ValueError("stale mark")
+    rows = [[int(r[0]), *map(float, r[1:6])] for r in bars if int(r[6]) < now]
+    s = signal(rows, now)
+    if abs(price/s["close"]-1) >= .01:
+        s.update(regime="shock", side=0)
+    return now, s, price
+
+
+def exit_reason(p, price, s, now):
+    if (price-p["stop"])*p["side"] <= 0:
+        return "stop"
+    if (price-p["target"])*p["side"] >= 0:
+        return "target"
+    if s["regime"] != "range":
+        return s["regime"]
+    if now-p["opened"] >= 8*BAR:
+        return "timeout"
+
+
+def paper(state, now, s, price, leverage):
+    cash = state["cash"]
+    p = state.get("position")
+    allowed = account(state, cash, now)
+    if p:
+        reason = exit_reason(p, price, s, now)
+        if reason:
+            pnl = p["qty"]*((price-p["entry"])*p["side"] - COST*(price+p["entry"]))
+            state.update(cash=cash+pnl, position=None, losses=state["losses"]+1 if pnl < 0 else 0,
+                         last=s["bar"], trade=dict(**p, exit=price, pnl=pnl, reason=reason))
+            account(state, state["cash"], now)
+            return "exit"
+    elif allowed and state.get("last") != s["bar"] and now-s["bar"] < 90000:
+        state["last"] = s["bar"]
+        order = plan(s, price, cash, cash, leverage)
+        if order:
+            state["position"] = dict(**order, opened=now)
+            return "enter"
+    return "hold"
+
+
+def run(args):
+    folder = Path(__file__).resolve().parent / "data" / "range"
+    folder.mkdir(parents=True, exist_ok=True)
+    lock = sqlite3.connect(folder / "worker.lock", timeout=0)
+    lock.execute("BEGIN EXCLUSIVE")
+    db = sqlite3.connect(folder / "paper.db")
+    db.execute("CREATE TABLE IF NOT EXISTS events (ts INTEGER, action TEXT, payload TEXT)")
+    row = db.execute("SELECT payload FROM events ORDER BY rowid DESC LIMIT 1").fetchone()
+    state = json.loads(row[0]) if row else dict(cash=args.cash)
+
+    def save(action):
+        with db:
+            db.execute("INSERT INTO events VALUES(?,?,?)", (now, action, json.dumps(state, allow_nan=False)))
+
+    while True:
+        now, s, price = market()
+        state.update(regime=s["regime"], mark=price)
+        action = paper(state, now, s, price, args.leverage)
+        save(action)
+        print(now, s["regime"], price, action, state.get("cash"), flush=True)
+        if args.once:
+            return
+        time.sleep(10)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--once", action="store_true")
+    parser.add_argument("--leverage", type=int, choices=(3, 4, 5), default=3)
+    parser.add_argument("--cash", type=float, default=1000)
+    run(parser.parse_args())
