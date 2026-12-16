@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from paper_engine import DEFAULT_BASE_WEIGHTS, EventDrivenPaperEngine, VolTargetMomentumStrategy
+from paper_engine import RiskPolicy, DEFAULT_BASE_WEIGHTS, EventDrivenPaperEngine, VolTargetMomentumStrategy
 from paper_live import paper_regime
 from research.spot_source import BAR, CACHE, START
 from strategy_validation import performance_metrics, purged_walk_forward_report, purged_walk_forward_splits
@@ -65,12 +65,15 @@ def dynamic_weights(histories, signals, multiplier):
     return dict(zip(SYMBOLS, weights * multiplier * min(1, .2 / max(risk, 1e-9))))
 
 
-def replay(data, first=1199):
+def replay(data, first=1199, *, recovery_study=False):
     validate(data)
     variants = ("paper", "band", "single_vol", "dynamic")
+    if recovery_study:
+        variants = ("paper", "recovery")
     engines = {(name, cost): EventDrivenPaperEngine(
         session_id=name, initial_cash=1000, ledger=MemoryLedger(), strategy=CachedDecision(),
-        fee_pct=.0005 * cost, slippage_pct=.0005 * cost, strict_band=name != "paper",
+        fee_pct=.0005 * cost, slippage_pct=.0005 * cost, strict_band=name not in ("paper", "recovery"),
+        risk_policy=RiskPolicy(recovery_enabled=recovery_study and name != "paper"),
     ) for name in variants for cost in (1, 2, 3)}
     strategy = VolTargetMomentumStrategy()
     funding = data["funding"]
@@ -89,7 +92,7 @@ def replay(data, first=1199):
         single = factor / .65 if "high_volatility" in regime["reasons"] else factor
         base = strategy.evaluate(history, close)
         targets = {k: w * factor for k, w in base.target_weights.items()}
-        choices = dict(paper=targets, band=targets,
+        choices = dict(paper=targets, recovery=targets, band=targets,
                        single_vol={k: w * single for k, w in base.target_weights.items()},
                        dynamic=dynamic_weights(history, base.signals, single))
         row = {"utc": datetime.fromtimestamp(close/1000, timezone.utc), "funding_missing": rate is None}
@@ -105,6 +108,11 @@ def replay(data, first=1199):
             outcome = engine.on_bar_close(history, now_ms=close + 1000)
             key = f"{name}_{cost}"
             row[key] = engine.portfolio.equity(prices)
+            if recovery_study:
+                phase = engine.recovery.phase
+                if name == "paper" and 1 - row[key]/engine.portfolio.equity_peak >= engine.risk_policy.block_new_buy_drawdown_pct:
+                    phase = "waiting"
+                row[key+"_phase"] = phase
             row[key+"_fills"] = len(fills)
             row[key+"_blocked"] = sum("drawdown_buy_block" in order["risk"]["reasons"]
                                      for order in outcome["orders"])
