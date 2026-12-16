@@ -133,6 +133,19 @@ class EventDrivenEngineTests(unittest.TestCase):
     def tearDown(self):
         self.temp_dir.cleanup()
 
+    def test_strict_band_skips_daily_drift_but_exits(self):
+        self.engine.strict_band = True
+        self.strategy.base_weights = {"BTC/USDT": .03}
+        histories = _histories()
+        now = histories["BTC/USDT"][-1][0] + FOUR_HOURS_MS
+        self.assertFalse(self.engine.on_bar_close(histories, now_ms=now)["orders"])
+        self.engine.portfolio.units["BTC/USDT"] = .1
+        self.engine.last_signal_ms = None
+        self.engine.last_rebalance_ms = now
+        self.strategy.exposure_multiplier = 0
+        orders = self.engine.on_bar_close(histories, now_ms=now)["orders"]
+        self.assertEqual(orders[0]["side"], "sell")
+
     def test_late_signal_waits_for_future_open_without_stacking(self):
         histories = _histories()
         boundary = histories["BTC/USDT"][-1][0] + FOUR_HOURS_MS

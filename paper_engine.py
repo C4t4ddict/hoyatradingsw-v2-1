@@ -211,6 +211,7 @@ class EventDrivenPaperEngine:
         fee_pct: float = 0.0005,
         slippage_pct: float = 0.0005,
         rebalance_threshold: float = 0.05,
+        strict_band: bool = False,
     ):
         self.session_id = session_id
         self.ledger = ledger
@@ -218,6 +219,7 @@ class EventDrivenPaperEngine:
         self.risk_policy = risk_policy or RiskPolicy()
         self.fee_pct = max(0.0, float(fee_pct))
         self.slippage_pct = max(0.0, float(slippage_pct))
+        self.strict_band = strict_band
         self.rebalance_threshold = max(0.0, float(rebalance_threshold))
         self.portfolio = PaperPortfolio(initial_cash, initial_cash, equity_peak=initial_cash)
         self.pending_orders: List[Dict[str, Any]] = []
@@ -256,7 +258,9 @@ class EventDrivenPaperEngine:
             for symbol in decision.target_weights
         )
         daily_due = self.last_rebalance_ms is None or now_ms - self.last_rebalance_ms >= 24 * 60 * 60 * 1000
-        if not daily_due and max_drift < self.rebalance_threshold:
+        exiting = any(weight == 0 and current_weights.get(key, 0) > 0
+                      for key, weight in decision.target_weights.items())
+        if max_drift < self.rebalance_threshold and not (exiting if self.strict_band else daily_due):
             self.last_signal_ms = decision.as_of_ms
             return {"decision": asdict(decision), "orders": [], "rebalance_due": False}
 
@@ -266,6 +270,8 @@ class EventDrivenPaperEngine:
             if any(order["symbol"] == symbol for order in self.pending_orders):
                 continue
             current_value = self.portfolio.units.get(symbol, 0.0) * prices[symbol]
+            if self.strict_band and target_weight > 0 and abs(target_weight - current_weights[symbol]) < self.rebalance_threshold:
+                continue
             delta = nav * target_weight - current_value
             if abs(delta) < max(1.0, nav * 0.001):
                 continue
