@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from statistics import pstdev
 from typing import Any, Dict, List, Optional
 
+from paper_recovery import Recovery
 from paper_ledger import TradingLedger
 
 
@@ -137,6 +138,7 @@ class RiskPolicy:
     block_new_buy_drawdown_pct: float = 0.15
     max_spread_bps: float = 25.0
     stale_after_ms: int = 6 * 60 * 60 * 1000
+    recovery_enabled: bool = False
     max_order_nav_pct: float = 0.35
 
 
@@ -152,7 +154,7 @@ class RiskContext:
     balance_consistent: bool = True
 
 
-def evaluate_order_risk(side: str, notional: float, context: RiskContext, policy: RiskPolicy) -> Dict[str, Any]:
+def evaluate_order_risk(side: str, notional: float, context: RiskContext, policy: RiskPolicy, *, recovery_phase='normal') -> Dict[str, Any]:
     reasons: List[str] = []
     adjusted = max(0.0, float(notional))
     drawdown = 1.0 - context.current_equity / max(context.equity_peak, 1e-9)
@@ -166,7 +168,13 @@ def evaluate_order_risk(side: str, notional: float, context: RiskContext, policy
         reasons.append("daily_loss_limit")
     if side == "sell":
         reasons = [reason for reason in reasons if reason not in {"daily_loss_limit"}]
-    if side == "buy" and drawdown >= policy.block_new_buy_drawdown_pct:
+    recovering = policy.recovery_enabled and recovery_phase in ("probe", "partial")
+    if side == "buy" and policy.recovery_enabled and recovery_phase == "waiting":
+        reasons.append("drawdown_buy_block")
+    elif side == "buy" and recovering:
+        if context.current_equity <= .8 * context.equity_peak:
+            reasons.append("drawdown_buy_block")
+    elif side == "buy" and drawdown >= policy.block_new_buy_drawdown_pct:
         reasons.append("drawdown_buy_block")
     elif side == "buy" and drawdown >= policy.reduce_risk_drawdown_pct:
         adjusted *= 0.5
@@ -219,6 +227,7 @@ class EventDrivenPaperEngine:
         self.risk_policy = risk_policy or RiskPolicy()
         self.fee_pct = max(0.0, float(fee_pct))
         self.slippage_pct = max(0.0, float(slippage_pct))
+        self.recovery = Recovery()
         self.strict_band = strict_band
         self.rebalance_threshold = max(0.0, float(rebalance_threshold))
         self.portfolio = PaperPortfolio(initial_cash, initial_cash, equity_peak=initial_cash)
@@ -252,6 +261,21 @@ class EventDrivenPaperEngine:
         prices = {symbol: float(history[-1][4]) for symbol, history in histories.items() if history}
         nav = self.portfolio.equity(prices)
         self.portfolio.equity_peak = max(self.portfolio.equity_peak, nav)
+        if self.risk_policy.recovery_enabled:
+            signal = decision.signals.get("BTC/USDT", {}).get("active", False)
+            self.recovery.advance(decision.as_of_ms, FOUR_HOURS_MS, nav, self.portfolio.equity_peak,
+                                  signal and balance_consistent, self.risk_policy)
+            if self.recovery.phase == "waiting":
+                for order in self.pending_orders:
+                    if order["side"] == "buy":
+                        self.ledger.append_event(
+                            event_id=_event_id(order["order_id"], "expired"), session_id=self.session_id,
+                            event_type="order_expired", payload={**order, "reason": "recovery_halt"},
+                            strategy_version=decision.strategy_version)
+                self.pending_orders = [o for o in self.pending_orders if o["side"] != "buy"]
+            if self.recovery.phase != "normal":
+                decision.target_weights = {k: v * self.recovery.scale for k, v in decision.target_weights.items()}
+                decision.cash_weight = 1 - sum(decision.target_weights.values())
         current_weights = self.portfolio.weights(prices)
         max_drift = max(
             abs(decision.target_weights.get(symbol, 0.0) - current_weights.get(symbol, 0.0))
@@ -260,7 +284,7 @@ class EventDrivenPaperEngine:
         daily_due = self.last_rebalance_ms is None or now_ms - self.last_rebalance_ms >= 24 * 60 * 60 * 1000
         exiting = any(weight == 0 and current_weights.get(key, 0) > 0
                       for key, weight in decision.target_weights.items())
-        if max_drift < self.rebalance_threshold and not (exiting if self.strict_band else daily_due):
+        if self.recovery.phase != "waiting" and max_drift < self.rebalance_threshold and not (exiting if self.strict_band else daily_due):
             self.last_signal_ms = decision.as_of_ms
             return {"decision": asdict(decision), "orders": [], "rebalance_due": False}
 
@@ -288,7 +312,7 @@ class EventDrivenPaperEngine:
                 spread_bps=float((spreads_bps or {}).get(symbol, 0.0)),
                 balance_consistent=balance_consistent,
             )
-            risk = evaluate_order_risk(side, abs(delta), context, self.risk_policy)
+            risk = evaluate_order_risk(side, abs(delta), context, self.risk_policy, recovery_phase=self.recovery.phase)
             payload = {
                 "order_id": order_id,
                 "symbol": symbol,
@@ -299,6 +323,7 @@ class EventDrivenPaperEngine:
                 "execute_after_ms": max(signal_bar_ms + FOUR_HOURS_MS,
                                         (now_ms + FOUR_HOURS_MS - 1) // FOUR_HOURS_MS * FOUR_HOURS_MS),
                 "risk": risk,
+                "recovery_phase": self.recovery.phase,
             }
             if not risk["allowed"]:
                 self.ledger.append_event(
@@ -404,6 +429,7 @@ class EventDrivenPaperEngine:
             "last_rebalance_ms": self.last_rebalance_ms,
             "last_signal_ms": self.last_signal_ms,
             "pnl_day": self.pnl_day,
+            "recovery": asdict(self.recovery),
         }
 
     def restore(self, snapshot: Dict[str, Any]) -> None:
@@ -414,3 +440,5 @@ class EventDrivenPaperEngine:
         self.last_rebalance_ms = snapshot.get("last_rebalance_ms")
         self.last_signal_ms = snapshot.get("last_signal_ms")
         self.pnl_day = snapshot.get('pnl_day')
+        if self.risk_policy.recovery_enabled:
+            self.recovery = Recovery(**(snapshot.get('recovery') or {}))

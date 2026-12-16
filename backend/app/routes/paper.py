@@ -16,6 +16,7 @@ class PaperStartRequest(BaseModel):
     leverage: Optional[float] = None
     mode: Optional[str] = None
     live_refresh_sec: Optional[int] = None
+    recovery_enabled: bool = False
     target_volatility: Optional[float] = None
     slippage_pct: Optional[float] = None
 
