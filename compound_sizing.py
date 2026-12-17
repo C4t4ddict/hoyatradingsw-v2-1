@@ -98,7 +98,8 @@ def plan(s, price, equity, free, leverage, *, metrics=None):
     stop_cost = COST*(2-side*distance/price)
     risk = distance/price + max(2*COST, stop_cost) + reserve
     notional = min(.20*equity*leverage, .9*free*leverage, .0025*equity/risk)
-    return dict(target_pct=pct, reversal=s.get("reversal", False), regime=s["regime"],
+    return dict(trail_gap=s.get("trail_gap") if pct == 10 else None,
+                target_pct=pct, reversal=s.get("reversal", False), regime=s["regime"],
                 maker=bool(s.get("maker")), expires=s["bar"]+BAR, net_bps=expected*10000, min_net_bps=minimum, funding_reserve=reserve,
                 side=side, entry=price, qty=notional/price, margin=notional/leverage,
                 stop=price-side*distance, target=s["mid"], leverage=leverage)

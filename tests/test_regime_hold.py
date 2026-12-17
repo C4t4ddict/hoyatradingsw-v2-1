@@ -58,3 +58,29 @@ class Regimes(unittest.TestCase):
         self.assertAlmostEqual(pos["funding"], .1)
         self.assertEqual(paper(state, 103, s, pos["target"], 3), "exit")
         self.assertAlmostEqual(state["cash"], 1000+10/3)
+
+    def test_trail_both_directions_and_restart(self):
+        import json
+        from range_worker import paper
+        for side in (1,-1):
+            p = dict(side=side, target_pct=10, stop=100-side, target=target_price(100,side,3,10),
+                     entry=100, qty=1, maker=True, opened=0, reversal=False, trail_gap=.5,
+                     leverage=3, funding=0.)
+            state = dict(position=p,cash=1000)
+            s = dict(regime="range",bar=0)
+            for i,roi in enumerate([10,10.2,13,12.8]):
+                x = target_price(100,side,3,roi)
+                self.assertEqual(paper(state, i+1, s, x, 3), "hold")
+                state = json.loads(json.dumps(state))
+            self.assertAlmostEqual(state["position"]["floor_roi"],12.5)
+            self.assertEqual(paper(state, 5, s, target_price(100,side,3,12.5), 3), "exit")
+            self.assertEqual(state["trade"]["reason"],"trail")
+            self.assertAlmostEqual(state["cash"],1000+12.5/3)
+
+    def test_trail_floor_and_shock(self):
+        p = dict(side=1,entry=100,leverage=3,qty=1,target_pct=10,trail_gap=.5,
+                 stop=99,opened=0,reversal=False)
+        s = dict(regime="up")
+        self.assertIsNone(exit_reason(p,target_price(100,1,3,10),s,1))
+        self.assertEqual(exit_reason(p,104,dict(regime="shock"),2),"shock")
+        self.assertEqual(exit_reason(p,103,s,3),"trail")
