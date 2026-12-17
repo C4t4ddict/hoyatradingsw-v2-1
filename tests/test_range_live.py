@@ -54,3 +54,26 @@ class Live(unittest.TestCase):
         result = live(self.ex, self.state, 1, dict(regime="shock"), 50000, 3, self.save, exit_reason)
         self.assertEqual(result, "closing")
         self.assertEqual(self.ex.request.call_args.args[-1]["side"], "SELL")
+
+    @patch("range_live.get_live_control_store")
+    @patch("range_live.post_only")
+    def test_maker_partial_guards_and_fill_price(self, post, store):
+        store.return_value.authorize_order.return_value = {"allowed": True}
+        post.return_value = dict(status="CANCELED", executedQty=".0005", avgPrice="49999")
+        self.ex.request.side_effect = [dict(algoStatus="NEW", algoId=1), dict(algoStatus="NEW", algoId=2)]
+        order = dict(self.order, maker=True, target_pct=10, leverage=3, funding_reserve=.0001)
+        self.assertEqual(enter(self.ex, order, self.state, self.save), "enter")
+        p = self.state["position"]
+        self.assertAlmostEqual(p["margin"], 49999*.0005/3)
+        self.assertTrue(all(c.args[-1]["quantity"] == ".0005" for c in self.ex.request.call_args_list))
+        self.assertGreater(p["target"], 49999*1.034)
+        self.assertFalse(self.state["intent"])
+
+    @patch("range_live.get_live_control_store")
+    @patch("range_live.post_only", return_value=None)
+    def test_maker_missed(self, post, store):
+        store.return_value.authorize_order.return_value = {"allowed": True}
+        self.assertEqual(enter(self.ex, dict(self.order, maker=True), self.state, self.save), "cancel")
+        self.ex.request.assert_not_called()
+        self.assertFalse(self.state["intent"])
+        self.assertIsNone(self.state["position"])
