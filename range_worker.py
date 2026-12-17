@@ -8,6 +8,7 @@ from pathlib import Path
 
 import requests
 
+from maker_entry import MAKER_COST, crossed
 from sentiment_filter import filter_entry
 from compound_sizing import COST, MIN_NET_BPS, account, plan
 from range_signal import BAR, signal
@@ -57,10 +58,22 @@ def paper(state, now, s, price, leverage):
     cash = state["cash"]
     p = state.get("position")
     allowed = account(state, cash, now)
+    pending = state.get("pending")
+    if pending and not p:
+        if now >= pending["expires"] or not allowed or s["regime"] == "shock":
+            state["pending"] = None
+            return "cancel"
+        if not crossed(pending, price, price):
+            return "waiting"
+        p = dict(pending, opened=now)
+        state.update(pending=None, position=p)
+        if not exit_reason(p, price, s, now):
+            return "enter"
     if p:
         reason = exit_reason(p, price, s, now)
         if reason:
-            pnl = p["qty"]*((price-p["entry"])*p["side"] - COST*(price+p["entry"]))
+            pnl = p["qty"]*((price-p["entry"])*p["side"] - COST*price
+                             - (MAKER_COST if p.get("maker") else COST)*p["entry"])
             state.update(cash=cash+pnl, position=None, losses=state["losses"]+1 if pnl < 0 else 0,
                          last=s["bar"], trade=dict(**p, exit=price, pnl=pnl, reason=reason))
             account(state, state["cash"], now)
@@ -68,6 +81,9 @@ def paper(state, now, s, price, leverage):
     elif allowed and state.get("last") != s["bar"] and now-s["bar"] < 90000:
         state["last"] = s["bar"]
         order = plan(s, price, cash, cash, leverage, metrics=state.setdefault("last_estimate", {}))
+        if order and order.get("maker"):
+            state["pending"] = order
+            return "waiting"
         if order:
             state["position"] = dict(**order, opened=now)
             return "enter"
@@ -94,6 +110,7 @@ def run(args):
 
     while True:
         now, s, price = market(demo=args.demo)
+        s["maker"] = args.maker
         s["min_net_bps"] = args.min_net_bps
         if args.sentiment and s["side"] and not state.get("position") and state.get("last") != s["bar"] and now-s["bar"] < 90000:
             s = filter_entry(s, now)
@@ -118,6 +135,7 @@ if __name__ == "__main__":
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--leverage", type=int, choices=(3, 4, 5), default=3)
     parser.add_argument("--cash", type=float, default=1000)
+    parser.add_argument("--maker", action="store_true")
     parser.add_argument("--sentiment", action="store_true")
     parser.add_argument("--min-net-bps", type=float, default=MIN_NET_BPS,
                         help="minimum estimated net return on notional in basis points")

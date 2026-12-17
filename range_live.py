@@ -2,6 +2,7 @@
 import os
 import time
 
+from maker_entry import post_only
 from demo_exchange import DemoExchange
 from compound_sizing import account, plan
 from exchange import get_exchange
@@ -48,11 +49,22 @@ def enter(ex, order, state, save):
         return "stop_too_far"
     state.update(intent=True, position=dict(order, qty=qty, guards=[]))
     save("intent")
+    client_id = "range-" + str(state["last"])
+    if order.get("maker"):
+        fill = post_only(ex, SYMBOL, PAIR, order, qty, client_id)
+        if fill is None:
+            state.update(intent=False, position=None)
+            save("cancel")
+            return "cancel"
+        qty = fill["executedQty"]
+        state["position"].update(qty=qty, opened=int(time.time()*1000))
     try:
-        fill = ex.request("order", "fapiPrivate", "POST", dict(symbol=PAIR, type="MARKET",
+        if not order.get("maker"):
+            fill = ex.request("order", "fapiPrivate", "POST", dict(symbol=PAIR, type="MARKET",
                           side="BUY" if side == 1 else "SELL", quantity=qty,
                           newClientOrderId="range-" + str(state["last"]), newOrderRespType="RESULT"))
-        if fill["status"] != "FILLED" or float(fill["executedQty"]) != float(qty):
+        if ((not order.get("maker") and fill["status"] != "FILLED")
+                or float(fill["executedQty"]) != float(qty) or not float(fill["avgPrice"]) > 0):
             raise RuntimeError("incomplete fill")
         state["position"]["entry"] = float(fill["avgPrice"])
         for kind, trigger in zip(("STOP_MARKET", "TAKE_PROFIT_MARKET"), triggers):
