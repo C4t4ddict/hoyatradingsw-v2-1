@@ -2,6 +2,7 @@
 import math
 
 from range_signal import BAR
+from maker_entry import MAKER_COST, limit_price
 
 MIN_NET_BPS = 10.0
 
@@ -48,7 +49,7 @@ def net_expectancy(s, price, distance):
         else:
             end = close
         ratio = end/entry
-        returns.append(side*(ratio-1) - COST*(1+ratio))
+        returns.append(side*(ratio-1) - (MAKER_COST if s.get("maker") else COST) - COST*ratio)
     return math.fsum(returns)/len(returns) - max(0., side*funding)
 
 
@@ -58,6 +59,8 @@ def plan(s, price, equity, free, leverage, *, metrics=None):
     side = s["side"]
     if side not in (-1, 1) or s["regime"] != "range" or abs(price/s["close"]-1) > .002:
         return None
+    if s.get("maker"):
+        price = limit_price(price, side)
     distance = max(.003*price, 1.5*s["atr"])
     reward = side*(s["mid"]-price)
     if distance > .012*price or reward < 1.2*distance + 2*COST*price:
@@ -76,6 +79,6 @@ def plan(s, price, equity, free, leverage, *, metrics=None):
     stop_cost = COST*(2-side*distance/price)
     risk = distance/price + max(2*COST, stop_cost) + reserve
     notional = min(.20*equity*leverage, .9*free*leverage, .0025*equity/risk)
-    return dict(net_bps=expected*10000, min_net_bps=minimum, funding_reserve=reserve,
+    return dict(maker=bool(s.get("maker")), expires=s["bar"]+BAR, net_bps=expected*10000, min_net_bps=minimum, funding_reserve=reserve,
                 side=side, entry=price, qty=notional/price, margin=notional/leverage,
                 stop=price-side*distance, target=s["mid"], leverage=leverage)
