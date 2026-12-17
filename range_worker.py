@@ -8,6 +8,7 @@ from pathlib import Path
 
 import requests
 
+from profit_trail import advance
 from maker_entry import MAKER_COST, crossed
 from sentiment_filter import filter_entry
 from compound_sizing import COST, MIN_NET_BPS, account, plan, target_price
@@ -49,7 +50,11 @@ def exit_reason(p, price, s, now):
         return "stop"
     if p.get("target_pct") and s["regime"] == "shock":
         return "shock"
-    if (price-p["target"])*p["side"] >= 0:
+    if p.get("trail_gap"):
+        ratio = p.get("funding", 0.)/(float(p["qty"])*p["entry"])
+        if advance(p, price, ratio):
+            return "trail"
+    elif (price-p["target"])*p["side"] >= 0:
         return "target"
     if p.get("target_pct"):
         if p["reversal"] and s["regime"] == ("down" if p["side"] == 1 else "up"):
@@ -132,6 +137,8 @@ def run(args):
         s["min_net_bps"] = args.min_net_bps
         if args.regime_hold:
             s = regime_entry(s, args.target_pct, args.reversal)
+            if args.target_pct == 10 and not args.fixed_target:
+                s["trail_gap"] = args.trail_gap
         if args.sentiment and s["side"] and not state.get("position") and state.get("last") != s["bar"] and now-s["bar"] < 90000:
             s = filter_entry(s, now)
             state["sentiment"] = {k: s.get(k) for k in ("fear", "funding", "filter_status", "bar")}
@@ -157,6 +164,9 @@ if __name__ == "__main__":
     parser.add_argument("--cash", type=float, default=1000)
     parser.add_argument("--regime-hold", action="store_true")
     parser.add_argument("--target-pct", choices=(5, 10), type=int, default=10)
+    parser.add_argument("--trail-gap", type=float, choices=(.5,1.,2.), default=.5,
+                        help="drawdown in margin percentage points after reaching +10%%")
+    parser.add_argument("--fixed-target", action="store_true")
     parser.add_argument("--reversal", action="store_true")
     parser.add_argument("--maker", action="store_true")
     parser.add_argument("--sentiment", action="store_true")

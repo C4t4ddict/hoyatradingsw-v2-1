@@ -77,3 +77,38 @@ class Live(unittest.TestCase):
         self.ex.request.assert_not_called()
         self.assertFalse(self.state["intent"])
         self.assertIsNone(self.state["position"])
+
+    @patch("range_live.get_live_control_store")
+    @patch("range_live.post_only")
+    def test_trail_preserves_initial_guard_until_new_stop(self, post, store):
+        store.return_value.authorize_order.return_value = {"allowed": True}
+        post.return_value = self.fill
+        pos = [dict(positionSide="BOTH", positionAmt=".001", liquidationPrice="35000",
+                    marginType="isolated")]
+        self.ex.request.side_effect = [dict(algoStatus="NEW", algoId=1), pos,
+                                       [dict(algoId=1)], dict(algoStatus="NEW", algoId=2), {}]
+        order = dict(self.order, target_pct=10, leverage=3, maker=True, funding_reserve=0.,
+                     reversal=False, trail_gap=.5)
+        self.assertEqual(enter(self.ex, order, self.state, self.save), "enter")
+        self.assertEqual(self.ex.request.call_count, 1)
+        self.assertEqual(self.ex.request.call_args.args[-1]["type"], "STOP_MARKET")
+        action = live(self.ex, self.state, 1, dict(regime="up"), 52000, 3, self.save, exit_reason)
+        self.assertEqual(action, "protected")
+        new, cancel = self.ex.request.call_args_list[-2:]
+        self.assertEqual(new.args[2], "POST")
+        self.assertEqual(new.args[-1]["reduceOnly"], "true")
+        self.assertEqual(cancel.args[2], "DELETE")
+        self.assertEqual(cancel.args[-1]["algoId"], "1")
+        self.assertEqual(self.state["position"]["guards"], ["2"])
+        self.assertGreater(self.state["position"]["stop"], 51700)
+
+    def test_trail_failure_does_not_cancel_old_stop(self):
+        self.state["position"] = dict(self.order, target_pct=10, leverage=3, trail_gap=.5,
+                                      reversal=False, guards=["1"], opened=0)
+        self.ex.request.side_effect = [[dict(positionSide="BOTH", positionAmt=".001",
+                                             liquidationPrice="35000", marginType="isolated")],
+                                       [dict(algoId=1)], dict(algoStatus="REJECTED"), {}]
+        with self.assertRaises(RuntimeError):
+            live(self.ex, self.state, 1, dict(regime="up"), 52000, 3, self.save, exit_reason)
+        self.assertEqual(self.ex.request.call_args.args[-1]["type"], "MARKET")
+        self.assertEqual(self.state["position"]["guards"], ["1"])
