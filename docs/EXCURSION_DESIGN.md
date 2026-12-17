@@ -11,3 +11,15 @@ flowchart LR
  C --> D[31일 후반 평가]
  D --> E[종목별 손절과 수익 추적 비교]
 ```
+
+## 재현
+
+저장소 루트에서 기존 data/quarter 시세와 ../Stops-20261217 종목별 원장을 준비하고 아래 명령을 순서대로 실행한다.
+
+```sh
+python -m research.phase7_prices
+python -m research.phase7
+python -m research.phase7_refine
+```
+
+결과 CSV는 data/quarter/phase7에 생성된다. [분석 보고서](phase7/Phase7.md) · [Word](phase7/Phase7.docx)
