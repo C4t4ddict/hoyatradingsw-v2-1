@@ -4,7 +4,7 @@ import time
 
 from maker_entry import post_only
 from demo_exchange import DemoExchange
-from compound_sizing import account, plan
+from compound_sizing import account, plan, target_price
 from exchange import get_exchange
 from live_controls import get_live_control_store
 
@@ -67,6 +67,12 @@ def enter(ex, order, state, save):
                 or float(fill["executedQty"]) != float(qty) or not float(fill["avgPrice"]) > 0):
             raise RuntimeError("incomplete fill")
         state["position"]["entry"] = float(fill["avgPrice"])
+        if order.get("target_pct"):
+            p = state["position"]
+            p["margin"] = float(qty)*p["entry"]/p["leverage"]
+            p["target"] = target_price(p["entry"], side, p["leverage"], p["target_pct"],
+                                       p["funding_reserve"])
+            triggers[1] = ex.price_to_precision(SYMBOL, p["target"])
         for kind, trigger in zip(("STOP_MARKET", "TAKE_PROFIT_MARKET"), triggers):
             ack = ex.request("algoOrder", "fapiPrivate", "POST", dict(
                 symbol=PAIR, algoType="CONDITIONAL", type=kind, workingType="MARK_PRICE",

@@ -10,8 +10,8 @@ import requests
 
 from maker_entry import MAKER_COST, crossed
 from sentiment_filter import filter_entry
-from compound_sizing import COST, MIN_NET_BPS, account, plan
-from range_signal import BAR, signal
+from compound_sizing import COST, MIN_NET_BPS, account, plan, target_price
+from range_signal import BAR, signal, regime_entry
 
 
 def market(*, demo=False):
@@ -38,6 +38,7 @@ def market(*, demo=False):
         rate = float(quote.get("lastFundingRate"))
         if math.isfinite(rate):
             s["entry_funding"] = rate
+            s["next_funding"] = int(quote.get("nextFundingTime", 0))
     except (ValueError, TypeError):
         pass  # Missing funding blocks entries only.
     return now, s, price
@@ -46,8 +47,14 @@ def market(*, demo=False):
 def exit_reason(p, price, s, now):
     if (price-p["stop"])*p["side"] <= 0:
         return "stop"
+    if p.get("target_pct") and s["regime"] == "shock":
+        return "shock"
     if (price-p["target"])*p["side"] >= 0:
         return "target"
+    if p.get("target_pct"):
+        if p["reversal"] and s["regime"] == ("down" if p["side"] == 1 else "up"):
+            return "reversal"
+        return None
     if s["regime"] != "range":
         return s["regime"]
     if now-p["opened"] >= 8*BAR:
@@ -65,15 +72,26 @@ def paper(state, now, s, price, leverage):
             return "cancel"
         if not crossed(pending, price, price):
             return "waiting"
-        p = dict(pending, opened=now)
+        p = dict(pending, opened=now, funding=0., next_funding=s.get("next_funding"))
+        if p.get("target_pct"):
+            p["target"] = target_price(p["entry"], p["side"], p["leverage"], p["target_pct"])
         state.update(pending=None, position=p)
         if not exit_reason(p, price, s, now):
             return "enter"
     if p:
+        due = p.get("next_funding")
+        if (due and p["opened"] < due <= now and s.get("next_funding", 0) > now
+                and "entry_funding" in s):
+            p["funding"] += p["side"]*p["qty"]*price*s["entry_funding"]
+            p["next_funding"] = s["next_funding"]
+            if p.get("target_pct"):
+                p["target"] = target_price(p["entry"], p["side"], p["leverage"],
+                                           p["target_pct"], p["funding"]/(p["qty"]*p["entry"]))
         reason = exit_reason(p, price, s, now)
         if reason:
             pnl = p["qty"]*((price-p["entry"])*p["side"] - COST*price
                              - (MAKER_COST if p.get("maker") else COST)*p["entry"])
+            pnl -= p.get("funding", 0.)
             state.update(cash=cash+pnl, position=None, losses=state["losses"]+1 if pnl < 0 else 0,
                          last=s["bar"], trade=dict(**p, exit=price, pnl=pnl, reason=reason))
             account(state, state["cash"], now)
@@ -112,6 +130,8 @@ def run(args):
         now, s, price = market(demo=args.demo)
         s["maker"] = args.maker
         s["min_net_bps"] = args.min_net_bps
+        if args.regime_hold:
+            s = regime_entry(s, args.target_pct, args.reversal)
         if args.sentiment and s["side"] and not state.get("position") and state.get("last") != s["bar"] and now-s["bar"] < 90000:
             s = filter_entry(s, now)
             state["sentiment"] = {k: s.get(k) for k in ("fear", "funding", "filter_status", "bar")}
@@ -135,6 +155,9 @@ if __name__ == "__main__":
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--leverage", type=int, choices=(3, 4, 5), default=3)
     parser.add_argument("--cash", type=float, default=1000)
+    parser.add_argument("--regime-hold", action="store_true")
+    parser.add_argument("--target-pct", choices=(5, 10), type=int, default=10)
+    parser.add_argument("--reversal", action="store_true")
     parser.add_argument("--maker", action="store_true")
     parser.add_argument("--sentiment", action="store_true")
     parser.add_argument("--min-net-bps", type=float, default=MIN_NET_BPS,

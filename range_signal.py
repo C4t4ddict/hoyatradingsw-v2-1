@@ -34,3 +34,17 @@ def signal(rows, now):
         elif sd and closes[-2] > mid + 1.8*sd and closes[-2] > price > mid:
             side = -1
     return dict(history=bars, bar=end, regime=regime, side=side, close=price, mid=mid, atr=atr)
+
+
+def regime_entry(s, target_pct=10, reversal=False):
+    """Confirmed pullback reversal in trend, existing band re-entry in range."""
+    if target_pct not in (5, 10):
+        raise ValueError("unsupported margin target")
+    side = s["side"] if s["regime"] == "range" else 0
+    if s["regime"] in ("up", "down"):
+        trend = 1 if s["regime"] == "up" else -1
+        closes = [r[4] for r in s["history"][-16:]]
+        a, b, c = closes[-3:]
+        if (trend*(a-b) > 0 and trend*(c-b) > 0 and trend*(c-mean(closes)) > 0):
+            side = trend
+    return dict(s, side=side, maker=True, target_pct=target_pct, reversal=reversal)

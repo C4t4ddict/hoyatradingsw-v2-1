@@ -15,3 +15,11 @@ flowchart LR
  F --> G[한 봉 지정가 대기]
  G --> H[목표 보유 또는 위험 종료]
 ```
+
+## 실행과 재현
+
+- 모의 워커에서 `python range_worker.py --regime-hold`를 실행하면 지정가 진입과 증거금 10% 목표가 켜진다. `--target-pct 5`로 목표를 바꾸고 `--reversal`로 반전 청산을 추가한다. `--maker`만 쓰면 기존 횡보 전략에서 진입 방식만 바뀐다.
+- 기존 비교는 64b2798 기준이다. `data/quarter/{BTC,XRP,ETH}.json`의 klines와 fundingRate를 읽어 `python -m research.regime_replay` 다음 `python -m research.regime_journal`을 실행한다. 경로별 거래와 주문 및 합계 CSV는 같은 폴더에 생성된다.
+- 모의 워커는 관측한 펀딩 시점에 표시가격과 최신 요율로 추정한다. 주문 워커는 실제 체결가와 한 회 예상 지급액으로 보호 주문 가격을 계산한다. 실제 수수료와 누적 펀딩은 다를 수 있다. 지정가 대기 중 워커가 중단되면 거래소의 잔여 주문과 포지션을 대조해야 한다. 인증 검증은 하지 않았다.
+
+[비교 보고서](regime/Report.md) · [Word](regime/Report.docx)

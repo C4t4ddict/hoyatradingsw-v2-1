@@ -53,14 +53,33 @@ def net_expectancy(s, price, distance):
     return math.fsum(returns)/len(returns) - max(0., side*funding)
 
 
+def target_price(entry, side, leverage, pct, funding_ratio=0.):
+    """Solve net PnL / initial margin = pct/100, including exit notional."""
+    return entry*(side + pct/(100*leverage) + MAKER_COST + funding_ratio)/(side-COST)
+
+
 def plan(s, price, equity, free, leverage, *, metrics=None):
     if leverage not in (3, 4, 5) or not all(math.isfinite(v) and v > 0 for v in (price, equity, free)):
         raise ValueError("invalid sizing input")
     side = s["side"]
-    if side not in (-1, 1) or s["regime"] != "range" or abs(price/s["close"]-1) > .002:
+    pct = s.get("target_pct")
+    if pct is not None:
+        if pct not in (5, 10) or not s.get("maker"):
+            raise ValueError("invalid maker target")
+        if s["regime"] not in ("range", "up" if side == 1 else "down"):
+            return None
+    elif s["regime"] != "range":
+        return None
+    if side not in (-1, 1) or abs(price/s["close"]-1) > .002:
         return None
     if s.get("maker"):
         price = limit_price(price, side)
+    if pct:
+        rate = s.get("entry_funding")
+        if rate is None or not math.isfinite(rate):
+            return None
+        target = target_price(price, side, leverage, pct, max(0., side*rate))
+        s = dict(s, mid=target)
     distance = max(.003*price, 1.5*s["atr"])
     reward = side*(s["mid"]-price)
     if distance > .012*price or reward < 1.2*distance + 2*COST*price:
@@ -79,6 +98,7 @@ def plan(s, price, equity, free, leverage, *, metrics=None):
     stop_cost = COST*(2-side*distance/price)
     risk = distance/price + max(2*COST, stop_cost) + reserve
     notional = min(.20*equity*leverage, .9*free*leverage, .0025*equity/risk)
-    return dict(maker=bool(s.get("maker")), expires=s["bar"]+BAR, net_bps=expected*10000, min_net_bps=minimum, funding_reserve=reserve,
+    return dict(target_pct=pct, reversal=s.get("reversal", False), regime=s["regime"],
+                maker=bool(s.get("maker")), expires=s["bar"]+BAR, net_bps=expected*10000, min_net_bps=minimum, funding_reserve=reserve,
                 side=side, entry=price, qty=notional/price, margin=notional/leverage,
                 stop=price-side*distance, target=s["mid"], leverage=leverage)
