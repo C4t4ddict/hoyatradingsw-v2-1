@@ -89,7 +89,7 @@ def mark(p, price, scale=1.):
     return sum(x["pnl"] for x in p["legs"])+remaining*roi/100-extra
 
 
-def replay(coin, bars, mode, scale=1.):
+def replay(coin, bars, mode, scale=1., penetration=0.):
     cash = 1000.
     state, trades, curve, sent = {}, [], [], 0
     p = None
@@ -98,7 +98,7 @@ def replay(coin, bars, mode, scale=1.):
         allowed = account(state,cash,t)
         if not p and allowed and order:
             sent += 1
-            fill = next((b for b in sub if crossed(order,b[2],b[3])),None)
+            fill = next((b for b in sub if crossed(order,b[2]-penetration*order["entry"],b[3]+penetration*order["entry"])),None)
             if fill:
                 p = start(order,coin,mode,cash,fill[0])
         if p:
