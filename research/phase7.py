@@ -109,7 +109,7 @@ def intrabar(p, bar, funding, fixed):
     return None
 
 
-def simulate(bars, loss, fixed, gap, cautious=False):
+def simulate(bars, loss, fixed, gap, cautious=False, *, curve=None, audit=None):
     state, p, trades = {}, None, []
     peak = cash = 1000.
     dd = 0.
@@ -121,6 +121,8 @@ def simulate(bars, loss, fixed, gap, cautious=False):
                 event = (net_roi(p["entry"],p["side"],3,sub[0][1],p["fund"]), "shock")
         elif allowed and order:
             n = next((n for n,b in enumerate(sub) if crossed(order,b[2],b[3])), None)
+            if audit is not None:
+                audit.append(dict(sent=t, order=order, filled=n is not None))
             if n is not None:
                 p = dict(leverage=3,side=order["side"],entry=order["entry"],loss=loss,trail_gap=gap,
                          margin=cash*.25/loss, start=sub[n][0],fund=0.)
@@ -129,6 +131,8 @@ def simulate(bars, loss, fixed, gap, cautious=False):
                     event = (-loss, "stop")
                 sub = sub[n:]
         if not p:
+            if curve is not None:
+                curve.append(cash)
             continue
         for b in sub:
             if event:
@@ -152,8 +156,12 @@ def simulate(bars, loss, fixed, gap, cautious=False):
             state["losses"] = state["losses"]+1 if roi < 0 else 0
             trades.append(dict(start=stamp(p["start"]),end=stamp(b[0]),side=p["side"],roi=roi,
                                reason=reason,peak=p.get("peak_roi",""),cash=cash))
+            if audit is not None:
+                audit[-1].update(position=p, result=trades[-1])
             p = None
         nav = cash if not p else cash+p["margin"]*net_roi(p["entry"],p["side"],3,b[-1],p["fund"])/100
+        if curve is not None:
+            curve.append(nav)
         peak = max(peak,nav)
         dd = max(dd,100*(1-nav/peak))
     return dict(ret=(cash-1000)/10,dd=dd,n=len(trades),

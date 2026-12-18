@@ -142,7 +142,7 @@ def run(args):
                 s["trail_gap"] = args.trail_gap
         if (args.phase8 and s["side"] and not state.get("position") and not state.get("pending")
                 and state.get("last") != s["bar"] and now-s["bar"] < 90000):
-            s = screen(s, args.demo)
+            s = screen(s, args.demo, args.phase8_stage)
             state["confirmation"] = s["confirmation"]
             if not s["side"]:
                 state["last"] = s["bar"]
@@ -170,6 +170,8 @@ if __name__ == "__main__":
     parser.add_argument("--leverage", type=int, choices=(3, 4, 5), default=3)
     parser.add_argument("--cash", type=float, default=1000)
     parser.add_argument("--phase8", action="store_true", help="multi-timeframe regime entry")
+    parser.add_argument("--phase8-stage", choices=("trend","confirm","full"),
+                        help="select a Phase 8 stage, implies --phase8")
     parser.add_argument("--regime-hold", action="store_true")
     parser.add_argument("--target-pct", choices=(5, 10), type=int, default=10)
     parser.add_argument("--trail-gap", type=float, choices=(.5,1.,2.), default=.5,
@@ -184,7 +186,10 @@ if __name__ == "__main__":
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--demo", action="store_true")
     args = parser.parse_args()
+    if args.phase8_stage:
+        args.phase8 = True
     if args.phase8:
+        args.phase8_stage = args.phase8_stage or "full"
         args.regime_hold = True
     if not math.isfinite(args.min_net_bps) or args.min_net_bps <= 0:
         parser.error("--min-net-bps must be positive and finite")

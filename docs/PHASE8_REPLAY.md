@@ -12,3 +12,22 @@ flowchart LR
  D --> E[지정가 진입]
  E --> F[기존 수익 추적]
 ```
+
+## 실행과 적용
+
+기존 data/quarter에 Phase 7 원본, 5분봉, phase7/journal.csv와 phase7/minute.csv가 필요하다. 저장소 루트에서 실행한다.
+
+```sh
+python -m research.phase8_history
+python -m research.phase8
+```
+
+data/quarter/phase8에 거래 원장, 전체 신호 심사, 주문, 5분봉 민감도와 평가 곡선이 저장된다. 기존 1분봉이 없으면 공개 시세를 가져온다. 워커의 기본 동작은 바뀌지 않는다. 다음 명령은 각각 별도로 실행하는 BTC 모의 옵션이다.
+
+```sh
+python range_worker.py --phase8-stage trend
+python range_worker.py --phase8-stage confirm
+python range_worker.py --phase8
+```
+
+실시간 워커는 기존 ATR 손절과 실시간 펀딩 추정치를 유지한다. 연구 계좌는 Phase 7의 종목별 고정 손절 후보와 당시 알려진 직전 펀딩을 사용한다. 세 종목은 독립 계좌다. [분석 보고서](phase8/Phase8.md) · [Word](phase8/Phase8.docx)
