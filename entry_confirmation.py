@@ -4,7 +4,7 @@ from statistics import median
 
 import requests
 
-from timeframe_entry import HISTORY, context
+from timeframe_entry import HISTORY, context, forecast
 
 FIVE = 300_000
 
@@ -23,10 +23,13 @@ def confirmation(rows, five, end, side, funding):
     result.update(volume_ratio=ratio, five_ok=direction, volume_ok=liquid,
                   funding_ok=affordable, confirmed=result["trend_ok"] and direction
                   and liquid and affordable)
+    result.update(forecast(rows, side))
+    result["allowed"] = result["confirmed"] and result["path_ok"]
     return result
 
 
-def screen(s, demo=False):
+def screen(s, demo=False, stage="full"):
+    flag = {"trend":"trend_ok","confirm":"confirmed","full":"allowed"}[stage]
     base = "https://fapi.binance.com"
     if demo:
         from demo_exchange import HOST
@@ -40,12 +43,17 @@ def screen(s, demo=False):
 
     try:
         rows = [[int(r[0]), *map(float,r[1:6])] for r in fetch("15m", HISTORY)]
-        bar = fetch("5m",1)[0]
-        five = [int(bar[0]), *map(float,bar[1:5])]
+
         if rows[-96:] != s["history"]:
             raise ValueError("context changed")
-        result = confirmation(rows, five, s["bar"], s["side"], s.get("entry_funding"))
+        if stage == "trend":
+            result = context(rows, s["bar"], s["side"])
+        else:
+            bar = fetch("5m",1)[0]
+            five = [int(bar[0]), *map(float,bar[1:5])]
+            result = confirmation(rows, five, s["bar"], s["side"], s.get("entry_funding"))
     except (requests.RequestException, ValueError, IndexError, TypeError, KeyError):
-        result = dict(confirmed=False, unavailable=True)
-    return dict(s, side=s["side"] if result["confirmed"] else 0,
+        result = dict(confirmed=False, allowed=False, unavailable=True)
+    result.update(stage=stage, accepted=bool(result.get(flag)))
+    return dict(s, side=s["side"] if result["accepted"] else 0,
                 confirmation=dict(result, bar=s["bar"]))

@@ -42,3 +42,27 @@ def context(rows, end, side):
     return dict(day_move=day_move, four_move=four_move, support=support,
                 resistance=resistance, conflict=conflict, blocked=blocked,
                 trend_ok=not (conflict or blocked))
+
+
+def forecast(rows, side):
+    """Forecast raw price excursions. Outcome blocks never cross the decision time."""
+    from statistics import median
+
+    blocks = [rows[i:i+16] for i in range(0, HISTORY, 16)]
+
+    def features(block):
+        start = block[0][1]
+        span = max(x[2] for x in block)-min(x[3] for x in block)
+        return block[-1][4]/start-1, span/start
+
+    move, span = features(blocks[-1])
+    paths = []
+    for block, outcome in zip(blocks, blocks[1:]):
+        past_move, past_span = features(block)
+        distance = abs(move-past_move)+abs(span-past_span)
+        returns = [side*(price/outcome[0][1]-1) for row in outcome for price in row[2:4]]
+        paths.append((distance, -min(returns), max(returns)))
+    nearest = sorted(paths, key=lambda x:x[0])[:12]
+    mae = median(x[1] for x in nearest)
+    mfe = median(x[2] for x in nearest)
+    return dict(mae=mae, mfe=mfe, path_ok=mfe >= mae)
