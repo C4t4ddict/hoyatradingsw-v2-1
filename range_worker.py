@@ -8,6 +8,7 @@ from pathlib import Path
 
 import requests
 
+from entry_confirmation import screen
 from profit_trail import advance
 from maker_entry import MAKER_COST, crossed
 from sentiment_filter import filter_entry
@@ -139,6 +140,12 @@ def run(args):
             s = regime_entry(s, args.target_pct, args.reversal)
             if args.target_pct == 10 and not args.fixed_target:
                 s["trail_gap"] = args.trail_gap
+        if (args.phase8 and s["side"] and not state.get("position") and not state.get("pending")
+                and state.get("last") != s["bar"] and now-s["bar"] < 90000):
+            s = screen(s, args.demo)
+            state["confirmation"] = s["confirmation"]
+            if not s["side"]:
+                state["last"] = s["bar"]
         if args.sentiment and s["side"] and not state.get("position") and state.get("last") != s["bar"] and now-s["bar"] < 90000:
             s = filter_entry(s, now)
             state["sentiment"] = {k: s.get(k) for k in ("fear", "funding", "filter_status", "bar")}
@@ -162,6 +169,7 @@ if __name__ == "__main__":
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--leverage", type=int, choices=(3, 4, 5), default=3)
     parser.add_argument("--cash", type=float, default=1000)
+    parser.add_argument("--phase8", action="store_true", help="multi-timeframe regime entry")
     parser.add_argument("--regime-hold", action="store_true")
     parser.add_argument("--target-pct", choices=(5, 10), type=int, default=10)
     parser.add_argument("--trail-gap", type=float, choices=(.5,1.,2.), default=.5,
@@ -176,6 +184,8 @@ if __name__ == "__main__":
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--demo", action="store_true")
     args = parser.parse_args()
+    if args.phase8:
+        args.regime_hold = True
     if not math.isfinite(args.min_net_bps) or args.min_net_bps <= 0:
         parser.error("--min-net-bps must be positive and finite")
     if (args.live or args.demo) and args.once:
