@@ -112,8 +112,8 @@ def replay(coin, bars, mode, scale=1.):
     return dict(curve=curve,trades=trades,orders=sent)
 
 
-def summary(runs):
-    peak = initial = 1000*len(runs)
+def summary(runs,capital=None):
+    peak = initial = capital or 1000*len(runs)
     dd = 0.
     for nav in map(sum,zip(*(r["curve"] for r in runs), strict=True)):
         peak = max(peak,nav)
