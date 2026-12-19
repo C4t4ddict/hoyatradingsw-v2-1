@@ -18,8 +18,8 @@ def rows(coin,kind):
                     yield r
 
 
-def generate(coin):
-    fees=[(int(x[0]),float(x[2])) for x in rows(coin,"fees")]
+def generate(coin, source=rows, until=None):
+    fees=[(int(x[0]),float(x[2])) for x in source(coin,"fees")]
     times=[x[0] for x in fees]
     assert all(0<b-a<=43200000 for a,b in zip(times,times[1:]))
     skipped=0
@@ -27,7 +27,7 @@ def generate(coin):
     sub=[]
     begin=int(datetime(2023,5,1,tzinfo=timezone.utc).timestamp()*1000)
     with (ROOT/f"{coin}.jsonl").open("w") as dest:
-        for i,r in enumerate(rows(coin,"bars")):
+        for i,r in enumerate(source(coin,"bars")):
             t=int(r[0])
             assert t==begin+i*300000,(coin,i,t,begin+i*300000)
             sub.append([t,*map(float,r[1:6])])
@@ -52,7 +52,8 @@ def generate(coin):
                 dest.write(json.dumps([now,[b[:5] for b in sub],order,s["regime"]=="shock",debit],allow_nan=False)+"\n")
             bars.append([now,o,max(x[2] for x in sub),min(x[3] for x in sub),sub[-1][4],sum(x[5] for x in sub)])
             sub=[]
-    assert now+BAR==int(datetime(2026,9,1,tzinfo=timezone.utc).timestamp()*1000)
+    if sub or now+BAR!=(until or int(datetime(2026,9,1,tzinfo=timezone.utc).timestamp()*1000)):
+        raise ValueError("incomplete archive")
     print(coin,len(bars),skipped,flush=True)
 
 
