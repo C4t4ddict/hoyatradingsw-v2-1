@@ -4,6 +4,7 @@ from math import isfinite
 
 from compound_sizing import target_price
 from profit_trail import net_roi
+from research.adaptive_exit import protect
 from research.phase7 import intrabar
 
 
@@ -35,7 +36,7 @@ class Costs:
                     funding=funding, gross=gross, cost=cost, pnl=gross-cost-funding)
 
 
-def advance_bar(p, bar, costs, *, last=False, passive=False, depth=0):
+def advance_bar(p, bar, costs, *, last=False, passive=False, depth=0, early=None):
     """Protect first. A weakening close can post only for the next sub-bar."""
     t, sub, _, shock, debit = bar
     side = p["side"]
@@ -53,11 +54,21 @@ def advance_bar(p, bar, costs, *, last=False, passive=False, depth=0):
         if shock and time == t:
             price, reason = o, "shock"
             break
+        if early and time==t:
+            price, reason = o, early
+            break
+        if "guard" in p and "floor_roi" not in p:
+            line = target_price(p["entry"],side,3,p["guard"],p["fund"])
+            if side*(bad-line)<=0:
+                price = o if side*(o-line)<0 else line
+                reason = "guard"
+                break
         event = intrabar(p, [time,o,high,low,close], p["fund"], 0)
         if event:
             roi, reason = event
             price = target_price(p["entry"], side, 3, roi, p["fund"])
             break
+        protect(p,good)
         if (limit and side*(limit-o)>0 and side*(good-limit)>limit*depth/10000
                 and costs.settle(p, limit, True)["pnl"] >= .10*p["margin"]):
             price, reason = limit, "maker"

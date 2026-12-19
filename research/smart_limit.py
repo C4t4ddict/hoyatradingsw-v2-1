@@ -3,6 +3,7 @@ from math import isfinite
 from statistics import mean
 
 from compound_sizing import account
+from research.adaptive_exit import configure, early_exit
 from research.execution_cost import Costs, advance_bar
 from research.scale_out import start
 
@@ -29,7 +30,7 @@ def distance(history, side, book=None, now=None):
 
 
 def simulate(coin, bars, *, offset=2, trend=False, passive=False, costs=Costs(),
-             depth=0, fraction=1., gate=None, books=None):
+             depth=0, fraction=1., gate=None, books=None, policy="fixed"):
     if not (0<fraction<=1 and 0<=depth<10000 and
             (offset is None or 0<offset<10000)):
         raise ValueError("invalid fill assumptions")
@@ -57,13 +58,15 @@ def simulate(coin, bars, *, offset=2, trend=False, passive=False, costs=Costs(),
                 for ts,_,h,low,c in sub:
                     if side*(price-(low if side==1 else h)) > price*depth/10000:
                         p = start(dict(order,entry=price),coin,"T10",cash,ts)
+                        configure(p,bars[max(0,i-16):i],policy)
                         p["margin"] *= fraction
                         p.update(offset_bp=dist, fraction=fraction, signal=t,
                                  markout_bp=10000*side*(c/price-1))
                         break
         nav = cash
         if p:
-            done = advance_bar(p,bar,costs,last=i==len(bars)-1,passive=passive,depth=depth)
+            early = early_exit(p,bars[max(0,i-16):i],t) if p["start"]<t else None
+            done = advance_bar(p,bar,costs,early=early,last=i==len(bars)-1,passive=passive,depth=depth)
             if done:
                 nav = cash = cash+done["pnl"]
                 trades.append(dict(done,cash=cash))
