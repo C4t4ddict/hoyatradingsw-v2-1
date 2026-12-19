@@ -6,6 +6,7 @@ from compound_sizing import account
 from research.adaptive_exit import configure, early_exit
 from research.execution_cost import Costs, advance_bar
 from research.scale_out import start
+from research.regime_range import set_target
 
 
 def distance(history, side, book=None, now=None):
@@ -59,6 +60,7 @@ def simulate(coin, bars, *, offset=2, trend=False, passive=False, costs=Costs(),
                     if side*(price-(low if side==1 else h)) > price*depth/10000:
                         p = start(dict(order,entry=price),coin,"T10",cash,ts)
                         configure(p,bars[max(0,i-16):i],policy)
+                        set_target(p,order)
                         p["margin"] *= fraction
                         p.update(offset_bp=dist, fraction=fraction, signal=t,
                                  markout_bp=10000*side*(c/price-1))
