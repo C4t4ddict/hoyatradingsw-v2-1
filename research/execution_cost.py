@@ -63,7 +63,7 @@ def advance_bar(p, bar, costs, *, last=False, passive=False, depth=0, early=None
                 price = o if side*(o-line)<0 else line
                 reason = "guard"
                 break
-        event = intrabar(p, [time,o,high,low,close], p["fund"], 0)
+        event = intrabar(p, [time,o,high,low,close], p["fund"], p.get("fixed",0))
         if event:
             roi, reason = event
             price = target_price(p["entry"], side, 3, roi, p["fund"])
