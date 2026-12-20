@@ -7,6 +7,7 @@ from research.adaptive_exit import configure
 from research.execution_cost import Costs, advance_bar
 from research.regime_range import set_target
 from research.scale_out import start
+from research.timeframe72 import fill
 
 
 def blocked(p, reserved, equity, returns):
@@ -27,15 +28,16 @@ def blocked(p, reserved, equity, returns):
     return None
 
 
-def portfolio(feeds, *, gates=None, swing=False, trend=False, costs=Costs(), depth=0):
-    cash = nav = 3000.
-    state,positions,prev = {},{},{}
+def portfolio(feeds, *, gates=None, swing=False, trend=False, costs=Costs(), depth=0, ledger=None):
+    state = {} if ledger is None else ledger
+    initial = cash = nav = state.get("cash",3000.)
+    positions,prev = {},{}
     returns = {k:deque(maxlen=96) for k in feeds}
     curve,trades = [],[]
     reasons = Counter()
     size = len(next(iter(feeds.values())))
     orders = 0
-    last = None
+    last = state.get("last")
     for i,group in enumerate(zip(*feeds.values(),strict=True)):
         t = group[0][0]
         if any(x[0]!=t for x in group) or (last is not None and t-last!=900000):
@@ -57,7 +59,10 @@ def portfolio(feeds, *, gates=None, swing=False, trend=False, costs=Costs(), dep
                 candidates.append((-score,k,order))
         reserved = list(positions.values())
         for _,k,order in sorted(candidates):
-            p = start(order,k,"T10",equity,t,.0015)
+            rule = (5,1.) if "activation" in order and k not in ("BTC","XRP") else None
+            p = start(order,k,"T10",equity,t,.0015,rule=rule)
+            if "activation" in order:
+                p["activation"] = order["activation"]
             if swing and order["regime"]!="range":
                 configure(p,feeds[k][max(0,i-16):i],"swing")
             set_target(p,order)
@@ -70,11 +75,10 @@ def portfolio(feeds, *, gates=None, swing=False, trend=False, costs=Costs(), dep
             reserved.append(p)
         for p in reserved[len(positions):]:
             k = p["coin"]
-            for ts,_,h,low,_ in feeds[k][i][1]:
-                if p["side"]*(p["entry"]-(low if p["side"]==1 else h))>p["entry"]*depth/10000:
-                    p["start"] = ts
-                    positions[k] = p
-                    break
+            ts = fill(feeds[k][i][1],p["side"],p["entry"],depth)
+            if ts is not None:
+                p["start"] = ts
+                positions[k] = p
         completed = []
         unrealized = 0.
         for k,bar in zip(feeds,group):
@@ -96,6 +100,7 @@ def portfolio(feeds, *, gates=None, swing=False, trend=False, costs=Costs(), dep
             state["losses"] = state["losses"]+1 if trade["pnl"] < -1e-9 else 0
         nav = cash+unrealized
         curve.append(nav)
-    if positions or abs(cash-3000-sum(x["pnl"] for x in trades))>1e-7:
+    if positions or abs(cash-initial-sum(x["pnl"] for x in trades))>1e-7:
         raise ValueError("invalid final balance")
+    state.update(cash=cash,last=last)
     return curve,trades,orders,reasons
