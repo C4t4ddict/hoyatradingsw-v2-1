@@ -19,8 +19,8 @@ def quarter(coin):
     return paths(coin,bars,classify(coin,data,small,bars,warm))
 
 
-def start(order, coin, mode, equity, time, budget=.0025):
-    loss,gap = (5,1.) if coin in ("SOL","BNB","LINK","ADA","DOGE") else RULE[coin]
+def start(order, coin, mode, equity, time, budget=.0025, *, rule=None):
+    loss,gap = rule or ((5,1.) if coin in ("SOL","BNB","LINK","ADA","DOGE") else RULE[coin])
     margin = min(equity*.2, equity*budget*100/loss)
     return dict(coin=coin,mode=mode,start=time,entry=order["entry"],side=order["side"],
                 regime=order["regime"],leverage=3,loss=loss,trail_gap=gap,margin=margin,
