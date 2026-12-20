@@ -103,7 +103,7 @@ def intrabar(p, bar, funding, fixed):
         return floor, reason
     if fixed:
         return (fixed,"target") if roi(good) >= fixed else None
-    advance(p,good,funding)
+    advance(p,good,funding,threshold=p.get("activation",10.))
     if "floor_roi" in p and roi(c) <= p["floor_roi"]+1e-9:
         return p["floor_roi"], "trail"
     return None
