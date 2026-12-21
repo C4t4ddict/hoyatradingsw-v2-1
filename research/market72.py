@@ -51,6 +51,8 @@ def source(coin,month,begin,end):
     debit = (cumulative[ts.searchsorted(times+BAR,side="right")]-cumulative[j])*bars.close
     signals = breakout(bars)
     signals["hour"] = direction(bars)
+    signals["funding"] = rate[ts.searchsorted(times,side="left")-1]
+    signals["move"] = bars.close.shift(1)/bars.close.shift(17)-1
     gap = abs(bars.open/bars.close.shift()-1)
     signals["shock"] |= (gap>=.01) | (bars.quote.shift()==0)
     signals.loc[(gap>.002) | (bars.quote.shift().rolling(96).min()<=0),"side"] = 0
@@ -64,15 +66,22 @@ def market(month,begin,end,coins,history):
     for coin in coins:
         signals,subs,debit = source(coin,month,begin,end)
         rows = []
-        for i,(t,side,score,atr,shock,hour) in enumerate(signals.itertuples(name=None)):
+        if coin=="BTC":
+            benchmark = signals.move.to_numpy()
+        for i,(t,side,score,atr,shock,hour,funding,move) in enumerate(signals.itertuples(name=None)):
             sub = subs[3*i:3*i+3]
             order = None
             if side and not shock:
                 order = dict(entry=sub[0][1]*(1-side*.0002),regime="up" if side==1 else "down",
-                             side=side,net_bps=score,aligned=side==hour,
+                             side=side,net_bps=score,aligned=side==hour,atr=atr,funding=funding,move=move,
                              rotated=coin in selected[t//DAY*DAY],dynamic=trigger(atr))
             rows.append([t,sub,order,shock,debit[i]])
         feeds[coin] = rows
+    if "BTC" in feeds:
+        for rows in feeds.values():
+            for i,row in enumerate(rows):
+                if row[2]:
+                    row[2]["benchmark"] = float(benchmark[i])
     return feeds,selected
 
 
