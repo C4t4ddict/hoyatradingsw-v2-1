@@ -54,7 +54,7 @@ class Results:
                 roi=trade["roi"],**x,cash=cash))
         nav.extend(x*scale for x in curve)
 
-    def export(self):
+    def export(self, dest=ROOT):
         rows,journal,blocks = [],[],[]
         for (period,name),book in self.books.items():
             nav,trades = book["nav"],book["trades"]
@@ -69,9 +69,9 @@ class Results:
                 blocks.append(dict(period=period,strategy=name,end_kst=stamp(book["begin"]+i*BAR),
                                    equity=nav[i],ret=100*(nav[i]/nav[i-WINDOW]-1)))
             journal.extend(trades)
-            np.save(ROOT/f"{period}_{name}.npy",np.array(nav))
+            np.save(dest/f"{period}_{name}.npy",np.array(nav))
         for key,data in (("summary",rows),("journal",journal),("blocks",blocks)):
-            save(ROOT/(key+".csv"),data)
+            save(dest/(key+".csv"),data)
 
 
 def run():
