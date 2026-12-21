@@ -28,7 +28,10 @@ def blocked(p, reserved, equity, returns):
     return None
 
 
-def portfolio(feeds, *, gates=None, swing=False, trend=False, costs=Costs(), depth=0, ledger=None):
+def portfolio(feeds, *, gates=None, swing=False, trend=False, costs=Costs(), depth=0, ledger=None,
+              risk=.0015):
+    if not 0 < risk <= .0015:
+        raise ValueError("invalid risk budget")
     state = {} if ledger is None else ledger
     initial = cash = nav = state.get("cash",3000.)
     positions,prev = {},{}
@@ -60,13 +63,13 @@ def portfolio(feeds, *, gates=None, swing=False, trend=False, costs=Costs(), dep
         reserved = list(positions.values())
         for _,k,order in sorted(candidates):
             rule = (5,1.) if "activation" in order and k not in ("BTC","XRP") else None
-            p = start(order,k,"T10",equity,t,.0015,rule=rule)
+            p = start(order,k,"T10",equity,t,risk,rule=rule)
             if "activation" in order:
                 p["activation"] = order["activation"]
             if swing and order["regime"]!="range":
                 configure(p,feeds[k][max(0,i-16):i],"swing")
             set_target(p,order)
-            p["margin"] = min(p["margin"],.15*equity/p["loss"])
+            p["margin"] = min(p["margin"],100*risk*equity/p["loss"])
             reason = blocked(p,reserved,equity,returns)
             if reason:
                 reasons[reason] += 1
