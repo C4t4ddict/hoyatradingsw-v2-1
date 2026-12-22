@@ -54,8 +54,11 @@ class Book:
         score = carry(r, t, self.fee)
         return [] if score is None else [(score, "carry")]
 
+    def scheduled(self, t):
+        return t % DAY == HOUR
+
     def enter(self, t, rows):
-        if self.halted or t % HOUR:
+        if self.halted or not self.scheduled(t):
             return
         offers = []
         for c, r in rows.items():
