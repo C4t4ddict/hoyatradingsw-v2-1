@@ -45,7 +45,7 @@ class Adaptive(Book):
     def forecast(self, c, r, t):
         return r.v30
 
-    def budget(self, c, r, t, estimate):
+    def budget(self, c, r, t, estimate, used):
         return .02
 
     def enter(self, t, rows):
@@ -67,7 +67,7 @@ class Adaptive(Book):
                 continue
             equity = min(self.cash, self.nav[-1])
             used = sum(p.qty*(rows[k].so+rows[k].fo) for k, p in self.positions.items())
-            weight = min(.02, self.budget(c, r, t, estimate))
+            weight = min(.02, self.budget(c, r, t, estimate, used))
             n = min(equity*weight*(.5 if c in self.probe else 1.), (.2*equity-used)/2)
             if n < 10:
                 continue
