@@ -36,6 +36,17 @@ def run(models, costs=(20,)):
                     book.step(t, rows, leaving if t+STEP == end else ())
         for b in books:
             s, l, d = export(b, period, start)
+            partials = sum(r["reason"] == "partial" for r in l)
+            s["partials"] = partials
+            s["trades"] -= partials
+            s["recovery"] = sum(r["probe"] and r["reason"] != "partial" for r in l)
+            by_trade = {}
+            for r in l:
+                key = r["start"], r["coin"]
+                by_trade[key] = by_trade.get(key, 0.) + r["net"]
+            if len(by_trade) != s["trades"]:
+                raise ValueError("unclosed or duplicate campaign")
+            s["losses"] = sum(v < 0 for v in by_trade.values())
             stats.append(s)
             journal.extend(l)
             daily.extend(d)
