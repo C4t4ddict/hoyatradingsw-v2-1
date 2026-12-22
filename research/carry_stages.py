@@ -14,6 +14,7 @@ DEST = OUT/"stages"
 
 
 def run(models, costs=(20,)):
+    reserves = []
     universe = json.loads((ROOT/"monthly.json").read_text())
     dest = DEST
     dest.mkdir(parents=True, exist_ok=True)
@@ -47,12 +48,17 @@ def run(models, costs=(20,)):
             if len(by_trade) != s["trades"]:
                 raise ValueError("unclosed or duplicate campaign")
             s["losses"] = sum(v < 0 for v in by_trade.values())
+            s["trading"] = s["net"]
+            s["idle"] = getattr(b, "accrual", 0.)
+            s["net"] += s["idle"]
+            reserves.extend(dict(period=period, phase=b.phase, bp=b.bp, **e)
+                            for e in getattr(b, "reserve_log", []))
             stats.append(s)
             journal.extend(l)
             daily.extend(d)
             events.extend(dict(period=period, phase=b.phase, bp=b.bp, **e) for e in getattr(b, "events", []))
             print(period, b.phase, b.bp, len(l), round(s["ret"], 5), round(s["dd"], 5), flush=True)
-    for name, rows in dict(summary=stats, journal=journal, daily=daily, events=events).items():
+    for name, rows in dict(summary=stats, journal=journal, daily=daily, events=events, reserves=reserves).items():
         pd.DataFrame(rows).to_csv(dest/f"{name}.csv", index=False, encoding="utf-8-sig")
 
 
