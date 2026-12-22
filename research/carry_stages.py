@@ -14,7 +14,7 @@ DEST = OUT/"stages"
 
 
 def run(models, costs=(20,)):
-    reserves = []
+    reserves, settlements = [], []
     universe = json.loads((ROOT/"monthly.json").read_text())
     dest = DEST
     dest.mkdir(parents=True, exist_ok=True)
@@ -53,12 +53,14 @@ def run(models, costs=(20,)):
             s["net"] += s["idle"]
             reserves.extend(dict(period=period, phase=b.phase, bp=b.bp, **e)
                             for e in getattr(b, "reserve_log", []))
+            settlements.extend(dict(period=period, phase=b.phase, bp=b.bp, **e)
+                               for e in getattr(b, "settlements", []))
             stats.append(s)
             journal.extend(l)
             daily.extend(d)
             events.extend(dict(period=period, phase=b.phase, bp=b.bp, **e) for e in getattr(b, "events", []))
-            print(period, b.phase, b.bp, len(l), round(s["ret"], 5), round(s["dd"], 5), flush=True)
-    for name, rows in dict(summary=stats, journal=journal, daily=daily, events=events, reserves=reserves).items():
+            print(period, b.phase, b.bp, s["trades"], round(s["ret"], 5), round(s["dd"], 5), flush=True)
+    for name, rows in dict(summary=stats, journal=journal, daily=daily, events=events, reserves=reserves, settlements=settlements).items():
         pd.DataFrame(rows).to_csv(dest/f"{name}.csv", index=False, encoding="utf-8-sig")
 
 
