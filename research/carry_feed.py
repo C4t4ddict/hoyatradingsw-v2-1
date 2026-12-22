@@ -45,6 +45,10 @@ def funding(coin, month, idx):
             rows.extend((r["fundingTime"], float(r["fundingRate"])) for r in data)
         else:
             rows.extend(pd.read_csv(FUT/f"{coin}-{m}-fees.zip", usecols=[0, 2]).values)
+    return funding_frame(rows, idx, coin)
+
+
+def funding_frame(rows, idx, coin):
     times, rates = np.array(sorted(rows, key=lambda row: row[0])).T
     times = times.astype(np.int64) // STEP * STEP
     if not np.isfinite(rates).all() or (np.diff(times) <= 0).any():
