@@ -60,6 +60,14 @@ def funding(coin, month, idx):
         left = np.minimum(a, len(times)-1)
         good = valid & (a < j) & (times[left] <= idx-d*DAY+12*3600000) & (gap[j-1] == gap[left])
         out[f"v{d}"] = np.where(good, sums[j]-sums[a], np.nan)
+    day = times.searchsorted(idx-DAY)
+    week = times.searchsorted(idx-7*DAY)
+    positives = np.r_[0, (rates > 0).cumsum()]
+    out["positive"] = (positives[j]-positives[week])/np.maximum(j-week, 1)
+    out["v1"] = sums[j]-sums[day]
+    out["latest"] = rates[np.maximum(j-1, 0)]
+    out["accel"] = rates[np.maximum(j-1, 0)]-rates[np.maximum(j-2, 0)]
+    out["settled"] = np.isin(idx, times)
     out["rate"] = pd.Series(rates, index=times).reindex(idx, fill_value=0.)
     out["fresh"] = valid
     return out
@@ -73,6 +81,8 @@ def feed(coin, month, end):
     x["so"], x["fo"], x["s"], x["f"] = spot.open, perp.open, spot.close, perp.close
     x["high"] = highs(coin, month).reindex(idx)
     x["basis"] = (x.f/x.s-1).shift()
+    x["flow"] = spot.volume.rolling(12).sum().shift() / (spot.volume.rolling(288).sum().shift()/24)
+    x["vol"] = np.log(spot.close).diff().rolling(288).std().shift()*np.sqrt(288)
     x["liquid"] = spot.volume.rolling(288).sum().shift() >= 10_000_000
     closed = x.s.shift()
     window = closed.rolling(288)
