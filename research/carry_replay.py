@@ -17,7 +17,7 @@ OUT = ROOT/"carry"
 def export(book, period, start):
     label = dict(period=period, phase=book.phase, bp=book.bp)
     v = np.array(book.nav)
-    if book.positions or abs(v[-1]-3000-sum(r["net"] for r in book.log)) > 1e-6:
+    if book.positions or abs(v[-1]-3000-getattr(book, "accrual", 0.)-sum(r["net"] for r in book.log)) > 1e-6:
         raise ValueError("ledger mismatch")
     roll = v[864::288]/v[:-864:288]-1
     dd = 100*(1-v/np.maximum.accumulate(v)).max()
