@@ -44,14 +44,14 @@ def signals():
     return plans
 
 
-def fill(data, amount, queue):
+def fill(data, amount, queue, offset=.0002):
     if data["status"] != "ready":
         return data["status"]
     if not all(isfinite(data[k]) and data[k] > 0 for k in ("depth", "opening", "high", "hedge")):
         return "gap"
     if amount > .001*data["depth"]:
         return "thin"
-    if data["high"] <= data["opening"]*1.0002:
+    if data["high"] <= data["opening"]*(1+offset):
         return "price"
     if not isfinite(data["buy"]) or data["buy"] < amount + queue*data["depth"]:
         return "queue"

@@ -37,7 +37,7 @@ def export(book, period, start):
 def run(classes, costs=(20, 30), out=OUT):
     out.mkdir(exist_ok=True)
     universe = json.loads((ROOT/"monthly.json").read_text())
-    switches = []
+    switches, orders = [], []
     stats, logs, days, coverage = [], [], [], []
     for period, first, last, start, stop in [
         ("3Y", 0, 36, epoch(MONTHS[0]), epoch(MONTHS[36])), ("91D", 36, 40, RECENT, END)
@@ -72,9 +72,13 @@ def run(classes, costs=(20, 30), out=OUT):
                          qualifying_coins=len(book.seen))
                 switches.extend(dict(period=period, phase=book.phase, bp=book.bp, **e)
                                 for e in getattr(book, "switches", []))
+            orders.extend(dict(period=period, phase=book.phase, bp=book.bp, **e)
+                          for e in getattr(book, "orders", []))
             stats.append(s)
             logs.extend(l)
             days.extend(d)
+    if orders:
+        pd.DataFrame(orders).to_csv(out/"orders.csv", index=False, encoding="utf-8-sig")
     if switches:
         pd.DataFrame(switches).to_csv(out/"switches.csv", index=False, encoding="utf-8-sig")
     for name, data in dict(summary=stats, journal=logs, daily=days, coverage=coverage).items():
