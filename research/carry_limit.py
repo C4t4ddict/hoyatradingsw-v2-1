@@ -28,11 +28,12 @@ def snapshot(c, t):
     if spot[0].min() >= 10**14:
         spot[0] //= 1000
     f = fut[fut.iloc[:, 0] == t]
+    current = spot[spot[0] == t]
     s = spot[spot[0] == t+60000]
-    if len(f) != 1 or len(s) != 1:
+    if len(f) != 1 or len(s) != 1 or len(current) != 1:
         return {"status": "gap"}
     return dict(status="ready", depth=float(past.notional.iloc[-1]), ts=str(past.ts.iloc[-1]),
-                opening=f.iloc[0, 1], high=f.iloc[0, 2], buy=f.iloc[0, 3], hedge=s.iloc[0, 1])
+                spot=current.iloc[0, 1], opening=f.iloc[0, 1], high=f.iloc[0, 2], buy=f.iloc[0, 3], hedge=s.iloc[0, 1])
 
 
 @lru_cache(None)
