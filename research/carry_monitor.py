@@ -64,7 +64,7 @@ def make_row(c, t, spot, perp, rates, mark):
                            s=float(spot[-1][4]), f=float(perp[-1][4]), high=float(mark[2]))
 
 
-def collect(t, coins, required=()):
+def collect(t, coins, required=(), asof=None):
     rows, rejected = {}, []
     with ThreadPoolExecutor(5) as pool:
         jobs = {c: pool.submit(live_row, c, t) for c in sorted(set(coins) | set(required))}
@@ -75,7 +75,7 @@ def collect(t, coins, required=()):
                 if c in required:
                     raise RuntimeError(f"missing holding {c}") from exc
                 rejected.append(c)
-    if not rows or server_bar() != t:
+    if not rows or server_bar() != (t if asof is None else asof):
         raise RuntimeError("empty or stale snapshot")
     return rows, rejected
 
