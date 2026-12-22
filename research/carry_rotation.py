@@ -53,11 +53,11 @@ class Rotation(Scan):
         if not challengers or not held:
             self.candidate, self.streak = None, 0
             return
-        keep, old = min(held)
-        edge, new = challengers[0]
-        # Candidate already pays round-trip costs. Also reserve two exit fees
-        # and ten basis points for turnover uncertainty.
-        advantage = edge - keep - 2*self.fee - .001
+        choice = self.compare(held, challengers, rows)
+        if choice is None:
+            self.candidate, self.streak = None, 0
+            return
+        advantage, old, new, edge, keep, detail = choice
         if advantage <= 0:
             self.candidate, self.streak = None, 0
             return
@@ -66,8 +66,16 @@ class Rotation(Scan):
         self.candidate = pair
         if self.streak >= self.confirmations:
             self.outgoing = dict(outgoing=old, incoming=new, edge=edge, keep=keep,
-                                 advantage=advantage, end=stamp(t+STEP), status="pending")
+                                 advantage=advantage, end=stamp(t+STEP), status="pending", **detail)
             self.candidate, self.streak = None, 0
+
+    def compare(self, held, challengers, rows):
+        keep, old = min(held)
+        edge, new = challengers[0]
+        # Candidate already pays round-trip costs. Also reserve two exit fees
+        # and ten basis points for turnover uncertainty.
+        advantage = edge - keep - 2*self.fee - .001
+        return advantage, old, new, edge, keep, {}
 
     def exit_signal(self, p, r, t, net):
         why = super().exit_signal(p, r, t, net)
