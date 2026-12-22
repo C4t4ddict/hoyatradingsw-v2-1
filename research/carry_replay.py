@@ -34,8 +34,8 @@ def export(book, period, start):
     return stats, [dict(**label, **r) for r in book.log], daily
 
 
-def run(classes, costs=(20, 30)):
-    OUT.mkdir(exist_ok=True)
+def run(classes, costs=(20, 30), out=OUT):
+    out.mkdir(exist_ok=True)
     universe = json.loads((ROOT/"monthly.json").read_text())
     stats, logs, days, coverage = [], [], [], []
     for period, first, last, start, stop in [
@@ -70,7 +70,7 @@ def run(classes, costs=(20, 30)):
             logs.extend(l)
             days.extend(d)
     for name, data in dict(summary=stats, journal=logs, daily=days, coverage=coverage).items():
-        pd.DataFrame(data).to_csv(OUT/f"{name}.csv", index=False, encoding="utf-8-sig")
+        pd.DataFrame(data).to_csv(out/f"{name}.csv", index=False, encoding="utf-8-sig")
 
 
 if __name__ == "__main__":
