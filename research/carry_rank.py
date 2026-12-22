@@ -68,20 +68,26 @@ class Book:
                 continue
             offers.extend((score, c, kind) for score, kind in self.signals(r, t))
         equity = min(self.cash, self.nav[-1])
-        used = sum(p.qty*(rows[c].so + rows[c].fo) for c, p in self.positions.items())
-        for score, c, kind in sorted(offers, reverse=True):
+        used = sum(p.qty*(rows[c].so + (rows[c].fo if p.perp else 0.)) for c, p in self.positions.items())
+        # Prefer hedged carry over a directional spot position.
+        offers.sort(key=lambda item: (item[2] != "mean", item[0], item[1]), reverse=True)
+        for score, c, kind in offers:
             if len(self.positions) >= 4:
                 break
+            if kind == "mean" and any(p.kind == "mean" for p in self.positions.values()):
+                continue
             if c in self.positions:
                 continue
             r = rows[c]
             probe = c in self.probe
             n = min(equity*(.01 if probe else .02), (.20*equity-used)/2)
-            if n < 10:
+            if kind == "mean":
+                n = min(n, equity*(.0025 if probe else .005))
+            if n < (5 if kind == "mean" else 10):
                 continue
-            q = n/max(r.so, r.fo)
-            self.positions[c] = Position(c, kind, t, r.so, r.fo, q, equity, probe, score)
-            used += q*(r.so+r.fo)
+            q = n/r.so if kind == "mean" else n/max(r.so, r.fo)
+            self.positions[c] = Position(c, kind, t, r.so, 0. if kind == "mean" else r.fo, q, equity, probe, score)
+            used += q*(r.so + self.positions[c].perp)
 
     def exit_signal(self, p, r, t, net):
         return "negative" if r.v14 < 0 else ""
@@ -136,7 +142,7 @@ class Book:
             self.cash += net
             self.log.append(dict(coin=c, kind=p.kind, start=stamp(p.start), end=stamp(t+STEP),
                                  probe=p.probe, score=p.score, qty=p.qty, spot_open=p.spot,
-                                 perp_open=p.perp, spot_exit=r.s, perp_exit=r.f, gross=gross,
+                                 perp_open=p.perp, spot_exit=r.s, perp_exit=r.f if p.perp else 0., gross=gross,
                                  funding=p.qty*p.funding, cost=cost, net=net, reason=reason,
                                  pause=paused, before=p.before, cash=self.cash,
-                                 worst_pct=p.worst*100, buffer_pct=p.buffer*100))
+                                 worst_pct=p.worst*100, buffer_pct=p.buffer*100 if p.perp else None))

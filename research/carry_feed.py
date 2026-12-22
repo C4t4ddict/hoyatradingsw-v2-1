@@ -74,4 +74,9 @@ def feed(coin, month, end):
     x["high"] = highs(coin, month).reindex(idx)
     x["basis"] = (x.f/x.s-1).shift()
     x["liquid"] = spot.volume.rolling(288).sum().shift() >= 10_000_000
+    closed = x.s.shift()
+    window = closed.rolling(288)
+    x["mean"] = window.mean()
+    x["z"] = (closed-x["mean"])/window.std().replace(0, np.nan)
+    x["turn"] = closed/closed.shift(3)-1
     return x
