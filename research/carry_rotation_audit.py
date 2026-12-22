@@ -17,6 +17,8 @@ def same(a, b):
 def reconcile(g, s, daily):
     fee = s.bp/20000
     entry = .0002 if s.phase == 26 else fee
+    if s.phase in (38, 39, 40):
+        entry = np.where(g.kind == "basis", fee, .0002)
     same(g.cost, g.qty*((g.spot_open+g.spot_exit+g.perp_exit)*fee+g.perp_open*entry))
     same(g.gross, g.qty*(g.spot_exit-g.spot_open+g.perp_open-g.perp_exit))
     same(g.net, g.gross+g.funding-g.cost)
