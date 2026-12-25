@@ -115,12 +115,12 @@ class Combined(Pairs):
             r["kind"] = "carry" if r["long"].startswith("spot:") else "trend"
 
 
-def main():
-    DEST.mkdir(exist_ok=True, parents=True)
+def main(dest=DEST, modes=MODES, factory=Combined, prepare=None):
+    dest.mkdir(exist_ok=True, parents=True)
     results, decisions, peaks = [], [], []
     for period, start, stop in PERIODS:
         tickets, exits, signals = events(period)
-        books = [Combined(mode, bp) for mode in MODES for bp in (20, 30)]
+        books = [factory(mode, bp) for mode in modes for bp in (20, 30)]
         for i, m in enumerate(MONTHS):
             end = min(epoch(MONTHS[i+1]), stop) if i+1 < len(MONTHS) else stop
             begin = max(epoch(m), start)
@@ -130,7 +130,10 @@ def main():
             carry.update(p.short for b in books for p in b.positions if is_spot(p))
             coins = carry | {c for (t, _, _), batch in signals.items() if begin <= t < end
                              for _, l, s in batch for c in (l, s)}
-            streams = {c: iter(market(c, m, end).loc[begin:].itertuples(index=False)) for c in coins}
+            frames = {c: market(c, m, end) for c in coins}
+            if prepare:
+                prepare(books, frames, signals, begin, end)
+            streams = {c: iter(f.loc[begin:].itertuples(index=False)) for c, f in frames.items()}
             for c in carry:
                 x = pd.concat([prices(SPOT/f"{c}USDT-5m-{d}.zip", True) for d in parts(m)])
                 streams["spot:"+c] = iter(x.reindex(range(begin, end, STEP)).itertuples(index=False))
@@ -146,9 +149,10 @@ def main():
                               reserve_pct=100*b.max_used))
             decisions.extend(dict(period=period, phase=b.phase, bp=b.bp, start=stamp(t),
                                   kind=k, long=l, short=s, outcome=v) for t, k, l, s, v in b.decisions)
-    save(results, DEST)
+    save(results, dest)
     for name, rows in (("reservations", peaks), ("decisions", decisions)):
-        pd.DataFrame(rows).to_csv(DEST/(name+".csv"), index=False, encoding="utf-8-sig")
+        pd.DataFrame(rows).to_csv(dest/(name+".csv"), index=False, encoding="utf-8-sig")
+    return results
 
 
 if __name__ == "__main__":
