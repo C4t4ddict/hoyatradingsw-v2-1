@@ -30,10 +30,11 @@ def marks(c, month):
     return df
 
 
-def binance(c, month, end):
+def binance(c, month, end, *, mark_frame=None):
     idx = np.arange(epoch(month), end, STEP)
     bars = pd.concat([prices(FUT/f"{c}-{d}-bars.zip", False) for d in parts(month)])
-    x = bars.reindex(idx).join(marks(c, month)).join(funding(c, month, idx)[["rate", "fresh"]])
+    mark = marks(c, month) if mark_frame is None else mark_frame
+    x = bars.reindex(idx).join(mark).join(funding(c, month, idx)[["rate", "fresh"]])
     return x
 
 
