@@ -36,12 +36,12 @@ class Pullback(Pairs):
         return "timeout" if t+STEP-p.start >= 4*HOUR else ""
 
 
-def main():
+def run(phase, destination, universe, load_market, diagnostics=False):
     from research.carry_opportunity import slots
-    coverage = pd.read_csv(OUT/"p38/coverage.csv")
+    checks = []
     results, ceilings = [], []
     for period, start, stop in PERIODS:
-        books = [Pullback(43, bp, STEP) for bp in (20, 30)]
+        books = [Pullback(phase, bp, STEP) for bp in (20, 30)]
         prior = pd.DataFrame()
         prior_volume = pd.DataFrame()
         for i, month in enumerate(MONTHS):
@@ -49,8 +49,15 @@ def main():
             begin = max(epoch(month), start)
             if begin >= end:
                 continue
-            coins = coverage[(coverage.month == month) & (coverage.status == "loaded")].coin
-            frames = {c: binance(c, month, end) for c in coins}
+            coins = universe[month]
+            frames = {c: load_market(c, month, end) for c in coins}
+            for c, f in frames.items():
+                sample = f.loc[begin:end-1]
+                usable = sample.open.notna() & sample.close.notna()
+                bad = (~np.isfinite(sample.high) | ~np.isfinite(sample.low)
+                       | (sample.low <= 0) | (sample.high < sample.low))
+                checks.append(dict(month=month, coin=c, bars=len(sample),
+                                   missing=int((~usable).sum()), bad_marks=int((bad & usable).sum())))
             close = pd.DataFrame({c: f.close.iloc[11::12] for c, f in frames.items()})
             close = pd.concat([prior.reindex(columns=close.columns), close])
             prior = close.tail(53)
@@ -68,12 +75,21 @@ def main():
                               if rows[a].fresh and rows[b].fresh]
                 for book in books:
                     book.step(rows, offers, t, rows if t+STEP == end else ())
-            ceilings.extend(dict(period=period, hours=h, start=stamp(t), day=(t-start)//DAY, gain=g)
-                            for h, t, g in slots(frames, begin, end, start))
+            if diagnostics:
+                ceilings.extend(dict(period=period, hours=h, start=stamp(t), day=(t-start)//DAY, gain=g)
+                                for h, t, g in slots(frames, begin, end, start))
             print(month, [len(b.log) for b in books], flush=True)
         results.extend((period, start, b) for b in books)
-    save(results, DEST)
-    pd.DataFrame(ceilings).to_csv(DEST/"slots.csv", index=False)
+    save(results, destination)
+    pd.DataFrame(checks).to_csv(destination/"market_checks.csv", index=False)
+    if diagnostics:
+        pd.DataFrame(ceilings).to_csv(destination/"slots.csv", index=False)
+
+
+def main():
+    coverage = pd.read_csv(OUT/"p38/coverage.csv")
+    universe = coverage[coverage.status == "loaded"].groupby("month").coin.agg(list)
+    run(43, DEST, universe, binance, diagnostics=True)
 
 
 if __name__ == "__main__":
