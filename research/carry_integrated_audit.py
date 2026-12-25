@@ -10,7 +10,7 @@ from research.carry_divergence_audit import audit
 from research.carry_integrated import DEST, MODES
 
 
-def verify(g, r, _):
+def verify(g, r, _, *, modes=MODES, trend_limit=.005):
     same = np.testing.assert_allclose
     carry = g.kind.eq("carry")
     a, b = g.qty_l*g.long_entry, g.qty_s*g.short_entry
@@ -24,7 +24,7 @@ def verify(g, r, _):
     same(g.qty_l[carry], g.qty_s[carry])
     if not g.long[carry].eq("spot:"+g.short[carry]).all():
         raise ValueError("spot hedge")
-    cap = g.before*np.where(carry, .02, .005)*np.where(g.probe, .5, 1.)
+    cap = g.before*np.where(carry, .02, trend_limit)*np.where(g.probe, .5, 1.)
     if (np.maximum(a, b) > cap+1e-8).any():
         raise ValueError("entry size")
     events = [(x.start, 1, x) for x in g.itertuples()]+[(x.end, 0, x) for x in g.itertuples()]
@@ -36,7 +36,7 @@ def verify(g, r, _):
                     or any(t < resume.get(k, "") for k in keys)):
                 raise ValueError("shared recovery")
             active.update({k: x.Index for k in keys})
-            if len(set(active.values())) > 4 or len(set(active.values()) & set(g.index[carry])) > MODES[r.phase][1]:
+            if len(set(active.values())) > 4 or len(set(active.values()) & set(g.index[carry])) > modes[r.phase][1]:
                 raise ValueError("slots")
         else:
             for k in keys:
@@ -54,10 +54,10 @@ def verify(g, r, _):
         raise ValueError("risk limits")
 
 
-def run(out):
-    audit(out, DEST, MODES, verifier=verify)
+def run(out, source=DEST, modes=MODES, verifier=verify):
+    audit(out, source, modes, verifier=verifier)
     for name in ("reservations.csv", "decisions.csv"):
-        shutil.copyfile(DEST/name, out/name)
+        shutil.copyfile(source/name, out/name)
     peaks = pd.read_csv(out/"reservations.csv")
     if peaks.pairs.max() > 4 or peaks.reserve_pct.max() > 20+1e-9:
         raise ValueError("exposure")

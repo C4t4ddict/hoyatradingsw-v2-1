@@ -71,6 +71,9 @@ class Pairs:
         self.active = 0
         self.log = []
 
+    def entry_fraction(self, long, short, t):
+        return self.size
+
     def enter(self, rows, offers, t):
         if self.halted:
             return
@@ -87,7 +90,7 @@ class Pairs:
             if not all(isfinite(v) and v > 0 for v in (a, b, score)):
                 continue
             probe = l in self.probe or s in self.probe
-            n = min(self.size*equity*(.5 if probe else 1), (.2*equity-used)/2)
+            n = min(self.entry_fraction(l, s, t)*equity*(.5 if probe else 1), (.2*equity-used)/2)
             if n < 5:
                 continue
             ql, qs = (n/max(a, b),)*2 if self.equal_units else (n/a, n/b)
