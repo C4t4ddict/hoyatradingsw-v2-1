@@ -9,7 +9,7 @@ from research.carry_ceiling import windows
 from research.carry_divergence import DEST, OUT
 
 
-def verify(g, s, entry_discount=0.):
+def verify(g, s, entry_discount=0., *, matched_units=False):
     same = np.testing.assert_allclose
     same(g.gross, g.qty_l*(g.long_exit-g.long_entry)+g.qty_s*(g.short_entry-g.short_exit), atol=1e-8)
     same(g.cost, (g.qty_l*(g.long_entry+g.long_exit)+g.qty_s*(g.short_entry+g.short_exit))*s.bp/20000
@@ -18,8 +18,14 @@ def verify(g, s, entry_discount=0.):
     same(g.cash, 3000+g.net.cumsum(), atol=1e-7, rtol=0)
     same([g.cost.sum(), g.net.sum(), len(g), g.reason.eq("stop").sum()],
          [s.cost, s.net, s.trades, s.stops])
-    same(g.qty_l*g.long_entry, g.qty_s*g.short_entry)
-    if (g.qty_l*g.long_entry > g.before*np.where(g.probe, .0025, .005)+1e-8).any():
+    if matched_units:
+        same(g.qty_l, g.qty_s)
+        limit = .02
+    else:
+        same(g.qty_l*g.long_entry, g.qty_s*g.short_entry)
+        limit = .005
+    if (np.maximum(g.qty_l*g.long_entry, g.qty_s*g.short_entry) >
+            g.before*np.where(g.probe, limit/2, limit)+1e-8).any():
         raise ValueError("entry limit")
     resume, active, probe = {}, set(), set()
     events = [(r.start, 1, r) for r in g.itertuples()]+[(r.end, 0, r) for r in g.itertuples()]
@@ -76,7 +82,7 @@ def audit(out, source=DEST, modes=("reverse", "follow"), check=None, entry_disco
                                    [r.best72, r.hits, r.net], atol=1e-7)
         s.loc[i, "min72"] = w.min()
         s.loc[i, "median72"] = np.median(w)
-        s.loc[i, "stop_pct"] = r.stops/r.trades*100
+        s.loc[i, "stop_pct"] = r.stops/r.trades*100 if r.trades else np.nan
         results.append(pd.DataFrame(dict(period=r.period, phase=r.phase, bp=r.bp,
                                          end=daily.end.iloc[2:].values, net_pct=w)))
     if expected:
