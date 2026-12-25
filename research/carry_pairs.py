@@ -25,6 +25,7 @@ class Pair:
     fund_s: float = 0.
     buffer: float = 1.
     worst: float = 0.
+    entry_saving: float = 0.
 
 
 def cushion(ratio, side, funding):
@@ -48,6 +49,7 @@ def evaluate(p, a, b, t, fee):
     stress = min(cushion(low*.8, 1, fl), cushion(high*1.2, -1, fs))
     gross = (a.close-p.price_l)*p.qty_l + (p.price_s-b.close)*p.qty_s
     cost = ((a.close+p.price_l)*p.qty_l + (p.price_s+b.close)*p.qty_s)*fee
+    cost -= p.entry_saving
     net = gross-cost+p.fund_l+p.fund_s
     p.worst = min(p.worst, net/p.before)
     return gross, cost, net, stress

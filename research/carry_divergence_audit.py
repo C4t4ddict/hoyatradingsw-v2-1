@@ -9,10 +9,11 @@ from research.carry_ceiling import windows
 from research.carry_divergence import DEST, OUT
 
 
-def verify(g, s):
+def verify(g, s, entry_discount=0.):
     same = np.testing.assert_allclose
     same(g.gross, g.qty_l*(g.long_exit-g.long_entry)+g.qty_s*(g.short_entry-g.short_exit), atol=1e-8)
-    same(g.cost, (g.qty_l*(g.long_entry+g.long_exit)+g.qty_s*(g.short_entry+g.short_exit))*s.bp/20000)
+    same(g.cost, (g.qty_l*(g.long_entry+g.long_exit)+g.qty_s*(g.short_entry+g.short_exit))*s.bp/20000
+         - g.qty_l*g.long_entry*entry_discount)
     same(g.net, g.gross+g.fund_l+g.fund_s-g.cost, atol=1e-8)
     same(g.cash, 3000+g.net.cumsum(), atol=1e-7, rtol=0)
     same([g.cost.sum(), g.net.sum(), len(g), g.reason.eq("stop").sum()],
@@ -42,7 +43,7 @@ def verify(g, s):
         raise ValueError("unclosed or liquidation")
 
 
-def audit(out, source=DEST, modes=("reverse", "follow"), check=None):
+def audit(out, source=DEST, modes=("reverse", "follow"), check=None, entry_discount=0.):
     out.mkdir(exist_ok=True, parents=True)
 
     def read(name):
@@ -62,7 +63,7 @@ def audit(out, source=DEST, modes=("reverse", "follow"), check=None):
 
         if r.phase != "38":
             g = select(j)
-            verify(g, r)
+            verify(g, r, entry_discount)
             if check is not None:
                 check(g, r)
             s.loc[i, "buffer_min"] = g.buffer_pct.min()
