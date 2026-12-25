@@ -42,18 +42,18 @@ def verify(g, s):
         raise ValueError("unclosed or liquidation")
 
 
-def audit(out):
+def audit(out, source=DEST, modes=("reverse", "follow"), check=None):
     out.mkdir(exist_ok=True, parents=True)
 
     def read(name):
         return pd.concat([pd.read_csv(root/(name+".csv"), dtype={"phase": str})
-                          for root in (OUT/"p38", DEST)], ignore_index=True)
+                          for root in (OUT/"p38", source)], ignore_index=True)
 
     s, d = read("summary"), read("daily")
-    j = pd.read_csv(DEST/"journal.csv")
+    j = pd.read_csv(source/"journal.csv")
     results = []
     expected = {(p, m, bp) for p in ("3Y", "91D") for m, bp in (
-        ("38", 20), ("reverse", 20), ("reverse", 30), ("follow", 20), ("follow", 30))}
+        ("38", 20), *((mode, cost) for mode in modes for cost in (20, 30)))}
     for i, r in s.iterrows():
         expected.remove((r.period, r.phase, r.bp))
 
@@ -63,6 +63,8 @@ def audit(out):
         if r.phase != "38":
             g = select(j)
             verify(g, r)
+            if check is not None:
+                check(g, r)
             s.loc[i, "buffer_min"] = g.buffer_pct.min()
         daily = select(d)
         dates = pd.to_datetime(daily.end)
