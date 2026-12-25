@@ -98,10 +98,13 @@ class Pairs:
     def exit_signal(self, p, rows, t, net):
         return ""
 
+    def mark_pair(self, p, a, b, t):
+        return evaluate(p, a, b, t, self.bp/20000)
+
     def step(self, rows, offers, t, leaving=()):
         self.enter(rows, offers, t)
         self.active += bool(self.positions)
-        values = [(p, evaluate(p, rows[p.long], rows[p.short], t, self.bp/20000))
+        values = [(p, self.mark_pair(p, rows[p.long], rows[p.short], t))
                   for p in self.positions]
         nav = self.cash + sum(v[2] for _, v in values)
         self.peak = max(self.peak, nav)

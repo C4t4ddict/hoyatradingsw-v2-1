@@ -43,7 +43,7 @@ def verify(g, s, entry_discount=0.):
         raise ValueError("unclosed or liquidation")
 
 
-def audit(out, source=DEST, modes=("reverse", "follow"), check=None, entry_discount=0.):
+def audit(out, source=DEST, modes=("reverse", "follow"), check=None, entry_discount=0., verifier=verify):
     out.mkdir(exist_ok=True, parents=True)
 
     def read(name):
@@ -63,7 +63,7 @@ def audit(out, source=DEST, modes=("reverse", "follow"), check=None, entry_disco
 
         if r.phase != "38":
             g = select(j)
-            verify(g, r, entry_discount)
+            verifier(g, r, entry_discount)
             if check is not None:
                 check(g, r)
             s.loc[i, "buffer_min"] = g.buffer_pct.min()
