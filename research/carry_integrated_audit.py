@@ -10,12 +10,12 @@ from research.carry_divergence_audit import audit
 from research.carry_integrated import DEST, MODES
 
 
-def verify(g, r, _, *, modes=MODES, trend_limit=.005, short_ratio=1.):
+def verify(g, r, _, *, modes=MODES, trend_limit=.005, short_ratio=1., maker_credit=.0008):
     same = np.testing.assert_allclose
     carry = g.kind.eq("carry")
     a, b = g.qty_l*g.long_entry, g.qty_s*g.short_entry
     same(g.gross, g.qty_l*(g.long_exit-g.long_entry)+g.qty_s*(g.short_entry-g.short_exit), atol=1e-8)
-    same(g.cost, (a+b+g.qty_l*g.long_exit+g.qty_s*g.short_exit)*r.bp/20000-b*.0008*carry)
+    same(g.cost, (a+b+g.qty_l*g.long_exit+g.qty_s*g.short_exit)*r.bp/20000-b*maker_credit*carry)
     same(g.net, g.gross+g.fund_l+g.fund_s-g.cost, atol=1e-8)
     same(g.cash, 3000+g.net.cumsum(), atol=1e-7, rtol=0)
     same([g.cost.sum(), g.net.sum(), len(g), g.reason.eq("stop").sum()],
