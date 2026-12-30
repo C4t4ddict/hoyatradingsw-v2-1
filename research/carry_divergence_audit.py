@@ -9,7 +9,7 @@ from research.carry_ceiling import windows
 from research.carry_divergence import DEST, OUT
 
 
-def verify(g, s, entry_discount=0., *, matched_units=False):
+def verify(g, s, entry_discount=0., *, matched_units=False, short_ratio=1.):
     same = np.testing.assert_allclose
     same(g.gross, g.qty_l*(g.long_exit-g.long_entry)+g.qty_s*(g.short_entry-g.short_exit), atol=1e-8)
     same(g.cost, (g.qty_l*(g.long_entry+g.long_exit)+g.qty_s*(g.short_entry+g.short_exit))*s.bp/20000
@@ -22,7 +22,7 @@ def verify(g, s, entry_discount=0., *, matched_units=False):
         same(g.qty_l, g.qty_s)
         limit = .02
     else:
-        same(g.qty_l*g.long_entry, g.qty_s*g.short_entry)
+        same(g.qty_l*g.long_entry*short_ratio, g.qty_s*g.short_entry)
         limit = .005
     if (np.maximum(g.qty_l*g.long_entry, g.qty_s*g.short_entry) >
             g.before*np.where(g.probe, limit/2, limit)+1e-8).any():
