@@ -20,8 +20,8 @@ def eligible(history, t):
     return len(closed), sum(closed)-max(closed, default=0.)
 
 
-def routes():
-    df = pd.read_csv(OUT/"p52/journal.csv")
+def routes(source=OUT):
+    df = pd.read_csv(source/"p52/journal.csv")
     agreed = set(map(tuple, df.loc[df.phase == "Raw", KEY].values))
     history, plan = defaultdict(list), []
     for r in df[df.phase == "Base"].sort_values("start").itertuples():

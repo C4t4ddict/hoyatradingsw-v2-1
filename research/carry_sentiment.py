@@ -71,10 +71,10 @@ class Sentiment(Liquidity):
                                                  rate_s=self.data[p.short].paid)
 
 
-def main(index):
+def main(index, *, periods=PERIODS, dest=DEST):
     universe = manifest()
     results = []
-    for period, start, stop in PERIODS:
+    for period, start, stop in periods:
         books = [Sentiment(mode, bp) for mode in MODES for bp in (20, 30)]
         for b in books:
             b.index = index
@@ -112,7 +112,7 @@ def main(index):
                     b.step(rows, orders, t, rows if t+STEP == end else ())
             print(m, [len(b.log) for b in books], flush=True)
         results.extend((period, start, b) for b in books)
-    save(results, DEST)
+    save(results, dest)
 
 
 def attach_rates(frame, rates):
