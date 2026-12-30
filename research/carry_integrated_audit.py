@@ -10,7 +10,7 @@ from research.carry_divergence_audit import audit
 from research.carry_integrated import DEST, MODES
 
 
-def verify(g, r, _, *, modes=MODES, trend_limit=.005):
+def verify(g, r, _, *, modes=MODES, trend_limit=.005, short_ratio=1.):
     same = np.testing.assert_allclose
     carry = g.kind.eq("carry")
     a, b = g.qty_l*g.long_entry, g.qty_s*g.short_entry
@@ -20,7 +20,7 @@ def verify(g, r, _, *, modes=MODES, trend_limit=.005):
     same(g.cash, 3000+g.net.cumsum(), atol=1e-7, rtol=0)
     same([g.cost.sum(), g.net.sum(), len(g), g.reason.eq("stop").sum()],
          [r.cost, r.net, r.trades, r.stops])
-    same(a[~carry], b[~carry])
+    same((a*short_ratio)[~carry], b[~carry])
     same(g.qty_l[carry], g.qty_s[carry])
     if not g.long[carry].eq("spot:"+g.short[carry]).all():
         raise ValueError("spot hedge")
