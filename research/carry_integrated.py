@@ -20,15 +20,15 @@ def ms(s):
     return int(pd.Timestamp(s, tz="Asia/Seoul").timestamp()*1000)
 
 
-def events(period):
+def events(period, source=OUT):
     tickets, exits, signals = defaultdict(list), defaultdict(dict), defaultdict(list)
-    for r in pd.read_csv(OUT/"p38/orders.csv").itertuples():
+    for r in pd.read_csv(source/"p38/orders.csv").itertuples():
         if r.period == period:
             tickets[ms(r.start)].append(r)
-    for r in pd.read_csv(OUT/"p38/journal.csv").itertuples():
+    for r in pd.read_csv(source/"p38/journal.csv").itertuples():
         if r.period == period:
             exits[ms(r.end)][r.coin] = r.reason
-    for r in pd.read_csv(OUT/"p52/journal.csv").itertuples():
+    for r in pd.read_csv(source/"p52/journal.csv").itertuples():
         if r.period == period and r.phase in ("Base", "Raw"):
             signals[ms(r.start), r.phase, r.bp].append((r.score, r.long, r.short))
     return tickets, exits, signals
@@ -115,11 +115,11 @@ class Combined(Pairs):
             r["kind"] = "carry" if r["long"].startswith("spot:") else "trend"
 
 
-def main(dest=DEST, modes=MODES, factory=Combined, prepare=None):
+def main(dest=DEST, modes=MODES, factory=Combined, prepare=None, *, periods=PERIODS, source=OUT):
     dest.mkdir(exist_ok=True, parents=True)
     results, decisions, peaks = [], [], []
-    for period, start, stop in PERIODS:
-        tickets, exits, signals = events(period)
+    for period, start, stop in periods:
+        tickets, exits, signals = events(period, source)
         books = [factory(mode, bp) for mode in modes for bp in (20, 30)]
         for i, m in enumerate(MONTHS):
             end = min(epoch(MONTHS[i+1]), stop) if i+1 < len(MONTHS) else stop
