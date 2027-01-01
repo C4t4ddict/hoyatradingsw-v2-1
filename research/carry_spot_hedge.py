@@ -49,6 +49,9 @@ class SpotHedge(Combined):
         self.phase = self.signal = phase
         self.meta = {}
 
+    def route(self, coin, t, amount):
+        return self.phase, {}
+
     def enter(self, rows, offers, t):
         n = len(self.positions)
         super().enter(rows, offers, t)
@@ -57,20 +60,21 @@ class SpotHedge(Combined):
         original = {r.coin: r for r in offers[1]}
         for p in self.positions[n:]:
             r = original[p.short]
+            mode, features = self.route(p.short, t, r.amount)
             data = quotes(p.short, t)
             np.testing.assert_allclose([p.price_l, r.high], [data[0], data[4]], rtol=1e-9)
-            price, high, fill = execution(self.phase, r.amount, data)
+            price, high, fill = execution(mode, r.amount, data)
             if not 0 < price*p.qty_l <= p.before*(.01 if p.probe else .02)+1e-8:
                 raise ValueError("hedge exceeded entry cap")
             p.price_l = price
-            if fill == "passive" and self.phase == "Rebate":
+            if fill == "passive" and mode == "Rebate":
                 p.entry_saving += (self.bp/20000-.0002)*price*p.qty_l
             unhedged = (p.price_s-high-p.price_s*(self.bp/20000-.0008))*p.qty_s/p.before
             p.worst = min(p.worst, unhedged)
             p.buffer = min(p.buffer, cushion(high/p.price_s, -1, 0.))
             self.meta[p.short] = dict(fill=fill, original=r.amount, instant=data[0],
                                       low=data[1], sold=data[2], fallback=data[3],
-                                      high=high, naked_pct=100*unhedged)
+                                      high=high, naked_pct=100*unhedged, **features)
 
     def replay(self, *args):
         old = len(self.log)
